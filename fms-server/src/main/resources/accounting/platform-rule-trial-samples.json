@@ -1,0 +1,26 @@
+{
+  "eventTypeId": "801001",
+  "typeVersionId": "801002",
+  "eventVersionNo": 1,
+  "currencyCode": "CNY",
+  "sourceKind": "POSTED_ENTRY",
+  "auxiliaryValues": {"PROJECT": "TRIAL-PROJECT-01"},
+  "registrations": [
+    {"templateCode": "GENERAL-CARRY-INCOME", "standard": "enterprise", "ruleType": "income", "sourceSubjectCode": "6001", "profitCode": "4103", "stageKey": "PROFIT_AND_LOSS", "carryMethod": "income_statement"},
+    {"templateCode": "GENERAL-CARRY-EXPENSE", "standard": "enterprise", "ruleType": "expense", "sourceSubjectCode": "6401", "profitCode": "4103", "stageKey": "PROFIT_AND_LOSS", "carryMethod": "income_statement"},
+    {"templateCode": "GENERAL-CARRY-PROFIT", "standard": "enterprise", "ruleType": "profit", "sourceSubjectCode": "4103", "profitCode": "4103", "distributionCode": "4104", "stageKey": "PROFIT_DISTRIBUTION", "carryMethod": "balance_sheet"},
+    {"templateCode": "SMALL-CARRY-INCOME", "standard": "small", "ruleType": "income", "sourceSubjectCode": "5001", "profitCode": "3103", "stageKey": "PROFIT_AND_LOSS", "carryMethod": "income_statement"},
+    {"templateCode": "SMALL-CARRY-EXPENSE", "standard": "small", "ruleType": "expense", "sourceSubjectCode": "5401", "profitCode": "3103", "stageKey": "PROFIT_AND_LOSS", "carryMethod": "income_statement"},
+    {"templateCode": "SMALL-CARRY-PROFIT", "standard": "small", "ruleType": "profit", "sourceSubjectCode": "3103", "profitCode": "3103", "distributionCode": "3104", "stageKey": "PROFIT_DISTRIBUTION", "carryMethod": "balance_sheet"}
+  ],
+  "cases": [
+    {"code": "NON_ZERO", "versionNo": 1, "ruleType": "income", "month": 12, "sourceDirection": "CREDIT", "amount": "100.123456", "priorStage": "NOT_REQUIRED", "result": "BALANCED", "closeDirection": "DEBIT"},
+    {"code": "ZERO", "versionNo": 1, "ruleType": "income", "month": 12, "sourceDirection": "CREDIT", "amount": "0.000000", "priorStage": "NOT_REQUIRED", "result": "ZERO_EFFECT", "closeDirection": "DEBIT"},
+    {"code": "NON_ZERO", "versionNo": 1, "ruleType": "expense", "month": 12, "sourceDirection": "DEBIT", "amount": "27.654321", "priorStage": "NOT_REQUIRED", "result": "BALANCED", "closeDirection": "CREDIT"},
+    {"code": "ZERO", "versionNo": 1, "ruleType": "expense", "month": 12, "sourceDirection": "DEBIT", "amount": "0.000000", "priorStage": "NOT_REQUIRED", "result": "ZERO_EFFECT", "closeDirection": "CREDIT"},
+    {"code": "PROFIT", "versionNo": 1, "ruleType": "profit", "month": 12, "sourceDirection": "CREDIT", "amount": "72.469135", "priorStage": "COMPLETE", "result": "BALANCED", "closeDirection": "DEBIT"},
+    {"code": "LOSS", "versionNo": 1, "ruleType": "profit", "month": 12, "sourceDirection": "DEBIT", "amount": "12.345678", "priorStage": "COMPLETE", "result": "BALANCED", "closeDirection": "CREDIT"},
+    {"code": "ZERO", "versionNo": 1, "ruleType": "profit", "month": 12, "sourceDirection": "CREDIT", "amount": "0.000000", "priorStage": "COMPLETE", "result": "ZERO_EFFECT", "closeDirection": "DEBIT"},
+    {"code": "MISSING_PRIOR", "versionNo": 1, "ruleType": "profit", "month": 12, "sourceDirection": "CREDIT", "amount": "72.469135", "priorStage": "MISSING", "result": "MISSING_PRIOR_STAGE", "closeDirection": "DEBIT"}
+  ]
+}

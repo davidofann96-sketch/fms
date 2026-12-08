@@ -1,0 +1,1867 @@
+{
+  "eventTypeId": "1101101",
+  "typeVersionId": "1101102",
+  "eventVersionNo": "1",
+  "sourceAuthorityKind": "DOMAIN_FACT",
+  "originalSamplesSha256": "d73ea060c1a963d5554d63a02ac55aa90b1f51f3b6015eb4dd78446b8df1074d",
+  "evidenceKind": "ISOLATED_TRIAL_SAMPLE",
+  "sourceAction": "ASSET_DEPRECIATION",
+  "businessOwner": "11",
+  "currencyCode": "CNY",
+  "registrations": [
+    {
+      "code": "GENERAL-ASSET-DEPRECIATION",
+      "standard": "enterprise",
+      "subjectYear": 2026,
+      "subjectVersionCode": "SYS-GENERAL-2026-v2",
+      "accountingDate": "2026-03-31",
+      "voucherType": "记",
+      "categoryAccumulatedSubjectCode": "1602",
+      "defaultExpenseSubjectCode": "6602",
+      "configuredDepartmentExpenseSubjectCode": "6601",
+      "isolatedSubjectBindings": {
+        "1602": {
+          "stableSubjectId": "91200011",
+          "subjectVersionCode": "SYS-GENERAL-2026-v2"
+        },
+        "6601": {
+          "stableSubjectId": "91200012",
+          "subjectVersionCode": "SYS-GENERAL-2026-v2"
+        },
+        "6602": {
+          "stableSubjectId": "91200013",
+          "subjectVersionCode": "SYS-GENERAL-2026-v2"
+        }
+      },
+      "auxiliaryValues": {
+        "DEPARTMENT": {
+          "valueId": "91100001",
+          "code": "TRIAL-GENERAL-DEP-01"
+        }
+      }
+    },
+    {
+      "code": "SMALL-ASSET-DEPRECIATION",
+      "standard": "small",
+      "subjectYear": 2026,
+      "subjectVersionCode": "SYS-SMALL-2026-v1",
+      "accountingDate": "2026-03-31",
+      "voucherType": "记",
+      "categoryAccumulatedSubjectCode": "1602",
+      "defaultExpenseSubjectCode": "5602",
+      "configuredDepartmentExpenseSubjectCode": "5601",
+      "isolatedSubjectBindings": {
+        "1602": {
+          "stableSubjectId": "91200021",
+          "subjectVersionCode": "SYS-SMALL-2026-v1"
+        },
+        "5601": {
+          "stableSubjectId": "91200022",
+          "subjectVersionCode": "SYS-SMALL-2026-v1"
+        },
+        "5602": {
+          "stableSubjectId": "91200023",
+          "subjectVersionCode": "SYS-SMALL-2026-v1"
+        }
+      },
+      "auxiliaryValues": {
+        "DEPARTMENT": {
+          "valueId": "91100002",
+          "code": "TRIAL-SMALL-DEP-01"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "code": "GENERAL-ASSET-DEPRECIATION-DIRECT_DEPARTMENT",
+      "registrationCode": "GENERAL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300101",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-DIRECT_DEPARTMENT",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300101",
+          "lineNo": 1,
+          "sourceLineKey": "11300101/1",
+          "assetId": "113001011",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-DIRECT_DEPARTMENT-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "DIRECT",
+            "departmentRuleMatched": true,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "6601"
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-DIRECT_DEPARTMENT-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-DIRECT_DEPARTMENT-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100001",
+                "code": "TRIAL-GENERAL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "BALANCED",
+      "expected": {
+        "eventSourceLineKeys": [
+          "11300101/1"
+        ],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "11300101/1",
+            "subjectCode": "1602",
+            "direction": "CREDIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {}
+          },
+          {
+            "sourceLineKey": "11300101/1",
+            "subjectCode": "6601",
+            "direction": "DEBIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {
+              "DEPARTMENT": {
+                "valueId": "91100001",
+                "code": "TRIAL-GENERAL-DEP-01"
+              }
+            }
+          }
+        ],
+        "obligationExists": true,
+        "requiresAccountingEvent": true,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "GENERAL-ASSET-DEPRECIATION-ORGANIZATION_RULE",
+      "registrationCode": "GENERAL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300102",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_RULE",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300102",
+          "lineNo": 1,
+          "sourceLineKey": "11300102/1",
+          "assetId": "113001021",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_RULE-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "UNIQUE_VALID_MATCH",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": true,
+            "organizationRuleMatched": true,
+            "resolvedExpenseSubjectCode": "6601"
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_RULE-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_RULE-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100001",
+                "code": "TRIAL-GENERAL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "BALANCED",
+      "expected": {
+        "eventSourceLineKeys": [
+          "11300102/1"
+        ],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "11300102/1",
+            "subjectCode": "1602",
+            "direction": "CREDIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {}
+          },
+          {
+            "sourceLineKey": "11300102/1",
+            "subjectCode": "6601",
+            "direction": "DEBIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {
+              "DEPARTMENT": {
+                "valueId": "91100001",
+                "code": "TRIAL-GENERAL-DEP-01"
+              }
+            }
+          }
+        ],
+        "obligationExists": true,
+        "requiresAccountingEvent": true,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "GENERAL-ASSET-DEPRECIATION-ORGANIZATION_DEFAULT",
+      "registrationCode": "GENERAL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300103",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_DEFAULT",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300103",
+          "lineNo": 1,
+          "sourceLineKey": "11300103/1",
+          "assetId": "113001031",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_DEFAULT-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "UNIQUE_VALID_NO_MATCH",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": true,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "6602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_DEFAULT-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_DEFAULT-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100001",
+                "code": "TRIAL-GENERAL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "BALANCED",
+      "expected": {
+        "eventSourceLineKeys": [
+          "11300103/1"
+        ],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "11300103/1",
+            "subjectCode": "1602",
+            "direction": "CREDIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {}
+          },
+          {
+            "sourceLineKey": "11300103/1",
+            "subjectCode": "6602",
+            "direction": "DEBIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {
+              "DEPARTMENT": {
+                "valueId": "91100001",
+                "code": "TRIAL-GENERAL-DEP-01"
+              }
+            }
+          }
+        ],
+        "obligationExists": true,
+        "requiresAccountingEvent": true,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "GENERAL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO",
+      "registrationCode": "GENERAL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300104",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO",
+        "eligibleAssetCount": 2,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300104",
+          "lineNo": 1,
+          "sourceLineKey": "11300104/1",
+          "assetId": "113001041",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2025-04-01",
+            "usefulMonths": 12,
+            "monthsBefore": 1,
+            "monthsAfter": 0,
+            "capitalizationValue": "120.500000",
+            "residualRatePercent": "5",
+            "residualValue": "6.025000",
+            "accumulatedBefore": "104.940000",
+            "currentDepreciation": "9.535000",
+            "accumulatedAfter": "114.475000",
+            "netValueAfter": "6.025000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "6602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        },
+        {
+          "batchId": "11300104",
+          "lineNo": 2,
+          "sourceLineKey": "11300104/2",
+          "assetId": "113001042",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-2",
+          "calculation": {
+            "method": "工作量法",
+            "eligibleFrom": "2026-02-01",
+            "totalWorkload": "10000",
+            "workloadBefore": "3000",
+            "capitalizationValue": "6000.000000",
+            "residualValue": "300.000000",
+            "accumulatedBefore": "1710.000000",
+            "currentWorkload": "0",
+            "workloadConfirmed": true,
+            "currentDepreciation": "0.000000",
+            "accumulatedAfter": "1710.000000",
+            "netValueAfter": "4290.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "6602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "BALANCED",
+      "expected": {
+        "eventSourceLineKeys": [
+          "11300104/1"
+        ],
+        "zeroProofLineKeys": [
+          "11300104/2"
+        ],
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "11300104/1",
+            "subjectCode": "1602",
+            "direction": "CREDIT",
+            "originalAmount": "9.535000",
+            "functionalAmount": "9.535000",
+            "auxiliaryValues": {}
+          },
+          {
+            "sourceLineKey": "11300104/1",
+            "subjectCode": "6602",
+            "direction": "DEBIT",
+            "originalAmount": "9.535000",
+            "functionalAmount": "9.535000",
+            "auxiliaryValues": {}
+          }
+        ],
+        "obligationExists": true,
+        "requiresAccountingEvent": true,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "GENERAL-ASSET-DEPRECIATION-ALL_ZERO",
+      "registrationCode": "GENERAL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300105",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ALL_ZERO",
+        "eligibleAssetCount": 2,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300105",
+          "lineNo": 1,
+          "sourceLineKey": "11300105/1",
+          "assetId": "113001051",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ALL_ZERO-1",
+          "calculation": {
+            "method": "工作量法",
+            "eligibleFrom": "2026-02-01",
+            "totalWorkload": "10000",
+            "workloadBefore": "3000",
+            "capitalizationValue": "6000.000000",
+            "residualValue": "300.000000",
+            "accumulatedBefore": "1710.000000",
+            "currentWorkload": "0",
+            "workloadConfirmed": true,
+            "currentDepreciation": "0.000000",
+            "accumulatedAfter": "1710.000000",
+            "netValueAfter": "4290.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "6602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ALL_ZERO-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ALL_ZERO-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        },
+        {
+          "batchId": "11300105",
+          "lineNo": 2,
+          "sourceLineKey": "11300105/2",
+          "assetId": "113001052",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ALL_ZERO-2",
+          "calculation": {
+            "method": "工作量法",
+            "eligibleFrom": "2026-02-01",
+            "totalWorkload": "10000",
+            "workloadBefore": "3000",
+            "capitalizationValue": "6000.000000",
+            "residualValue": "300.000000",
+            "accumulatedBefore": "1710.000000",
+            "currentWorkload": "0",
+            "workloadConfirmed": true,
+            "currentDepreciation": "0.000000",
+            "accumulatedAfter": "1710.000000",
+            "netValueAfter": "4290.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "6602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ALL_ZERO-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ALL_ZERO-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "ZERO_EFFECT",
+      "expected": {
+        "eventSourceLineKeys": [],
+        "zeroProofLineKeys": [
+          "11300105/1",
+          "11300105/2"
+        ],
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "obligationExists": true,
+        "requiresAccountingEvent": false,
+        "batchZeroImpactProofRequired": true
+      }
+    },
+    {
+      "code": "GENERAL-ASSET-DEPRECIATION-MISSING_WORKLOAD",
+      "registrationCode": "GENERAL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300106",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MISSING_WORKLOAD",
+        "eligibleAssetCount": 2,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300106",
+          "lineNo": 1,
+          "sourceLineKey": "11300106/1",
+          "assetId": "113001061",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MISSING_WORKLOAD-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2025-04-01",
+            "usefulMonths": 12,
+            "monthsBefore": 1,
+            "monthsAfter": 0,
+            "capitalizationValue": "120.500000",
+            "residualRatePercent": "5",
+            "residualValue": "6.025000",
+            "accumulatedBefore": "104.940000",
+            "currentDepreciation": "9.535000",
+            "accumulatedAfter": "114.475000",
+            "netValueAfter": "6.025000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "6602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MISSING_WORKLOAD-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MISSING_WORKLOAD-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        },
+        {
+          "batchId": "11300106",
+          "lineNo": 2,
+          "sourceLineKey": "11300106/2",
+          "assetId": "113001062",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MISSING_WORKLOAD-2",
+          "calculation": {
+            "method": "工作量法",
+            "eligibleFrom": "2026-02-01",
+            "totalWorkload": "10000",
+            "workloadBefore": "3000",
+            "capitalizationValue": "6000.000000",
+            "residualValue": "300.000000",
+            "accumulatedBefore": "1710.000000",
+            "currentWorkload": null,
+            "workloadConfirmed": false,
+            "currentDepreciation": null,
+            "accumulatedAfter": null,
+            "netValueAfter": null
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "6602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MISSING_WORKLOAD-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-MISSING_WORKLOAD-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "REJECTED",
+      "expected": {
+        "eventSourceLineKeys": [],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "obligationExists": true,
+        "reason": "MISSING_WORKLOAD",
+        "requiresAccountingEvent": false,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_MISSING",
+      "registrationCode": "GENERAL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300107",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_MISSING",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300107",
+          "lineNo": 1,
+          "sourceLineKey": "11300107/1",
+          "assetId": "113001071",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_MISSING-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "MISSING",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": true,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": null
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_MISSING-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_MISSING-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100001",
+                "code": "TRIAL-GENERAL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "REJECTED",
+      "expected": {
+        "eventSourceLineKeys": [],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "obligationExists": true,
+        "reason": "ORGANIZATION_MAPPING_MISSING",
+        "requiresAccountingEvent": false,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_INACTIVE",
+      "registrationCode": "GENERAL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300108",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_INACTIVE",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300108",
+          "lineNo": 1,
+          "sourceLineKey": "11300108/1",
+          "assetId": "113001081",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_INACTIVE-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "INACTIVE",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": true,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": null
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_INACTIVE-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_INACTIVE-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100001",
+                "code": "TRIAL-GENERAL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "REJECTED",
+      "expected": {
+        "eventSourceLineKeys": [],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "obligationExists": true,
+        "reason": "ORGANIZATION_MAPPING_INACTIVE",
+        "requiresAccountingEvent": false,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_AMBIGUOUS",
+      "registrationCode": "GENERAL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300109",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_AMBIGUOUS",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300109",
+          "lineNo": 1,
+          "sourceLineKey": "11300109/1",
+          "assetId": "113001091",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_AMBIGUOUS-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101001",
+            "mappingStatus": "AMBIGUOUS",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": true,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": null
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_AMBIGUOUS-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-GENERAL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_AMBIGUOUS-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100001",
+                "code": "TRIAL-GENERAL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "REJECTED",
+      "expected": {
+        "eventSourceLineKeys": [],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "obligationExists": true,
+        "reason": "ORGANIZATION_MAPPING_AMBIGUOUS",
+        "requiresAccountingEvent": false,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "SMALL-ASSET-DEPRECIATION-DIRECT_DEPARTMENT",
+      "registrationCode": "SMALL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300201",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-SMALL-ASSET-DEPRECIATION-DIRECT_DEPARTMENT",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300201",
+          "lineNo": 1,
+          "sourceLineKey": "11300201/1",
+          "assetId": "113002011",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-DIRECT_DEPARTMENT-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "DIRECT",
+            "departmentRuleMatched": true,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "5601"
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-DIRECT_DEPARTMENT-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-DIRECT_DEPARTMENT-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100002",
+                "code": "TRIAL-SMALL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "BALANCED",
+      "expected": {
+        "eventSourceLineKeys": [
+          "11300201/1"
+        ],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "11300201/1",
+            "subjectCode": "1602",
+            "direction": "CREDIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {}
+          },
+          {
+            "sourceLineKey": "11300201/1",
+            "subjectCode": "5601",
+            "direction": "DEBIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {
+              "DEPARTMENT": {
+                "valueId": "91100002",
+                "code": "TRIAL-SMALL-DEP-01"
+              }
+            }
+          }
+        ],
+        "obligationExists": true,
+        "requiresAccountingEvent": true,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "SMALL-ASSET-DEPRECIATION-ORGANIZATION_RULE",
+      "registrationCode": "SMALL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300202",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_RULE",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300202",
+          "lineNo": 1,
+          "sourceLineKey": "11300202/1",
+          "assetId": "113002021",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_RULE-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "UNIQUE_VALID_MATCH",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": true,
+            "organizationRuleMatched": true,
+            "resolvedExpenseSubjectCode": "5601"
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_RULE-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_RULE-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100002",
+                "code": "TRIAL-SMALL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "BALANCED",
+      "expected": {
+        "eventSourceLineKeys": [
+          "11300202/1"
+        ],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "11300202/1",
+            "subjectCode": "1602",
+            "direction": "CREDIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {}
+          },
+          {
+            "sourceLineKey": "11300202/1",
+            "subjectCode": "5601",
+            "direction": "DEBIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {
+              "DEPARTMENT": {
+                "valueId": "91100002",
+                "code": "TRIAL-SMALL-DEP-01"
+              }
+            }
+          }
+        ],
+        "obligationExists": true,
+        "requiresAccountingEvent": true,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "SMALL-ASSET-DEPRECIATION-ORGANIZATION_DEFAULT",
+      "registrationCode": "SMALL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300203",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_DEFAULT",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300203",
+          "lineNo": 1,
+          "sourceLineKey": "11300203/1",
+          "assetId": "113002031",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_DEFAULT-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "UNIQUE_VALID_NO_MATCH",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": true,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "5602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_DEFAULT-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_DEFAULT-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100002",
+                "code": "TRIAL-SMALL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "BALANCED",
+      "expected": {
+        "eventSourceLineKeys": [
+          "11300203/1"
+        ],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "11300203/1",
+            "subjectCode": "1602",
+            "direction": "CREDIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {}
+          },
+          {
+            "sourceLineKey": "11300203/1",
+            "subjectCode": "5602",
+            "direction": "DEBIT",
+            "originalAmount": "100.000000",
+            "functionalAmount": "100.000000",
+            "auxiliaryValues": {
+              "DEPARTMENT": {
+                "valueId": "91100002",
+                "code": "TRIAL-SMALL-DEP-01"
+              }
+            }
+          }
+        ],
+        "obligationExists": true,
+        "requiresAccountingEvent": true,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "SMALL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO",
+      "registrationCode": "SMALL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300204",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO",
+        "eligibleAssetCount": 2,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300204",
+          "lineNo": 1,
+          "sourceLineKey": "11300204/1",
+          "assetId": "113002041",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2025-04-01",
+            "usefulMonths": 12,
+            "monthsBefore": 1,
+            "monthsAfter": 0,
+            "capitalizationValue": "120.500000",
+            "residualRatePercent": "5",
+            "residualValue": "6.025000",
+            "accumulatedBefore": "104.940000",
+            "currentDepreciation": "9.535000",
+            "accumulatedAfter": "114.475000",
+            "netValueAfter": "6.025000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "5602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        },
+        {
+          "batchId": "11300204",
+          "lineNo": 2,
+          "sourceLineKey": "11300204/2",
+          "assetId": "113002042",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-2",
+          "calculation": {
+            "method": "工作量法",
+            "eligibleFrom": "2026-02-01",
+            "totalWorkload": "10000",
+            "workloadBefore": "3000",
+            "capitalizationValue": "6000.000000",
+            "residualValue": "300.000000",
+            "accumulatedBefore": "1710.000000",
+            "currentWorkload": "0",
+            "workloadConfirmed": true,
+            "currentDepreciation": "0.000000",
+            "accumulatedAfter": "1710.000000",
+            "netValueAfter": "4290.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "5602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MIXED_TERMINAL_AND_ZERO-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "BALANCED",
+      "expected": {
+        "eventSourceLineKeys": [
+          "11300204/1"
+        ],
+        "zeroProofLineKeys": [
+          "11300204/2"
+        ],
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "11300204/1",
+            "subjectCode": "1602",
+            "direction": "CREDIT",
+            "originalAmount": "9.535000",
+            "functionalAmount": "9.535000",
+            "auxiliaryValues": {}
+          },
+          {
+            "sourceLineKey": "11300204/1",
+            "subjectCode": "5602",
+            "direction": "DEBIT",
+            "originalAmount": "9.535000",
+            "functionalAmount": "9.535000",
+            "auxiliaryValues": {}
+          }
+        ],
+        "obligationExists": true,
+        "requiresAccountingEvent": true,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "SMALL-ASSET-DEPRECIATION-ALL_ZERO",
+      "registrationCode": "SMALL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300205",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ALL_ZERO",
+        "eligibleAssetCount": 2,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300205",
+          "lineNo": 1,
+          "sourceLineKey": "11300205/1",
+          "assetId": "113002051",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ALL_ZERO-1",
+          "calculation": {
+            "method": "工作量法",
+            "eligibleFrom": "2026-02-01",
+            "totalWorkload": "10000",
+            "workloadBefore": "3000",
+            "capitalizationValue": "6000.000000",
+            "residualValue": "300.000000",
+            "accumulatedBefore": "1710.000000",
+            "currentWorkload": "0",
+            "workloadConfirmed": true,
+            "currentDepreciation": "0.000000",
+            "accumulatedAfter": "1710.000000",
+            "netValueAfter": "4290.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "5602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ALL_ZERO-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ALL_ZERO-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        },
+        {
+          "batchId": "11300205",
+          "lineNo": 2,
+          "sourceLineKey": "11300205/2",
+          "assetId": "113002052",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ALL_ZERO-2",
+          "calculation": {
+            "method": "工作量法",
+            "eligibleFrom": "2026-02-01",
+            "totalWorkload": "10000",
+            "workloadBefore": "3000",
+            "capitalizationValue": "6000.000000",
+            "residualValue": "300.000000",
+            "accumulatedBefore": "1710.000000",
+            "currentWorkload": "0",
+            "workloadConfirmed": true,
+            "currentDepreciation": "0.000000",
+            "accumulatedAfter": "1710.000000",
+            "netValueAfter": "4290.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "5602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ALL_ZERO-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ALL_ZERO-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "ZERO_EFFECT",
+      "expected": {
+        "eventSourceLineKeys": [],
+        "zeroProofLineKeys": [
+          "11300205/1",
+          "11300205/2"
+        ],
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "obligationExists": true,
+        "requiresAccountingEvent": false,
+        "batchZeroImpactProofRequired": true
+      }
+    },
+    {
+      "code": "SMALL-ASSET-DEPRECIATION-MISSING_WORKLOAD",
+      "registrationCode": "SMALL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300206",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MISSING_WORKLOAD",
+        "eligibleAssetCount": 2,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300206",
+          "lineNo": 1,
+          "sourceLineKey": "11300206/1",
+          "assetId": "113002061",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MISSING_WORKLOAD-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2025-04-01",
+            "usefulMonths": 12,
+            "monthsBefore": 1,
+            "monthsAfter": 0,
+            "capitalizationValue": "120.500000",
+            "residualRatePercent": "5",
+            "residualValue": "6.025000",
+            "accumulatedBefore": "104.940000",
+            "currentDepreciation": "9.535000",
+            "accumulatedAfter": "114.475000",
+            "netValueAfter": "6.025000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "5602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MISSING_WORKLOAD-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MISSING_WORKLOAD-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        },
+        {
+          "batchId": "11300206",
+          "lineNo": 2,
+          "sourceLineKey": "11300206/2",
+          "assetId": "113002062",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MISSING_WORKLOAD-2",
+          "calculation": {
+            "method": "工作量法",
+            "eligibleFrom": "2026-02-01",
+            "totalWorkload": "10000",
+            "workloadBefore": "3000",
+            "capitalizationValue": "6000.000000",
+            "residualValue": "300.000000",
+            "accumulatedBefore": "1710.000000",
+            "currentWorkload": null,
+            "workloadConfirmed": false,
+            "currentDepreciation": null,
+            "accumulatedAfter": null,
+            "netValueAfter": null
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "PROVEN_NO_DIMENSION",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": false,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": "5602"
+          },
+          "auxiliaryRequirements": {
+            "expense": [],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MISSING_WORKLOAD-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-MISSING_WORKLOAD-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {},
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "REJECTED",
+      "expected": {
+        "eventSourceLineKeys": [],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "obligationExists": true,
+        "reason": "MISSING_WORKLOAD",
+        "requiresAccountingEvent": false,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_MISSING",
+      "registrationCode": "SMALL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300207",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_MISSING",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300207",
+          "lineNo": 1,
+          "sourceLineKey": "11300207/1",
+          "assetId": "113002071",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_MISSING-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "MISSING",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": true,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": null
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_MISSING-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_MISSING-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100002",
+                "code": "TRIAL-SMALL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "REJECTED",
+      "expected": {
+        "eventSourceLineKeys": [],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "obligationExists": true,
+        "reason": "ORGANIZATION_MAPPING_MISSING",
+        "requiresAccountingEvent": false,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_INACTIVE",
+      "registrationCode": "SMALL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300208",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_INACTIVE",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300208",
+          "lineNo": 1,
+          "sourceLineKey": "11300208/1",
+          "assetId": "113002081",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_INACTIVE-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "INACTIVE",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": true,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": null
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_INACTIVE-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_INACTIVE-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100002",
+                "code": "TRIAL-SMALL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "REJECTED",
+      "expected": {
+        "eventSourceLineKeys": [],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "obligationExists": true,
+        "reason": "ORGANIZATION_MAPPING_INACTIVE",
+        "requiresAccountingEvent": false,
+        "batchZeroImpactProofRequired": false
+      }
+    },
+    {
+      "code": "SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_AMBIGUOUS",
+      "registrationCode": "SMALL-ASSET-DEPRECIATION",
+      "versionNo": 1,
+      "month": 3,
+      "header": {
+        "batchId": "11300209",
+        "sourceVersion": "1",
+        "accountingDate": "2026-03-31",
+        "sourceEvidenceRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_AMBIGUOUS",
+        "eligibleAssetCount": 1,
+        "priorEffectiveImpactPending": false,
+        "eligibleAssetCoverageComplete": true
+      },
+      "sourceDetails": [
+        {
+          "batchId": "11300209",
+          "lineNo": 1,
+          "sourceLineKey": "11300209/1",
+          "assetId": "113002091",
+          "assetFactVersion": "1",
+          "categoryCode": "MACHINE",
+          "categoryAccumulatedSubjectCode": "1602",
+          "calculationRuleVersionNo": 1,
+          "calculationProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_AMBIGUOUS-1",
+          "calculation": {
+            "method": "平均年限法",
+            "eligibleFrom": "2026-02-01",
+            "usefulMonths": 12,
+            "monthsBefore": 11,
+            "monthsAfter": 10,
+            "capitalizationValue": "1200.000000",
+            "residualValue": "0.000000",
+            "accumulatedBefore": "100.000000",
+            "currentDepreciation": "100.000000",
+            "accumulatedAfter": "200.000000",
+            "netValueAfter": "1000.000000"
+          },
+          "expenseResolution": {
+            "feeRuleVersionId": "91101002",
+            "mappingStatus": "AMBIGUOUS",
+            "departmentRuleMatched": false,
+            "organizationMappingRequired": true,
+            "organizationRuleMatched": false,
+            "resolvedExpenseSubjectCode": null
+          },
+          "auxiliaryRequirements": {
+            "expense": [
+              "DEPARTMENT"
+            ],
+            "accumulated": [],
+            "expenseProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_AMBIGUOUS-EXPENSE-AUX",
+            "accumulatedProofRef": "TRIAL-SMALL-ASSET-DEPRECIATION-ORGANIZATION_MAPPING_AMBIGUOUS-ACCUMULATED-AUX"
+          },
+          "sourceCombinations": {
+            "expense": {
+              "DEPARTMENT": {
+                "valueId": "91100002",
+                "code": "TRIAL-SMALL-DEP-01"
+              }
+            },
+            "accumulated": {}
+          }
+        }
+      ],
+      "result": "REJECTED",
+      "expected": {
+        "eventSourceLineKeys": [],
+        "zeroProofLineKeys": [],
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "obligationExists": true,
+        "reason": "ORGANIZATION_MAPPING_AMBIGUOUS",
+        "requiresAccountingEvent": false,
+        "batchZeroImpactProofRequired": false
+      }
+    }
+  ]
+}

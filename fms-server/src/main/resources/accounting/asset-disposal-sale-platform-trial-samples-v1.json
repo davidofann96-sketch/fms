@@ -1,0 +1,2536 @@
+{
+  "evidenceKind": "ISOLATED_TRIAL_SAMPLE_CANDIDATE",
+  "sourceAuthorityKind": "DOMAIN_FACT",
+  "businessOwner": "11",
+  "currencyCode": "CNY",
+  "disposalMethod": "出售",
+  "applicationNotes": [
+    "本文件是给07登记的B隔离候选。确认、资金、组合和原分录标识只在样例中有效。无正式事件身份、版本和基数。",
+    "角色科目均在指定04公开树校验。清理、往来与资金账户按隔离映射选定，在企业运行时逐行核实际身份及05组合。",
+    "同次实际已证现金按12唯一来源形成会计效果。资产侧与资金侧的行是整条链的期待效果，07据实际分组生成平衡凭证。已有相同影响只关联。",
+    "区分账务确认日与期后实际日期。后续资金按原已记账往来和原组合结算，原处置损益不重算。",
+    "损益科目由本次隔离的按准则、处置方式和盈亏配置选择。测试用例的配置身份及正版本不提供正式发布或企业采用证明。"
+  ],
+  "registrations": [
+    {
+      "code": "GENERAL-ASSET-SALE",
+      "standard": "enterprise",
+      "subjectYear": 2026,
+      "subjectVersionCode": "SYS-GENERAL-2026-v2",
+      "voucherType": "记",
+      "isolatedSubjectsByRole": {
+        "ORIGINAL_VALUE": "1601",
+        "ACCUMULATED_DEPRECIATION": "1602",
+        "CLEARING": "1606",
+        "RECEIVABLE": "1221",
+        "PAYABLE": "2241",
+        "BANK": "1002",
+        "DISPOSAL_GAIN_LOSS": "6115"
+      },
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredByRole": {
+          "ORIGINAL_VALUE": [],
+          "ACCUMULATED_DEPRECIATION": [],
+          "CLEARING": [],
+          "RECEIVABLE": [
+            "CUSTOMER"
+          ],
+          "PAYABLE": [
+            "SUPPLIER"
+          ],
+          "BANK": [],
+          "DISPOSAL_GAIN_LOSS": []
+        },
+        "scope": "LISTED_BOUND_ROLES"
+      },
+      "isolatedGainLossConfiguration": {
+        "configurationCode": "TRIAL-GENERAL-ASSET-SALE-GAIN-LOSS",
+        "configurationVersionNo": 1,
+        "scope": "ISOLATED_TRIAL_SAMPLE",
+        "standard": "enterprise",
+        "disposalMethod": "出售",
+        "subjectYear": 2026,
+        "subjectVersionCode": "SYS-GENERAL-2026-v2",
+        "netSign": "GAIN",
+        "direction": "CREDIT",
+        "subjectCode": "6115"
+      }
+    },
+    {
+      "code": "SMALL-ASSET-SALE",
+      "standard": "small",
+      "subjectYear": 2026,
+      "subjectVersionCode": "SYS-SMALL-2026-v1",
+      "voucherType": "记",
+      "isolatedSubjectsByRole": {
+        "ORIGINAL_VALUE": "1601",
+        "ACCUMULATED_DEPRECIATION": "1602",
+        "CLEARING": "1606",
+        "RECEIVABLE": "1221",
+        "PAYABLE": "2241",
+        "BANK": "1002",
+        "DISPOSAL_GAIN_LOSS": "5301"
+      },
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredByRole": {
+          "ORIGINAL_VALUE": [],
+          "ACCUMULATED_DEPRECIATION": [],
+          "CLEARING": [],
+          "RECEIVABLE": [
+            "CUSTOMER"
+          ],
+          "PAYABLE": [
+            "SUPPLIER"
+          ],
+          "BANK": [],
+          "DISPOSAL_GAIN_LOSS": []
+        },
+        "scope": "LISTED_BOUND_ROLES"
+      },
+      "isolatedGainLossConfiguration": {
+        "configurationCode": "TRIAL-SMALL-ASSET-SALE-GAIN-LOSS",
+        "configurationVersionNo": 1,
+        "scope": "ISOLATED_TRIAL_SAMPLE",
+        "standard": "small",
+        "disposalMethod": "出售",
+        "subjectYear": 2026,
+        "subjectVersionCode": "SYS-SMALL-2026-v1",
+        "netSign": "GAIN",
+        "direction": "CREDIT",
+        "subjectCode": "5301"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "registrationCode": "GENERAL-ASSET-SALE",
+      "code": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15010101",
+        "assetId": "15010102",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-03",
+        "scopeEvidenceRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-FULL-CARD",
+        "sourceEvidenceRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.135000",
+        "netValue": "0.015000"
+      },
+      "confirmedDisposalLines": [
+        {
+          "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+          "kind": "DISPOSAL_INCOME",
+          "confirmedAmount": "0.070000",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01-CONFIRMED",
+          "counterpartyId": "15010111",
+          "openItemSubjectCode": "1221",
+          "openItemAuxiliaryCombination": {
+            "CUSTOMER": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-BUYER"
+          },
+          "auxiliaryRequirementsEvidenceRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-RULES-CUSTOMER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "PROVEN_NOT_SETTLED",
+            "sameTimeActualAmount": "0.00",
+            "unsettledAmount": "0.070000"
+          }
+        },
+        {
+          "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+          "kind": "DISPOSAL_EXPENSE",
+          "confirmedAmount": "0.020000",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01-CONFIRMED",
+          "counterpartyId": "15010112",
+          "openItemSubjectCode": "2241",
+          "openItemAuxiliaryCombination": {
+            "SUPPLIER": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-VENDOR"
+          },
+          "auxiliaryRequirementsEvidenceRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-RULES-SUPPLIER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "PROVEN_NOT_SETTLED",
+            "sameTimeActualAmount": "0.00",
+            "unsettledAmount": "0.020000"
+          }
+        }
+      ],
+      "sameTimeFundEvidence": [],
+      "laterFundEvidence": [
+        {
+          "fundFactId": "15010131",
+          "fundFactVersion": "1",
+          "direction": "RECEIPT",
+          "date": "2026-04-08",
+          "currencyCode": "CNY",
+          "amount": "0.04",
+          "bankAccountId": "15010121",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+          "counterpartyId": "15010111",
+          "authorityResolution": "NEW_SETTLEMENT_FUND_EFFECT",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-APRIL-CONFIRMED-RECEIPT",
+          "originalPostedEntryRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-RECEIVABLE",
+          "originalPostedEntryId": "15010161",
+          "originalPostedEntryVersion": "1"
+        },
+        {
+          "fundFactId": "15010132",
+          "fundFactVersion": "1",
+          "direction": "PAYMENT",
+          "date": "2026-04-08",
+          "currencyCode": "CNY",
+          "amount": "0.01",
+          "bankAccountId": "15010121",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+          "counterpartyId": "15010112",
+          "authorityResolution": "NEW_SETTLEMENT_FUND_EFFECT",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-APRIL-CONFIRMED-PAYMENT",
+          "originalPostedEntryRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-PAYABLE",
+          "originalPostedEntryId": "15010162",
+          "originalPostedEntryVersion": "1"
+        }
+      ],
+      "expected": {
+        "disposition": "BALANCED_AMOUNT_AND_SOURCE_CANDIDATE",
+        "assetOriginEffects": [
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.015000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "ACCUMULATED_DEPRECIATION",
+            "direction": "DEBIT",
+            "amount": "0.135000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+            "subjectCode": "1602"
+          },
+          {
+            "role": "ORIGINAL_VALUE",
+            "direction": "CREDIT",
+            "amount": "0.150000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+            "subjectCode": "1601"
+          },
+          {
+            "role": "RECEIVABLE",
+            "direction": "DEBIT",
+            "amount": "0.070000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+            "subjectCode": "1221",
+            "auxiliaryCombination": {
+              "CUSTOMER": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-BUYER"
+            }
+          },
+          {
+            "role": "CLEARING",
+            "direction": "CREDIT",
+            "amount": "0.070000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.020000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "PAYABLE",
+            "direction": "CREDIT",
+            "amount": "0.020000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+            "subjectCode": "2241",
+            "auxiliaryCombination": {
+              "SUPPLIER": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-VENDOR"
+            }
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.035000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "DISPOSAL_GAIN_LOSS",
+            "direction": "CREDIT",
+            "amount": "0.035000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+            "subjectCode": "6115"
+          }
+        ],
+        "sameTimeNewFundGroups": [],
+        "linkOnlyFundGroups": [],
+        "laterSettlementGroups": [
+          {
+            "fundFactId": "15010131",
+            "offsetKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-RECEIVABLE",
+            "disposalSourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+            "expectedOnce": {
+              "totalDebit": "0.040000",
+              "totalCredit": "0.040000",
+              "lines": [
+                {
+                  "role": "BANK",
+                  "direction": "DEBIT",
+                  "amount": "0.040000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+                  "subjectCode": "1002"
+                },
+                {
+                  "role": "RECEIVABLE",
+                  "direction": "CREDIT",
+                  "amount": "0.040000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+                  "subjectCode": "1221",
+                  "auxiliaryCombination": {
+                    "CUSTOMER": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-BUYER"
+                  }
+                }
+              ]
+            },
+            "originalPostedEntryRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-RECEIVABLE",
+            "originalPostedEntryVersion": "1",
+            "originalOpenAmount": "0.070000",
+            "remainingOpenAmount": "0.030000",
+            "originalPostedEntryId": "15010161",
+            "originalPostedEntryStatus": "POSTED"
+          },
+          {
+            "fundFactId": "15010132",
+            "offsetKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-PAYABLE",
+            "disposalSourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+            "expectedOnce": {
+              "totalDebit": "0.010000",
+              "totalCredit": "0.010000",
+              "lines": [
+                {
+                  "role": "PAYABLE",
+                  "direction": "DEBIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+                  "subjectCode": "2241",
+                  "auxiliaryCombination": {
+                    "SUPPLIER": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-VENDOR"
+                  }
+                },
+                {
+                  "role": "BANK",
+                  "direction": "CREDIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+                  "subjectCode": "1002"
+                }
+              ]
+            },
+            "originalPostedEntryRef": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-PAYABLE",
+            "originalPostedEntryVersion": "1",
+            "originalOpenAmount": "0.020000",
+            "remainingOpenAmount": "0.010000",
+            "originalPostedEntryId": "15010162",
+            "originalPostedEntryStatus": "POSTED"
+          }
+        ],
+        "remainingOpenItems": [
+          {
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+            "subjectCode": "1221",
+            "amount": "0.030000"
+          },
+          {
+            "sourceLineKey": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+            "subjectCode": "2241",
+            "amount": "0.010000"
+          }
+        ],
+        "originalDisposalNetGainOrLoss": "0.035000",
+        "combinedConfirmedDayTotals": {
+          "totalDebit": "0.275000",
+          "totalCredit": "0.275000"
+        },
+        "laterSettlementUnchanged": [
+          "originalDisposalNetGainOrLoss",
+          "netValue",
+          "assetWriteOff"
+        ],
+        "sameTimeNewFundGroupCount": 0,
+        "linkOnlyFundGroupCount": 0,
+        "laterSettlementGroupCount": 2
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-SALE",
+      "code": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15010201",
+        "assetId": "15010202",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-MARCH-03",
+        "scopeEvidenceRef": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-FULL-CARD",
+        "sourceEvidenceRef": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.135000",
+        "netValue": "0.015000"
+      },
+      "confirmedDisposalLines": [
+        {
+          "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+          "kind": "DISPOSAL_INCOME",
+          "confirmedAmount": "0.070000",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01-CONFIRMED",
+          "counterpartyId": "15010211",
+          "openItemSubjectCode": "1221",
+          "openItemAuxiliaryCombination": {
+            "CUSTOMER": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-05-BUYER"
+          },
+          "auxiliaryRequirementsEvidenceRef": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-05-RULES-CUSTOMER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.07",
+            "unsettledAmount": "0.000000"
+          }
+        },
+        {
+          "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+          "kind": "DISPOSAL_EXPENSE",
+          "confirmedAmount": "0.020000",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01-CONFIRMED",
+          "counterpartyId": "15010212",
+          "openItemSubjectCode": "2241",
+          "openItemAuxiliaryCombination": {
+            "SUPPLIER": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-05-VENDOR"
+          },
+          "auxiliaryRequirementsEvidenceRef": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-05-RULES-SUPPLIER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.02",
+            "unsettledAmount": "0.000000"
+          }
+        }
+      ],
+      "sameTimeFundEvidence": [
+        {
+          "fundFactId": "15010231",
+          "fundFactVersion": "1",
+          "direction": "RECEIPT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.07",
+          "bankAccountId": "15010221",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+          "counterpartyId": "15010211",
+          "authorityResolution": "NEW_STANDARD_FUND_EFFECT",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-CONFIRMED-RECEIPT"
+        },
+        {
+          "fundFactId": "15010232",
+          "fundFactVersion": "1",
+          "direction": "PAYMENT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.02",
+          "bankAccountId": "15010221",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+          "counterpartyId": "15010212",
+          "authorityResolution": "NEW_STANDARD_FUND_EFFECT",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-CONFIRMED-PAYMENT"
+        }
+      ],
+      "laterFundEvidence": [],
+      "expected": {
+        "disposition": "BALANCED_AMOUNT_AND_SOURCE_CANDIDATE",
+        "assetOriginEffects": [
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.015000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "ACCUMULATED_DEPRECIATION",
+            "direction": "DEBIT",
+            "amount": "0.135000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+            "subjectCode": "1602"
+          },
+          {
+            "role": "ORIGINAL_VALUE",
+            "direction": "CREDIT",
+            "amount": "0.150000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+            "subjectCode": "1601"
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.035000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "DISPOSAL_GAIN_LOSS",
+            "direction": "CREDIT",
+            "amount": "0.035000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+            "subjectCode": "6115"
+          }
+        ],
+        "sameTimeNewFundGroups": [
+          {
+            "fundFactId": "15010231",
+            "offsetKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+            "disposalSourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+            "expectedOnce": {
+              "totalDebit": "0.070000",
+              "totalCredit": "0.070000",
+              "lines": [
+                {
+                  "role": "BANK",
+                  "direction": "DEBIT",
+                  "amount": "0.070000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+                  "subjectCode": "1002"
+                },
+                {
+                  "role": "CLEARING",
+                  "direction": "CREDIT",
+                  "amount": "0.070000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+                  "subjectCode": "1606"
+                }
+              ]
+            }
+          },
+          {
+            "fundFactId": "15010232",
+            "offsetKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+            "disposalSourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+            "expectedOnce": {
+              "totalDebit": "0.020000",
+              "totalCredit": "0.020000",
+              "lines": [
+                {
+                  "role": "CLEARING",
+                  "direction": "DEBIT",
+                  "amount": "0.020000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+                  "subjectCode": "1606"
+                },
+                {
+                  "role": "BANK",
+                  "direction": "CREDIT",
+                  "amount": "0.020000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+                  "subjectCode": "1002"
+                }
+              ]
+            }
+          }
+        ],
+        "linkOnlyFundGroups": [],
+        "laterSettlementGroups": [],
+        "remainingOpenItems": [],
+        "originalDisposalNetGainOrLoss": "0.035000",
+        "combinedConfirmedDayTotals": {
+          "totalDebit": "0.275000",
+          "totalCredit": "0.275000"
+        },
+        "laterSettlementUnchanged": [
+          "originalDisposalNetGainOrLoss",
+          "netValue",
+          "assetWriteOff"
+        ],
+        "sameTimeNewFundGroupCount": 2,
+        "linkOnlyFundGroupCount": 0,
+        "laterSettlementGroupCount": 0
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-SALE",
+      "code": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15010301",
+        "assetId": "15010302",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-MARCH-03",
+        "scopeEvidenceRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-FULL-CARD",
+        "sourceEvidenceRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.135000",
+        "netValue": "0.015000"
+      },
+      "confirmedDisposalLines": [
+        {
+          "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+          "kind": "DISPOSAL_INCOME",
+          "confirmedAmount": "0.070000",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01-CONFIRMED",
+          "counterpartyId": "15010311",
+          "openItemSubjectCode": "1221",
+          "openItemAuxiliaryCombination": {
+            "CUSTOMER": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-05-BUYER"
+          },
+          "auxiliaryRequirementsEvidenceRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-05-RULES-CUSTOMER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.07",
+            "unsettledAmount": "0.000000"
+          }
+        },
+        {
+          "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+          "kind": "DISPOSAL_EXPENSE",
+          "confirmedAmount": "0.020000",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01-CONFIRMED",
+          "counterpartyId": "15010312",
+          "openItemSubjectCode": "2241",
+          "openItemAuxiliaryCombination": {
+            "SUPPLIER": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-05-VENDOR"
+          },
+          "auxiliaryRequirementsEvidenceRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-05-RULES-SUPPLIER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.02",
+            "unsettledAmount": "0.000000"
+          }
+        }
+      ],
+      "sameTimeFundEvidence": [
+        {
+          "fundFactId": "15010331",
+          "fundFactVersion": "1",
+          "direction": "RECEIPT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.07",
+          "bankAccountId": "15010321",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+          "counterpartyId": "15010311",
+          "authorityResolution": "LINK_EXISTING",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-CONFIRMED-RECEIPT",
+          "originalPostedEntryRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-POSTED-RECEIPT-EFFECT",
+          "originalPostedEntryId": "15010361",
+          "originalPostedEntryVersion": "1",
+          "originalPostedEffect": {
+            "status": "POSTED",
+            "entryVersion": "1",
+            "date": "2026-03-18",
+            "currencyCode": "CNY",
+            "lines": [
+              {
+                "role": "BANK",
+                "direction": "DEBIT",
+                "amount": "0.070000",
+                "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+                "subjectCode": "1002",
+                "originalPostedEntryId": "15010361"
+              },
+              {
+                "role": "CLEARING",
+                "direction": "CREDIT",
+                "amount": "0.070000",
+                "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+                "subjectCode": "1606",
+                "originalPostedEntryId": "15010371"
+              }
+            ]
+          }
+        },
+        {
+          "fundFactId": "15010332",
+          "fundFactVersion": "1",
+          "direction": "PAYMENT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.02",
+          "bankAccountId": "15010321",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+          "counterpartyId": "15010312",
+          "authorityResolution": "LINK_EXISTING",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-CONFIRMED-PAYMENT",
+          "originalPostedEntryRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-POSTED-PAYMENT-EFFECT",
+          "originalPostedEntryId": "15010362",
+          "originalPostedEntryVersion": "1",
+          "originalPostedEffect": {
+            "status": "POSTED",
+            "entryVersion": "1",
+            "date": "2026-03-18",
+            "currencyCode": "CNY",
+            "lines": [
+              {
+                "role": "CLEARING",
+                "direction": "DEBIT",
+                "amount": "0.020000",
+                "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+                "subjectCode": "1606",
+                "originalPostedEntryId": "15010372"
+              },
+              {
+                "role": "BANK",
+                "direction": "CREDIT",
+                "amount": "0.020000",
+                "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+                "subjectCode": "1002",
+                "originalPostedEntryId": "15010362"
+              }
+            ]
+          }
+        }
+      ],
+      "laterFundEvidence": [],
+      "expected": {
+        "disposition": "BALANCED_AMOUNT_AND_SOURCE_CANDIDATE",
+        "assetOriginEffects": [
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.015000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "ACCUMULATED_DEPRECIATION",
+            "direction": "DEBIT",
+            "amount": "0.135000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+            "subjectCode": "1602"
+          },
+          {
+            "role": "ORIGINAL_VALUE",
+            "direction": "CREDIT",
+            "amount": "0.150000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+            "subjectCode": "1601"
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.035000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "DISPOSAL_GAIN_LOSS",
+            "direction": "CREDIT",
+            "amount": "0.035000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+            "subjectCode": "6115"
+          }
+        ],
+        "sameTimeNewFundGroups": [],
+        "linkOnlyFundGroups": [
+          {
+            "fundFactId": "15010331",
+            "offsetKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+            "disposalSourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+            "originalPostedEntryRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-POSTED-RECEIPT-EFFECT",
+            "originalPostedEntryId": "15010361",
+            "originalPostedEntryVersion": "1",
+            "originalPostedEntryStatus": "POSTED",
+            "createsNewVoucherGroup": false,
+            "matchedClearingEntryId": "15010371",
+            "duplicateBankOrClearingEffect": "REJECTED"
+          },
+          {
+            "fundFactId": "15010332",
+            "offsetKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+            "disposalSourceLineKey": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+            "originalPostedEntryRef": "GENERAL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-POSTED-PAYMENT-EFFECT",
+            "originalPostedEntryId": "15010362",
+            "originalPostedEntryVersion": "1",
+            "originalPostedEntryStatus": "POSTED",
+            "createsNewVoucherGroup": false,
+            "matchedClearingEntryId": "15010372",
+            "duplicateBankOrClearingEffect": "REJECTED"
+          }
+        ],
+        "laterSettlementGroups": [],
+        "remainingOpenItems": [],
+        "originalDisposalNetGainOrLoss": "0.035000",
+        "combinedConfirmedDayTotals": {
+          "totalDebit": "0.275000",
+          "totalCredit": "0.275000"
+        },
+        "laterSettlementUnchanged": [
+          "originalDisposalNetGainOrLoss",
+          "netValue",
+          "assetWriteOff"
+        ],
+        "sameTimeNewFundGroupCount": 0,
+        "linkOnlyFundGroupCount": 2,
+        "laterSettlementGroupCount": 0
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-SALE",
+      "code": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15010401",
+        "assetId": "15010402",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-03",
+        "scopeEvidenceRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-FULL-CARD",
+        "sourceEvidenceRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.135000",
+        "netValue": "0.015000"
+      },
+      "confirmedDisposalLines": [
+        {
+          "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+          "kind": "DISPOSAL_INCOME",
+          "confirmedAmount": "0.070000",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01-CONFIRMED",
+          "counterpartyId": "15010411",
+          "openItemSubjectCode": "1221",
+          "openItemAuxiliaryCombination": {
+            "CUSTOMER": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-BUYER"
+          },
+          "auxiliaryRequirementsEvidenceRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-RULES-CUSTOMER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.04",
+            "unsettledAmount": "0.030000"
+          }
+        },
+        {
+          "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+          "kind": "DISPOSAL_EXPENSE",
+          "confirmedAmount": "0.020000",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01-CONFIRMED",
+          "counterpartyId": "15010412",
+          "openItemSubjectCode": "2241",
+          "openItemAuxiliaryCombination": {
+            "SUPPLIER": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-VENDOR"
+          },
+          "auxiliaryRequirementsEvidenceRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-RULES-SUPPLIER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.01",
+            "unsettledAmount": "0.010000"
+          }
+        }
+      ],
+      "sameTimeFundEvidence": [
+        {
+          "fundFactId": "15010431",
+          "fundFactVersion": "1",
+          "direction": "RECEIPT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.04",
+          "bankAccountId": "15010421",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+          "counterpartyId": "15010411",
+          "authorityResolution": "NEW_STANDARD_FUND_EFFECT",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-CONFIRMED-RECEIPT"
+        },
+        {
+          "fundFactId": "15010432",
+          "fundFactVersion": "1",
+          "direction": "PAYMENT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.01",
+          "bankAccountId": "15010421",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+          "counterpartyId": "15010412",
+          "authorityResolution": "NEW_STANDARD_FUND_EFFECT",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-CONFIRMED-PAYMENT"
+        }
+      ],
+      "laterFundEvidence": [
+        {
+          "fundFactId": "15010433",
+          "fundFactVersion": "1",
+          "direction": "RECEIPT",
+          "date": "2026-04-08",
+          "currencyCode": "CNY",
+          "amount": "0.02",
+          "bankAccountId": "15010421",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+          "counterpartyId": "15010411",
+          "authorityResolution": "NEW_SETTLEMENT_FUND_EFFECT",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-APRIL-CONFIRMED-RECEIPT",
+          "originalPostedEntryRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-RECEIVABLE",
+          "originalPostedEntryId": "15010463",
+          "originalPostedEntryVersion": "1"
+        },
+        {
+          "fundFactId": "15010434",
+          "fundFactVersion": "1",
+          "direction": "PAYMENT",
+          "date": "2026-04-08",
+          "currencyCode": "CNY",
+          "amount": "0.01",
+          "bankAccountId": "15010421",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+          "counterpartyId": "15010412",
+          "authorityResolution": "NEW_SETTLEMENT_FUND_EFFECT",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-APRIL-CONFIRMED-PAYMENT",
+          "originalPostedEntryRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-PAYABLE",
+          "originalPostedEntryId": "15010464",
+          "originalPostedEntryVersion": "1"
+        }
+      ],
+      "expected": {
+        "disposition": "BALANCED_AMOUNT_AND_SOURCE_CANDIDATE",
+        "assetOriginEffects": [
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.015000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "ACCUMULATED_DEPRECIATION",
+            "direction": "DEBIT",
+            "amount": "0.135000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+            "subjectCode": "1602"
+          },
+          {
+            "role": "ORIGINAL_VALUE",
+            "direction": "CREDIT",
+            "amount": "0.150000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+            "subjectCode": "1601"
+          },
+          {
+            "role": "RECEIVABLE",
+            "direction": "DEBIT",
+            "amount": "0.030000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "subjectCode": "1221",
+            "auxiliaryCombination": {
+              "CUSTOMER": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-BUYER"
+            }
+          },
+          {
+            "role": "CLEARING",
+            "direction": "CREDIT",
+            "amount": "0.030000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.010000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "PAYABLE",
+            "direction": "CREDIT",
+            "amount": "0.010000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+            "subjectCode": "2241",
+            "auxiliaryCombination": {
+              "SUPPLIER": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-VENDOR"
+            }
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.035000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "DISPOSAL_GAIN_LOSS",
+            "direction": "CREDIT",
+            "amount": "0.035000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+            "subjectCode": "6115"
+          }
+        ],
+        "sameTimeNewFundGroups": [
+          {
+            "fundFactId": "15010431",
+            "offsetKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "disposalSourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "expectedOnce": {
+              "totalDebit": "0.040000",
+              "totalCredit": "0.040000",
+              "lines": [
+                {
+                  "role": "BANK",
+                  "direction": "DEBIT",
+                  "amount": "0.040000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+                  "subjectCode": "1002"
+                },
+                {
+                  "role": "CLEARING",
+                  "direction": "CREDIT",
+                  "amount": "0.040000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+                  "subjectCode": "1606"
+                }
+              ]
+            }
+          },
+          {
+            "fundFactId": "15010432",
+            "offsetKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+            "disposalSourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+            "expectedOnce": {
+              "totalDebit": "0.010000",
+              "totalCredit": "0.010000",
+              "lines": [
+                {
+                  "role": "CLEARING",
+                  "direction": "DEBIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+                  "subjectCode": "1606"
+                },
+                {
+                  "role": "BANK",
+                  "direction": "CREDIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+                  "subjectCode": "1002"
+                }
+              ]
+            }
+          }
+        ],
+        "linkOnlyFundGroups": [],
+        "laterSettlementGroups": [
+          {
+            "fundFactId": "15010433",
+            "offsetKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-RECEIVABLE",
+            "disposalSourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "expectedOnce": {
+              "totalDebit": "0.020000",
+              "totalCredit": "0.020000",
+              "lines": [
+                {
+                  "role": "BANK",
+                  "direction": "DEBIT",
+                  "amount": "0.020000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+                  "subjectCode": "1002"
+                },
+                {
+                  "role": "RECEIVABLE",
+                  "direction": "CREDIT",
+                  "amount": "0.020000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+                  "subjectCode": "1221",
+                  "auxiliaryCombination": {
+                    "CUSTOMER": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-BUYER"
+                  }
+                }
+              ]
+            },
+            "originalPostedEntryRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-RECEIVABLE",
+            "originalPostedEntryVersion": "1",
+            "originalOpenAmount": "0.030000",
+            "remainingOpenAmount": "0.010000",
+            "originalPostedEntryId": "15010463",
+            "originalPostedEntryStatus": "POSTED"
+          },
+          {
+            "fundFactId": "15010434",
+            "offsetKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-PAYABLE",
+            "disposalSourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+            "expectedOnce": {
+              "totalDebit": "0.010000",
+              "totalCredit": "0.010000",
+              "lines": [
+                {
+                  "role": "PAYABLE",
+                  "direction": "DEBIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+                  "subjectCode": "2241",
+                  "auxiliaryCombination": {
+                    "SUPPLIER": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-VENDOR"
+                  }
+                },
+                {
+                  "role": "BANK",
+                  "direction": "CREDIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+                  "subjectCode": "1002"
+                }
+              ]
+            },
+            "originalPostedEntryRef": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-PAYABLE",
+            "originalPostedEntryVersion": "1",
+            "originalOpenAmount": "0.010000",
+            "remainingOpenAmount": "0.000000",
+            "originalPostedEntryId": "15010464",
+            "originalPostedEntryStatus": "POSTED"
+          }
+        ],
+        "remainingOpenItems": [
+          {
+            "sourceLineKey": "GENERAL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "subjectCode": "1221",
+            "amount": "0.010000"
+          }
+        ],
+        "originalDisposalNetGainOrLoss": "0.035000",
+        "combinedConfirmedDayTotals": {
+          "totalDebit": "0.275000",
+          "totalCredit": "0.275000"
+        },
+        "laterSettlementUnchanged": [
+          "originalDisposalNetGainOrLoss",
+          "netValue",
+          "assetWriteOff"
+        ],
+        "sameTimeNewFundGroupCount": 2,
+        "linkOnlyFundGroupCount": 0,
+        "laterSettlementGroupCount": 2
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-SALE",
+      "code": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15010501",
+        "assetId": "15010502",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-MARCH-03",
+        "scopeEvidenceRef": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-FULL-CARD",
+        "sourceEvidenceRef": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.135000",
+        "netValue": "0.015000"
+      },
+      "confirmedDisposalLines": [
+        {
+          "sourceLineKey": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-INCOME-01",
+          "kind": "DISPOSAL_INCOME",
+          "confirmedAmount": "0.070000",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-INCOME-01-CONFIRMED",
+          "counterpartyId": "15010511",
+          "openItemSubjectCode": "1221",
+          "openItemAuxiliaryCombination": {
+            "CUSTOMER": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-05-BUYER"
+          },
+          "auxiliaryRequirementsEvidenceRef": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-05-RULES-CUSTOMER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "UNKNOWN",
+            "authorityResolution": "UNKNOWN"
+          }
+        },
+        {
+          "sourceLineKey": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-EXPENSE-01",
+          "kind": "DISPOSAL_EXPENSE",
+          "confirmedAmount": "0.020000",
+          "confirmationEvidenceRef": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-EXPENSE-01-CONFIRMED",
+          "counterpartyId": "15010512",
+          "openItemSubjectCode": "2241",
+          "openItemAuxiliaryCombination": {
+            "SUPPLIER": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-05-VENDOR"
+          },
+          "auxiliaryRequirementsEvidenceRef": "GENERAL-ASSET-SALE-UNKNOWN_CASH_SOURCE-05-RULES-SUPPLIER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "UNKNOWN",
+            "authorityResolution": "UNKNOWN"
+          }
+        }
+      ],
+      "sameTimeFundEvidence": [],
+      "laterFundEvidence": [],
+      "expected": {
+        "disposition": "BLOCKED_UNVERIFIED_FUNDS",
+        "assetVoucherGroupCount": 0,
+        "newFundVoucherGroupCount": 0,
+        "reason": "现金来源及同一会计影响待核。已有收入、费用确认继续保留，未知资金不得视为已收付或已证未收付。"
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-SALE",
+      "code": "GENERAL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15010601",
+        "assetId": "15010602",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "GENERAL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-MARCH-03",
+        "scopeEvidenceRef": "GENERAL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-FULL-CARD",
+        "sourceEvidenceRef": "GENERAL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "GENERAL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.150000",
+        "netValue": "0.000000"
+      },
+      "confirmedDisposalLines": [],
+      "sameTimeFundEvidence": [],
+      "laterFundEvidence": [],
+      "expected": {
+        "disposition": "BALANCED_AMOUNT_AND_SOURCE_CANDIDATE",
+        "assetOriginEffects": [
+          {
+            "role": "ACCUMULATED_DEPRECIATION",
+            "direction": "DEBIT",
+            "amount": "0.150000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-ASSET-01",
+            "subjectCode": "1602"
+          },
+          {
+            "role": "ORIGINAL_VALUE",
+            "direction": "CREDIT",
+            "amount": "0.150000",
+            "sourceLineKey": "GENERAL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-ASSET-01",
+            "subjectCode": "1601"
+          }
+        ],
+        "sameTimeNewFundGroups": [],
+        "linkOnlyFundGroups": [],
+        "laterSettlementGroups": [],
+        "remainingOpenItems": [],
+        "originalDisposalNetGainOrLoss": "0.000000",
+        "combinedConfirmedDayTotals": {
+          "totalDebit": "0.150000",
+          "totalCredit": "0.150000"
+        },
+        "laterSettlementUnchanged": [
+          "originalDisposalNetGainOrLoss",
+          "netValue",
+          "assetWriteOff"
+        ],
+        "sameTimeNewFundGroupCount": 0,
+        "linkOnlyFundGroupCount": 0,
+        "laterSettlementGroupCount": 0
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-SALE",
+      "code": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15010701",
+        "assetId": "15010702",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-03",
+        "scopeEvidenceRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-FULL-CARD",
+        "sourceEvidenceRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.135000",
+        "netValue": "0.015000"
+      },
+      "confirmedDisposalLines": [
+        {
+          "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+          "kind": "DISPOSAL_INCOME",
+          "confirmedAmount": "0.070000",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01-CONFIRMED",
+          "counterpartyId": "15010711",
+          "openItemSubjectCode": "1221",
+          "openItemAuxiliaryCombination": {
+            "CUSTOMER": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-BUYER"
+          },
+          "auxiliaryRequirementsEvidenceRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-RULES-CUSTOMER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "PROVEN_NOT_SETTLED",
+            "sameTimeActualAmount": "0.00",
+            "unsettledAmount": "0.070000"
+          }
+        },
+        {
+          "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+          "kind": "DISPOSAL_EXPENSE",
+          "confirmedAmount": "0.020000",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01-CONFIRMED",
+          "counterpartyId": "15010712",
+          "openItemSubjectCode": "2241",
+          "openItemAuxiliaryCombination": {
+            "SUPPLIER": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-VENDOR"
+          },
+          "auxiliaryRequirementsEvidenceRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-RULES-SUPPLIER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "PROVEN_NOT_SETTLED",
+            "sameTimeActualAmount": "0.00",
+            "unsettledAmount": "0.020000"
+          }
+        }
+      ],
+      "sameTimeFundEvidence": [],
+      "laterFundEvidence": [
+        {
+          "fundFactId": "15010731",
+          "fundFactVersion": "1",
+          "direction": "RECEIPT",
+          "date": "2026-04-08",
+          "currencyCode": "CNY",
+          "amount": "0.04",
+          "bankAccountId": "15010721",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+          "counterpartyId": "15010711",
+          "authorityResolution": "NEW_SETTLEMENT_FUND_EFFECT",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-APRIL-CONFIRMED-RECEIPT",
+          "originalPostedEntryRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-RECEIVABLE",
+          "originalPostedEntryId": "15010761",
+          "originalPostedEntryVersion": "1"
+        },
+        {
+          "fundFactId": "15010732",
+          "fundFactVersion": "1",
+          "direction": "PAYMENT",
+          "date": "2026-04-08",
+          "currencyCode": "CNY",
+          "amount": "0.01",
+          "bankAccountId": "15010721",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+          "counterpartyId": "15010712",
+          "authorityResolution": "NEW_SETTLEMENT_FUND_EFFECT",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-APRIL-CONFIRMED-PAYMENT",
+          "originalPostedEntryRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-PAYABLE",
+          "originalPostedEntryId": "15010762",
+          "originalPostedEntryVersion": "1"
+        }
+      ],
+      "missing07Binding": {
+        "role": "DISPOSAL_GAIN_LOSS",
+        "owner": "P11-M07-BE-19/P11-M07-BE-20",
+        "requiredInput": "本准则本场景本方向的已登记损益启用末级、年版、规则、映射及适用05判定"
+      },
+      "expected": {
+        "disposition": "BALANCED_AMOUNT_AND_SOURCE_CANDIDATE",
+        "assetOriginEffects": [
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.015000",
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "ACCUMULATED_DEPRECIATION",
+            "direction": "DEBIT",
+            "amount": "0.135000",
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+            "subjectCode": "1602"
+          },
+          {
+            "role": "ORIGINAL_VALUE",
+            "direction": "CREDIT",
+            "amount": "0.150000",
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+            "subjectCode": "1601"
+          },
+          {
+            "role": "RECEIVABLE",
+            "direction": "DEBIT",
+            "amount": "0.070000",
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+            "subjectCode": "1221",
+            "auxiliaryCombination": {
+              "CUSTOMER": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-BUYER"
+            }
+          },
+          {
+            "role": "CLEARING",
+            "direction": "CREDIT",
+            "amount": "0.070000",
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.020000",
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "PAYABLE",
+            "direction": "CREDIT",
+            "amount": "0.020000",
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+            "subjectCode": "2241",
+            "auxiliaryCombination": {
+              "SUPPLIER": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-VENDOR"
+            }
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.035000",
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "DISPOSAL_GAIN_LOSS",
+            "direction": "CREDIT",
+            "amount": "0.035000",
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-ASSET-01",
+            "subjectCode": "5301"
+          }
+        ],
+        "sameTimeNewFundGroups": [],
+        "linkOnlyFundGroups": [],
+        "laterSettlementGroups": [
+          {
+            "fundFactId": "15010731",
+            "offsetKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-RECEIVABLE",
+            "disposalSourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+            "expectedOnce": {
+              "totalDebit": "0.040000",
+              "totalCredit": "0.040000",
+              "lines": [
+                {
+                  "role": "BANK",
+                  "direction": "DEBIT",
+                  "amount": "0.040000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+                  "subjectCode": "1002"
+                },
+                {
+                  "role": "RECEIVABLE",
+                  "direction": "CREDIT",
+                  "amount": "0.040000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+                  "subjectCode": "1221",
+                  "auxiliaryCombination": {
+                    "CUSTOMER": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-BUYER"
+                  }
+                }
+              ]
+            },
+            "originalPostedEntryRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-RECEIVABLE",
+            "originalPostedEntryVersion": "1",
+            "originalOpenAmount": "0.070000",
+            "remainingOpenAmount": "0.030000",
+            "originalPostedEntryId": "15010761",
+            "originalPostedEntryStatus": "POSTED"
+          },
+          {
+            "fundFactId": "15010732",
+            "offsetKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-PAYABLE",
+            "disposalSourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+            "expectedOnce": {
+              "totalDebit": "0.010000",
+              "totalCredit": "0.010000",
+              "lines": [
+                {
+                  "role": "PAYABLE",
+                  "direction": "DEBIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+                  "subjectCode": "2241",
+                  "auxiliaryCombination": {
+                    "SUPPLIER": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-05-VENDOR"
+                  }
+                },
+                {
+                  "role": "BANK",
+                  "direction": "CREDIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+                  "subjectCode": "1002"
+                }
+              ]
+            },
+            "originalPostedEntryRef": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-MARCH-POSTED-PAYABLE",
+            "originalPostedEntryVersion": "1",
+            "originalOpenAmount": "0.020000",
+            "remainingOpenAmount": "0.010000",
+            "originalPostedEntryId": "15010762",
+            "originalPostedEntryStatus": "POSTED"
+          }
+        ],
+        "remainingOpenItems": [
+          {
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-INCOME-01",
+            "subjectCode": "1221",
+            "amount": "0.030000"
+          },
+          {
+            "sourceLineKey": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL-EXPENSE-01",
+            "subjectCode": "2241",
+            "amount": "0.010000"
+          }
+        ],
+        "originalDisposalNetGainOrLoss": "0.035000",
+        "combinedConfirmedDayTotals": {
+          "totalDebit": "0.275000",
+          "totalCredit": "0.275000"
+        },
+        "laterSettlementUnchanged": [
+          "originalDisposalNetGainOrLoss",
+          "netValue",
+          "assetWriteOff"
+        ],
+        "sameTimeNewFundGroupCount": 0,
+        "linkOnlyFundGroupCount": 0,
+        "laterSettlementGroupCount": 2
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-SALE",
+      "code": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15010801",
+        "assetId": "15010802",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-MARCH-03",
+        "scopeEvidenceRef": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-FULL-CARD",
+        "sourceEvidenceRef": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.135000",
+        "netValue": "0.015000"
+      },
+      "confirmedDisposalLines": [
+        {
+          "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+          "kind": "DISPOSAL_INCOME",
+          "confirmedAmount": "0.070000",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01-CONFIRMED",
+          "counterpartyId": "15010811",
+          "openItemSubjectCode": "1221",
+          "openItemAuxiliaryCombination": {
+            "CUSTOMER": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-05-BUYER"
+          },
+          "auxiliaryRequirementsEvidenceRef": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-05-RULES-CUSTOMER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.07",
+            "unsettledAmount": "0.000000"
+          }
+        },
+        {
+          "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+          "kind": "DISPOSAL_EXPENSE",
+          "confirmedAmount": "0.020000",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01-CONFIRMED",
+          "counterpartyId": "15010812",
+          "openItemSubjectCode": "2241",
+          "openItemAuxiliaryCombination": {
+            "SUPPLIER": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-05-VENDOR"
+          },
+          "auxiliaryRequirementsEvidenceRef": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-05-RULES-SUPPLIER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.02",
+            "unsettledAmount": "0.000000"
+          }
+        }
+      ],
+      "sameTimeFundEvidence": [
+        {
+          "fundFactId": "15010831",
+          "fundFactVersion": "1",
+          "direction": "RECEIPT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.07",
+          "bankAccountId": "15010821",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+          "counterpartyId": "15010811",
+          "authorityResolution": "NEW_STANDARD_FUND_EFFECT",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-CONFIRMED-RECEIPT"
+        },
+        {
+          "fundFactId": "15010832",
+          "fundFactVersion": "1",
+          "direction": "PAYMENT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.02",
+          "bankAccountId": "15010821",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+          "counterpartyId": "15010812",
+          "authorityResolution": "NEW_STANDARD_FUND_EFFECT",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-CONFIRMED-PAYMENT"
+        }
+      ],
+      "laterFundEvidence": [],
+      "missing07Binding": {
+        "role": "DISPOSAL_GAIN_LOSS",
+        "owner": "P11-M07-BE-19/P11-M07-BE-20",
+        "requiredInput": "本准则本场景本方向的已登记损益启用末级、年版、规则、映射及适用05判定"
+      },
+      "expected": {
+        "disposition": "BALANCED_AMOUNT_AND_SOURCE_CANDIDATE",
+        "assetOriginEffects": [
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.015000",
+            "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "ACCUMULATED_DEPRECIATION",
+            "direction": "DEBIT",
+            "amount": "0.135000",
+            "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+            "subjectCode": "1602"
+          },
+          {
+            "role": "ORIGINAL_VALUE",
+            "direction": "CREDIT",
+            "amount": "0.150000",
+            "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+            "subjectCode": "1601"
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.035000",
+            "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "DISPOSAL_GAIN_LOSS",
+            "direction": "CREDIT",
+            "amount": "0.035000",
+            "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-ASSET-01",
+            "subjectCode": "5301"
+          }
+        ],
+        "sameTimeNewFundGroups": [
+          {
+            "fundFactId": "15010831",
+            "offsetKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+            "disposalSourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+            "expectedOnce": {
+              "totalDebit": "0.070000",
+              "totalCredit": "0.070000",
+              "lines": [
+                {
+                  "role": "BANK",
+                  "direction": "DEBIT",
+                  "amount": "0.070000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+                  "subjectCode": "1002"
+                },
+                {
+                  "role": "CLEARING",
+                  "direction": "CREDIT",
+                  "amount": "0.070000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-INCOME-01",
+                  "subjectCode": "1606"
+                }
+              ]
+            }
+          },
+          {
+            "fundFactId": "15010832",
+            "offsetKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+            "disposalSourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+            "expectedOnce": {
+              "totalDebit": "0.020000",
+              "totalCredit": "0.020000",
+              "lines": [
+                {
+                  "role": "CLEARING",
+                  "direction": "DEBIT",
+                  "amount": "0.020000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+                  "subjectCode": "1606"
+                },
+                {
+                  "role": "BANK",
+                  "direction": "CREDIT",
+                  "amount": "0.020000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-SAME_TIME_NEW_CASH-EXPENSE-01",
+                  "subjectCode": "1002"
+                }
+              ]
+            }
+          }
+        ],
+        "linkOnlyFundGroups": [],
+        "laterSettlementGroups": [],
+        "remainingOpenItems": [],
+        "originalDisposalNetGainOrLoss": "0.035000",
+        "combinedConfirmedDayTotals": {
+          "totalDebit": "0.275000",
+          "totalCredit": "0.275000"
+        },
+        "laterSettlementUnchanged": [
+          "originalDisposalNetGainOrLoss",
+          "netValue",
+          "assetWriteOff"
+        ],
+        "sameTimeNewFundGroupCount": 2,
+        "linkOnlyFundGroupCount": 0,
+        "laterSettlementGroupCount": 0
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-SALE",
+      "code": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15010901",
+        "assetId": "15010902",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-MARCH-03",
+        "scopeEvidenceRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-FULL-CARD",
+        "sourceEvidenceRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.135000",
+        "netValue": "0.015000"
+      },
+      "confirmedDisposalLines": [
+        {
+          "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+          "kind": "DISPOSAL_INCOME",
+          "confirmedAmount": "0.070000",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01-CONFIRMED",
+          "counterpartyId": "15010911",
+          "openItemSubjectCode": "1221",
+          "openItemAuxiliaryCombination": {
+            "CUSTOMER": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-05-BUYER"
+          },
+          "auxiliaryRequirementsEvidenceRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-05-RULES-CUSTOMER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.07",
+            "unsettledAmount": "0.000000"
+          }
+        },
+        {
+          "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+          "kind": "DISPOSAL_EXPENSE",
+          "confirmedAmount": "0.020000",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01-CONFIRMED",
+          "counterpartyId": "15010912",
+          "openItemSubjectCode": "2241",
+          "openItemAuxiliaryCombination": {
+            "SUPPLIER": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-05-VENDOR"
+          },
+          "auxiliaryRequirementsEvidenceRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-05-RULES-SUPPLIER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.02",
+            "unsettledAmount": "0.000000"
+          }
+        }
+      ],
+      "sameTimeFundEvidence": [
+        {
+          "fundFactId": "15010931",
+          "fundFactVersion": "1",
+          "direction": "RECEIPT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.07",
+          "bankAccountId": "15010921",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+          "counterpartyId": "15010911",
+          "authorityResolution": "LINK_EXISTING",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-CONFIRMED-RECEIPT",
+          "originalPostedEntryRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-POSTED-RECEIPT-EFFECT",
+          "originalPostedEntryId": "15010961",
+          "originalPostedEntryVersion": "1",
+          "originalPostedEffect": {
+            "status": "POSTED",
+            "entryVersion": "1",
+            "date": "2026-03-18",
+            "currencyCode": "CNY",
+            "lines": [
+              {
+                "role": "BANK",
+                "direction": "DEBIT",
+                "amount": "0.070000",
+                "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+                "subjectCode": "1002",
+                "originalPostedEntryId": "15010961"
+              },
+              {
+                "role": "CLEARING",
+                "direction": "CREDIT",
+                "amount": "0.070000",
+                "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+                "subjectCode": "1606",
+                "originalPostedEntryId": "15010971"
+              }
+            ]
+          }
+        },
+        {
+          "fundFactId": "15010932",
+          "fundFactVersion": "1",
+          "direction": "PAYMENT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.02",
+          "bankAccountId": "15010921",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+          "counterpartyId": "15010912",
+          "authorityResolution": "LINK_EXISTING",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-CONFIRMED-PAYMENT",
+          "originalPostedEntryRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-POSTED-PAYMENT-EFFECT",
+          "originalPostedEntryId": "15010962",
+          "originalPostedEntryVersion": "1",
+          "originalPostedEffect": {
+            "status": "POSTED",
+            "entryVersion": "1",
+            "date": "2026-03-18",
+            "currencyCode": "CNY",
+            "lines": [
+              {
+                "role": "CLEARING",
+                "direction": "DEBIT",
+                "amount": "0.020000",
+                "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+                "subjectCode": "1606",
+                "originalPostedEntryId": "15010972"
+              },
+              {
+                "role": "BANK",
+                "direction": "CREDIT",
+                "amount": "0.020000",
+                "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+                "subjectCode": "1002",
+                "originalPostedEntryId": "15010962"
+              }
+            ]
+          }
+        }
+      ],
+      "laterFundEvidence": [],
+      "missing07Binding": {
+        "role": "DISPOSAL_GAIN_LOSS",
+        "owner": "P11-M07-BE-19/P11-M07-BE-20",
+        "requiredInput": "本准则本场景本方向的已登记损益启用末级、年版、规则、映射及适用05判定"
+      },
+      "expected": {
+        "disposition": "BALANCED_AMOUNT_AND_SOURCE_CANDIDATE",
+        "assetOriginEffects": [
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.015000",
+            "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "ACCUMULATED_DEPRECIATION",
+            "direction": "DEBIT",
+            "amount": "0.135000",
+            "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+            "subjectCode": "1602"
+          },
+          {
+            "role": "ORIGINAL_VALUE",
+            "direction": "CREDIT",
+            "amount": "0.150000",
+            "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+            "subjectCode": "1601"
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.035000",
+            "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "DISPOSAL_GAIN_LOSS",
+            "direction": "CREDIT",
+            "amount": "0.035000",
+            "sourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-ASSET-01",
+            "subjectCode": "5301"
+          }
+        ],
+        "sameTimeNewFundGroups": [],
+        "linkOnlyFundGroups": [
+          {
+            "fundFactId": "15010931",
+            "offsetKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+            "disposalSourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-INCOME-01",
+            "originalPostedEntryRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-POSTED-RECEIPT-EFFECT",
+            "originalPostedEntryId": "15010961",
+            "originalPostedEntryVersion": "1",
+            "originalPostedEntryStatus": "POSTED",
+            "createsNewVoucherGroup": false,
+            "matchedClearingEntryId": "15010971",
+            "duplicateBankOrClearingEffect": "REJECTED"
+          },
+          {
+            "fundFactId": "15010932",
+            "offsetKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+            "disposalSourceLineKey": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-EXPENSE-01",
+            "originalPostedEntryRef": "SMALL-ASSET-SALE-SAME_EFFECT_ALREADY_POSTED-POSTED-PAYMENT-EFFECT",
+            "originalPostedEntryId": "15010962",
+            "originalPostedEntryVersion": "1",
+            "originalPostedEntryStatus": "POSTED",
+            "createsNewVoucherGroup": false,
+            "matchedClearingEntryId": "15010972",
+            "duplicateBankOrClearingEffect": "REJECTED"
+          }
+        ],
+        "laterSettlementGroups": [],
+        "remainingOpenItems": [],
+        "originalDisposalNetGainOrLoss": "0.035000",
+        "combinedConfirmedDayTotals": {
+          "totalDebit": "0.275000",
+          "totalCredit": "0.275000"
+        },
+        "laterSettlementUnchanged": [
+          "originalDisposalNetGainOrLoss",
+          "netValue",
+          "assetWriteOff"
+        ],
+        "sameTimeNewFundGroupCount": 0,
+        "linkOnlyFundGroupCount": 2,
+        "laterSettlementGroupCount": 0
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-SALE",
+      "code": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15011001",
+        "assetId": "15011002",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-03",
+        "scopeEvidenceRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-FULL-CARD",
+        "sourceEvidenceRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.135000",
+        "netValue": "0.015000"
+      },
+      "confirmedDisposalLines": [
+        {
+          "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+          "kind": "DISPOSAL_INCOME",
+          "confirmedAmount": "0.070000",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01-CONFIRMED",
+          "counterpartyId": "15011011",
+          "openItemSubjectCode": "1221",
+          "openItemAuxiliaryCombination": {
+            "CUSTOMER": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-BUYER"
+          },
+          "auxiliaryRequirementsEvidenceRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-RULES-CUSTOMER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.04",
+            "unsettledAmount": "0.030000"
+          }
+        },
+        {
+          "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+          "kind": "DISPOSAL_EXPENSE",
+          "confirmedAmount": "0.020000",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01-CONFIRMED",
+          "counterpartyId": "15011012",
+          "openItemSubjectCode": "2241",
+          "openItemAuxiliaryCombination": {
+            "SUPPLIER": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-VENDOR"
+          },
+          "auxiliaryRequirementsEvidenceRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-RULES-SUPPLIER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "CONFIRMED",
+            "sameTimeActualAmount": "0.01",
+            "unsettledAmount": "0.010000"
+          }
+        }
+      ],
+      "sameTimeFundEvidence": [
+        {
+          "fundFactId": "15011031",
+          "fundFactVersion": "1",
+          "direction": "RECEIPT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.04",
+          "bankAccountId": "15011021",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+          "counterpartyId": "15011011",
+          "authorityResolution": "NEW_STANDARD_FUND_EFFECT",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-CONFIRMED-RECEIPT"
+        },
+        {
+          "fundFactId": "15011032",
+          "fundFactVersion": "1",
+          "direction": "PAYMENT",
+          "date": "2026-03-18",
+          "currencyCode": "CNY",
+          "amount": "0.01",
+          "bankAccountId": "15011021",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+          "counterpartyId": "15011012",
+          "authorityResolution": "NEW_STANDARD_FUND_EFFECT",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-CONFIRMED-PAYMENT"
+        }
+      ],
+      "laterFundEvidence": [
+        {
+          "fundFactId": "15011033",
+          "fundFactVersion": "1",
+          "direction": "RECEIPT",
+          "date": "2026-04-08",
+          "currencyCode": "CNY",
+          "amount": "0.02",
+          "bankAccountId": "15011021",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+          "counterpartyId": "15011011",
+          "authorityResolution": "NEW_SETTLEMENT_FUND_EFFECT",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-APRIL-CONFIRMED-RECEIPT",
+          "originalPostedEntryRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-RECEIVABLE",
+          "originalPostedEntryId": "15011063",
+          "originalPostedEntryVersion": "1"
+        },
+        {
+          "fundFactId": "15011034",
+          "fundFactVersion": "1",
+          "direction": "PAYMENT",
+          "date": "2026-04-08",
+          "currencyCode": "CNY",
+          "amount": "0.01",
+          "bankAccountId": "15011021",
+          "bankSubjectCode": "1002",
+          "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+          "counterpartyId": "15011012",
+          "authorityResolution": "NEW_SETTLEMENT_FUND_EFFECT",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-APRIL-CONFIRMED-PAYMENT",
+          "originalPostedEntryRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-PAYABLE",
+          "originalPostedEntryId": "15011064",
+          "originalPostedEntryVersion": "1"
+        }
+      ],
+      "missing07Binding": {
+        "role": "DISPOSAL_GAIN_LOSS",
+        "owner": "P11-M07-BE-19/P11-M07-BE-20",
+        "requiredInput": "本准则本场景本方向的已登记损益启用末级、年版、规则、映射及适用05判定"
+      },
+      "expected": {
+        "disposition": "BALANCED_AMOUNT_AND_SOURCE_CANDIDATE",
+        "assetOriginEffects": [
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.015000",
+            "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "ACCUMULATED_DEPRECIATION",
+            "direction": "DEBIT",
+            "amount": "0.135000",
+            "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+            "subjectCode": "1602"
+          },
+          {
+            "role": "ORIGINAL_VALUE",
+            "direction": "CREDIT",
+            "amount": "0.150000",
+            "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+            "subjectCode": "1601"
+          },
+          {
+            "role": "RECEIVABLE",
+            "direction": "DEBIT",
+            "amount": "0.030000",
+            "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "subjectCode": "1221",
+            "auxiliaryCombination": {
+              "CUSTOMER": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-BUYER"
+            }
+          },
+          {
+            "role": "CLEARING",
+            "direction": "CREDIT",
+            "amount": "0.030000",
+            "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.010000",
+            "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "PAYABLE",
+            "direction": "CREDIT",
+            "amount": "0.010000",
+            "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+            "subjectCode": "2241",
+            "auxiliaryCombination": {
+              "SUPPLIER": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-VENDOR"
+            }
+          },
+          {
+            "role": "CLEARING",
+            "direction": "DEBIT",
+            "amount": "0.035000",
+            "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+            "subjectCode": "1606"
+          },
+          {
+            "role": "DISPOSAL_GAIN_LOSS",
+            "direction": "CREDIT",
+            "amount": "0.035000",
+            "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-ASSET-01",
+            "subjectCode": "5301"
+          }
+        ],
+        "sameTimeNewFundGroups": [
+          {
+            "fundFactId": "15011031",
+            "offsetKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "disposalSourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "expectedOnce": {
+              "totalDebit": "0.040000",
+              "totalCredit": "0.040000",
+              "lines": [
+                {
+                  "role": "BANK",
+                  "direction": "DEBIT",
+                  "amount": "0.040000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+                  "subjectCode": "1002"
+                },
+                {
+                  "role": "CLEARING",
+                  "direction": "CREDIT",
+                  "amount": "0.040000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+                  "subjectCode": "1606"
+                }
+              ]
+            }
+          },
+          {
+            "fundFactId": "15011032",
+            "offsetKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+            "disposalSourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+            "expectedOnce": {
+              "totalDebit": "0.010000",
+              "totalCredit": "0.010000",
+              "lines": [
+                {
+                  "role": "CLEARING",
+                  "direction": "DEBIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+                  "subjectCode": "1606"
+                },
+                {
+                  "role": "BANK",
+                  "direction": "CREDIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+                  "subjectCode": "1002"
+                }
+              ]
+            }
+          }
+        ],
+        "linkOnlyFundGroups": [],
+        "laterSettlementGroups": [
+          {
+            "fundFactId": "15011033",
+            "offsetKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-RECEIVABLE",
+            "disposalSourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "expectedOnce": {
+              "totalDebit": "0.020000",
+              "totalCredit": "0.020000",
+              "lines": [
+                {
+                  "role": "BANK",
+                  "direction": "DEBIT",
+                  "amount": "0.020000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+                  "subjectCode": "1002"
+                },
+                {
+                  "role": "RECEIVABLE",
+                  "direction": "CREDIT",
+                  "amount": "0.020000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+                  "subjectCode": "1221",
+                  "auxiliaryCombination": {
+                    "CUSTOMER": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-BUYER"
+                  }
+                }
+              ]
+            },
+            "originalPostedEntryRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-RECEIVABLE",
+            "originalPostedEntryVersion": "1",
+            "originalOpenAmount": "0.030000",
+            "remainingOpenAmount": "0.010000",
+            "originalPostedEntryId": "15011063",
+            "originalPostedEntryStatus": "POSTED"
+          },
+          {
+            "fundFactId": "15011034",
+            "offsetKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-PAYABLE",
+            "disposalSourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+            "expectedOnce": {
+              "totalDebit": "0.010000",
+              "totalCredit": "0.010000",
+              "lines": [
+                {
+                  "role": "PAYABLE",
+                  "direction": "DEBIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+                  "subjectCode": "2241",
+                  "auxiliaryCombination": {
+                    "SUPPLIER": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-05-VENDOR"
+                  }
+                },
+                {
+                  "role": "BANK",
+                  "direction": "CREDIT",
+                  "amount": "0.010000",
+                  "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-EXPENSE-01",
+                  "subjectCode": "1002"
+                }
+              ]
+            },
+            "originalPostedEntryRef": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-MARCH-POSTED-PAYABLE",
+            "originalPostedEntryVersion": "1",
+            "originalOpenAmount": "0.010000",
+            "remainingOpenAmount": "0.000000",
+            "originalPostedEntryId": "15011064",
+            "originalPostedEntryStatus": "POSTED"
+          }
+        ],
+        "remainingOpenItems": [
+          {
+            "sourceLineKey": "SMALL-ASSET-SALE-PARTIAL_SAME_TIME_THEN_SETTLE-INCOME-01",
+            "subjectCode": "1221",
+            "amount": "0.010000"
+          }
+        ],
+        "originalDisposalNetGainOrLoss": "0.035000",
+        "combinedConfirmedDayTotals": {
+          "totalDebit": "0.275000",
+          "totalCredit": "0.275000"
+        },
+        "laterSettlementUnchanged": [
+          "originalDisposalNetGainOrLoss",
+          "netValue",
+          "assetWriteOff"
+        ],
+        "sameTimeNewFundGroupCount": 2,
+        "linkOnlyFundGroupCount": 0,
+        "laterSettlementGroupCount": 2
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-SALE",
+      "code": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15011101",
+        "assetId": "15011102",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-MARCH-03",
+        "scopeEvidenceRef": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-FULL-CARD",
+        "sourceEvidenceRef": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.135000",
+        "netValue": "0.015000"
+      },
+      "confirmedDisposalLines": [
+        {
+          "sourceLineKey": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-INCOME-01",
+          "kind": "DISPOSAL_INCOME",
+          "confirmedAmount": "0.070000",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-INCOME-01-CONFIRMED",
+          "counterpartyId": "15011111",
+          "openItemSubjectCode": "1221",
+          "openItemAuxiliaryCombination": {
+            "CUSTOMER": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-05-BUYER"
+          },
+          "auxiliaryRequirementsEvidenceRef": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-05-RULES-CUSTOMER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "UNKNOWN",
+            "authorityResolution": "UNKNOWN"
+          }
+        },
+        {
+          "sourceLineKey": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-EXPENSE-01",
+          "kind": "DISPOSAL_EXPENSE",
+          "confirmedAmount": "0.020000",
+          "confirmationEvidenceRef": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-EXPENSE-01-CONFIRMED",
+          "counterpartyId": "15011112",
+          "openItemSubjectCode": "2241",
+          "openItemAuxiliaryCombination": {
+            "SUPPLIER": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-05-VENDOR"
+          },
+          "auxiliaryRequirementsEvidenceRef": "SMALL-ASSET-SALE-UNKNOWN_CASH_SOURCE-05-RULES-SUPPLIER",
+          "settlementSplit": {
+            "cashEvidenceStatus": "UNKNOWN",
+            "authorityResolution": "UNKNOWN"
+          }
+        }
+      ],
+      "sameTimeFundEvidence": [],
+      "laterFundEvidence": [],
+      "expected": {
+        "disposition": "BLOCKED_UNVERIFIED_FUNDS",
+        "assetVoucherGroupCount": 0,
+        "newFundVoucherGroupCount": 0,
+        "reason": "现金来源及同一会计影响待核。已有收入、费用确认继续保留，未知资金不得视为已收付或已证未收付。"
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-SALE",
+      "code": "SMALL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS",
+      "versionNo": 1,
+      "header": {
+        "disposalId": "15011201",
+        "assetId": "15011202",
+        "sourceVersion": "1",
+        "disposalMethod": "出售",
+        "confirmationDate": "2026-03-18",
+        "accountingDate": "2026-03-18",
+        "currencyCode": "CNY",
+        "confirmedScope": "WHOLE_ASSET",
+        "currentDepreciationProof": "SMALL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-MARCH-03",
+        "scopeEvidenceRef": "SMALL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-FULL-CARD",
+        "sourceEvidenceRef": "SMALL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-CONFIRMED"
+      },
+      "assetLine": {
+        "sourceLineKey": "SMALL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-ASSET-01",
+        "originalValue": "0.150000",
+        "accumulatedDepreciation": "0.150000",
+        "netValue": "0.000000"
+      },
+      "confirmedDisposalLines": [],
+      "sameTimeFundEvidence": [],
+      "laterFundEvidence": [],
+      "expected": {
+        "disposition": "BALANCED_AMOUNT_AND_SOURCE_CANDIDATE",
+        "assetOriginEffects": [
+          {
+            "role": "ACCUMULATED_DEPRECIATION",
+            "direction": "DEBIT",
+            "amount": "0.150000",
+            "sourceLineKey": "SMALL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-ASSET-01",
+            "subjectCode": "1602"
+          },
+          {
+            "role": "ORIGINAL_VALUE",
+            "direction": "CREDIT",
+            "amount": "0.150000",
+            "sourceLineKey": "SMALL-ASSET-SALE-ZERO_NET_NONZERO_COMPONENTS-ASSET-01",
+            "subjectCode": "1601"
+          }
+        ],
+        "sameTimeNewFundGroups": [],
+        "linkOnlyFundGroups": [],
+        "laterSettlementGroups": [],
+        "remainingOpenItems": [],
+        "originalDisposalNetGainOrLoss": "0.000000",
+        "combinedConfirmedDayTotals": {
+          "totalDebit": "0.150000",
+          "totalCredit": "0.150000"
+        },
+        "laterSettlementUnchanged": [
+          "originalDisposalNetGainOrLoss",
+          "netValue",
+          "assetWriteOff"
+        ],
+        "sameTimeNewFundGroupCount": 0,
+        "linkOnlyFundGroupCount": 0,
+        "laterSettlementGroupCount": 0
+      }
+    }
+  ],
+  "gainLossRejectionCases": [
+    {
+      "code": "GENERAL-ASSET-SALE-MISSING_GAIN_LOSS_MAPPING",
+      "versionNo": 1,
+      "registrationCode": "GENERAL-ASSET-SALE",
+      "inputCaseCode": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL",
+      "replaceIsolatedGainLossConfiguration": null,
+      "expected": {
+        "disposition": "REJECTED",
+        "reasonSemantic": "GAIN_LOSS_MAPPING_NOT_FOUND",
+        "matchedVoucherGroupCount": 0,
+        "eligibleForPublication": false
+      }
+    },
+    {
+      "code": "GENERAL-ASSET-SALE-WRONG_GAIN_LOSS_SUBJECT",
+      "versionNo": 1,
+      "registrationCode": "GENERAL-ASSET-SALE",
+      "inputCaseCode": "GENERAL-ASSET-SALE-OPEN_AND_LATER_PARTIAL",
+      "replaceIsolatedGainLossConfiguration": {
+        "configurationCode": "TRIAL-GENERAL-ASSET-SALE-GAIN-LOSS",
+        "configurationVersionNo": 1,
+        "scope": "ISOLATED_TRIAL_SAMPLE",
+        "standard": "enterprise",
+        "disposalMethod": "出售",
+        "subjectYear": 2026,
+        "subjectVersionCode": "SYS-GENERAL-2026-v2",
+        "netSign": "GAIN",
+        "direction": "CREDIT",
+        "subjectCode": "1606"
+      },
+      "expected": {
+        "disposition": "REJECTED",
+        "reasonSemantic": "GAIN_LOSS_SUBJECT_OUT_OF_SCOPE",
+        "matchedVoucherGroupCount": 0,
+        "eligibleForPublication": false
+      }
+    },
+    {
+      "code": "SMALL-ASSET-SALE-MISSING_GAIN_LOSS_MAPPING",
+      "versionNo": 1,
+      "registrationCode": "SMALL-ASSET-SALE",
+      "inputCaseCode": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL",
+      "replaceIsolatedGainLossConfiguration": null,
+      "expected": {
+        "disposition": "REJECTED",
+        "reasonSemantic": "GAIN_LOSS_MAPPING_NOT_FOUND",
+        "matchedVoucherGroupCount": 0,
+        "eligibleForPublication": false
+      }
+    },
+    {
+      "code": "SMALL-ASSET-SALE-WRONG_GAIN_LOSS_SUBJECT",
+      "versionNo": 1,
+      "registrationCode": "SMALL-ASSET-SALE",
+      "inputCaseCode": "SMALL-ASSET-SALE-OPEN_AND_LATER_PARTIAL",
+      "replaceIsolatedGainLossConfiguration": {
+        "configurationCode": "TRIAL-SMALL-ASSET-SALE-GAIN-LOSS",
+        "configurationVersionNo": 1,
+        "scope": "ISOLATED_TRIAL_SAMPLE",
+        "standard": "small",
+        "disposalMethod": "出售",
+        "subjectYear": 2026,
+        "subjectVersionCode": "SYS-SMALL-2026-v1",
+        "netSign": "GAIN",
+        "direction": "CREDIT",
+        "subjectCode": "1606"
+      },
+      "expected": {
+        "disposition": "REJECTED",
+        "reasonSemantic": "GAIN_LOSS_SUBJECT_OUT_OF_SCOPE",
+        "matchedVoucherGroupCount": 0,
+        "eligibleForPublication": false
+      }
+    }
+  ]
+}

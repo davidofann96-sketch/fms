@@ -1,0 +1,1385 @@
+{
+  "definitionVersion": 1,
+  "templateCode": "GENERAL-PS",
+  "templateName": "会企02表",
+  "accountingStandard": "enterprise",
+  "reportType": "利润表",
+  "subjectFiscalYear": 2026,
+  "visibleColumns": [
+    "项目",
+    "行次",
+    "期间模式：仅当前期间",
+    "本年累计金额"
+  ],
+  "lines": [
+    {
+      "lineNo": 1,
+      "itemKey": "OPERATING_REVENUE",
+      "itemCode": "OPERATING_REVENUE",
+      "itemName": "一、营业收入",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6001",
+        "6051"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP01",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6001"
+          },
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6051"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 2,
+      "itemKey": "OPERATING_COST",
+      "itemCode": "OPERATING_COST",
+      "itemName": "减：营业成本",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6401",
+        "6402"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP02",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6401"
+          },
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6402"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 3,
+      "itemKey": "TAXES_AND_SURCHARGES",
+      "itemCode": "TAXES_AND_SURCHARGES",
+      "itemName": "税金及附加",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6403"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP03",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6403"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 4,
+      "itemKey": "SELLING_EXPENSES",
+      "itemCode": "SELLING_EXPENSES",
+      "itemName": "销售费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6601"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP04",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6601"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 5,
+      "itemKey": "ADMIN_EXPENSES",
+      "itemCode": "ADMIN_EXPENSES",
+      "itemName": "管理费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6602"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP05",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6602"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 6,
+      "itemKey": "R_AND_D_EXPENSES",
+      "itemCode": "R_AND_D_EXPENSES",
+      "itemName": "研发费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6604"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP06",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT_WITH_CONFIGURED_ITEMS",
+            "sign": "ADD",
+            "subjectCode": "6604",
+            "partition": "研发费用"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 7,
+      "itemKey": "FINANCE_EXPENSES",
+      "itemCode": "FINANCE_EXPENSES",
+      "itemName": "财务费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6603"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP07",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6603"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 8,
+      "itemKey": "INTEREST_EXPENSE",
+      "itemCode": "INTEREST_EXPENSE",
+      "itemName": "其中：利息费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP08",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "FINANCE_EXPENSES",
+            "partition": "利息支出"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 9,
+      "itemKey": "INTEREST_INCOME",
+      "itemCode": "INTEREST_INCOME",
+      "itemName": "利息收入",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP09",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_CREDIT",
+            "sign": "ADD",
+            "itemKey": "FINANCE_EXPENSES",
+            "partition": "利息收入"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 10,
+      "itemKey": "OTHER_INCOME",
+      "itemCode": "OTHER_INCOME",
+      "itemName": "加：其他收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6117"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP10",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6117"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 11,
+      "itemKey": "INVESTMENT_INCOME",
+      "itemCode": "INVESTMENT_INCOME",
+      "itemName": "投资收益（损失以“-”号填列）",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6111"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP11",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6111"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 12,
+      "itemKey": "ASSOCIATE_INVESTMENT_INCOME",
+      "itemCode": "ASSOCIATE_INVESTMENT_INCOME",
+      "itemName": "其中：对联营企业和合营企业的投资收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP12",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "INVESTMENT_INCOME",
+            "partition": "联营企业和合营企业权益法投资收益"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 13,
+      "itemKey": "AMORTIZED_COST_DERECOGNITION_INCOME",
+      "itemCode": "AMORTIZED_COST_DERECOGNITION_INCOME",
+      "itemName": "以摊余成本计量的金融资产终止确认收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP13",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "INVESTMENT_INCOME",
+            "partition": "以摊余成本计量的债权投资终止确认收益"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 14,
+      "itemKey": "NET_HEDGE_INCOME",
+      "itemCode": "NET_HEDGE_INCOME",
+      "itemName": "净敞口套期收益（损失以“-”号填列）",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP14",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CONFIGURED_NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "partition": "净敞口套期收益"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 15,
+      "itemKey": "FAIR_VALUE_CHANGE_INCOME",
+      "itemCode": "FAIR_VALUE_CHANGE_INCOME",
+      "itemName": "公允价值变动收益（损失以“-”号填列）",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6101"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP15",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6101"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 16,
+      "itemKey": "CREDIT_IMPAIRMENT_LOSS",
+      "itemCode": "CREDIT_IMPAIRMENT_LOSS",
+      "itemName": "信用减值损失（损失以“-”号填列）",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6702"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP16",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6702"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 17,
+      "itemKey": "ASSET_IMPAIRMENT_LOSS",
+      "itemCode": "ASSET_IMPAIRMENT_LOSS",
+      "itemName": "资产减值损失（损失以“-”号填列）",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6701"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP17",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6701"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 18,
+      "itemKey": "ASSET_DISPOSAL_INCOME",
+      "itemCode": "ASSET_DISPOSAL_INCOME",
+      "itemName": "资产处置收益（损失以“-”号填列）",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6115"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP18",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6115"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 19,
+      "itemKey": "OPERATING_PROFIT",
+      "itemCode": "OPERATING_PROFIT",
+      "itemName": "二、营业利润（亏损以“-”号填列）",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "OPERATING_REVENUE-OPERATING_COST-TAXES_AND_SURCHARGES-SELLING_EXPENSES-ADMIN_EXPENSES-R_AND_D_EXPENSES-FINANCE_EXPENSES+OTHER_INCOME+INVESTMENT_INCOME+NET_HEDGE_INCOME+FAIR_VALUE_CHANGE_INCOME+CREDIT_IMPAIRMENT_LOSS+ASSET_IMPAIRMENT_LOSS+ASSET_DISPOSAL_INCOME",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP19",
+        "section": "营业利润",
+        "role": "合计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 20,
+      "itemKey": "NON_OPERATING_INCOME",
+      "itemCode": "NON_OPERATING_INCOME",
+      "itemName": "加：营业外收入",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6301"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP20",
+        "section": "利润总额",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6301"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 21,
+      "itemKey": "NON_OPERATING_EXPENSES",
+      "itemCode": "NON_OPERATING_EXPENSES",
+      "itemName": "减：营业外支出",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6711"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP21",
+        "section": "利润总额",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6711"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 22,
+      "itemKey": "PROFIT_TOTAL",
+      "itemCode": "PROFIT_TOTAL",
+      "itemName": "三、利润总额（亏损总额以“-”号填列）",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "OPERATING_PROFIT+NON_OPERATING_INCOME-NON_OPERATING_EXPENSES",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP22",
+        "section": "利润总额",
+        "role": "合计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 23,
+      "itemKey": "INCOME_TAX_EXPENSE",
+      "itemCode": "INCOME_TAX_EXPENSE",
+      "itemName": "减：所得税费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "6801"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP23",
+        "section": "净利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "6801"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 24,
+      "itemKey": "NET_PROFIT",
+      "itemCode": "NET_PROFIT",
+      "itemName": "四、净利润（净亏损以“-”号填列）",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "PROFIT_TOTAL-INCOME_TAX_EXPENSE",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP24",
+        "section": "净利润",
+        "role": "合计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 25,
+      "itemKey": "CONTINUING_OPERATIONS_NET_PROFIT",
+      "itemCode": "CONTINUING_OPERATIONS_NET_PROFIT",
+      "itemName": "（一）持续经营净利润",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP25",
+        "section": "净利润",
+        "role": "分解展示",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "NET_PROFIT_BY_OPERATION",
+            "sign": "SIGNED",
+            "itemKey": "NET_PROFIT",
+            "partition": "持续经营"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 26,
+      "itemKey": "DISCONTINUED_OPERATIONS_NET_PROFIT",
+      "itemCode": "DISCONTINUED_OPERATIONS_NET_PROFIT",
+      "itemName": "（二）终止经营净利润",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP26",
+        "section": "净利润",
+        "role": "分解展示",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "NET_PROFIT_BY_OPERATION",
+            "sign": "SIGNED",
+            "itemKey": "NET_PROFIT",
+            "partition": "终止经营"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 27,
+      "itemKey": "OTHER_COMPREHENSIVE_AFTER_TAX",
+      "itemCode": "OTHER_COMPREHENSIVE_AFTER_TAX",
+      "itemName": "五、其他综合收益的税后净额",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "NON_RECLASSIFIABLE_OCI+RECLASSIFIABLE_OCI",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP27",
+        "section": "其他综合收益及综合收益总额",
+        "role": "合计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 28,
+      "itemKey": "NON_RECLASSIFIABLE_OCI",
+      "itemCode": "NON_RECLASSIFIABLE_OCI",
+      "itemName": "（一）不能重分类进损益的其他综合收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "400301"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP28",
+        "section": "其他综合收益及综合收益总额",
+        "role": "分类取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "AFTER_TAX_OTHER_COMPREHENSIVE_INCOME",
+            "sign": "ADD",
+            "subjectCode": "400301",
+            "partition": "不能重分类进损益"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 29,
+      "itemKey": "PENSION_REMEASUREMENT",
+      "itemCode": "PENSION_REMEASUREMENT",
+      "itemName": "1.重新计量设定受益计划变动额",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP29",
+        "section": "其他综合收益及综合收益总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "NON_RECLASSIFIABLE_OCI",
+            "partition": "重新计量设定受益计划变动额"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 30,
+      "itemKey": "EQUITY_METHOD_NON_RECLASSIFIABLE_OCI",
+      "itemCode": "EQUITY_METHOD_NON_RECLASSIFIABLE_OCI",
+      "itemName": "2.权益法下不能转损益的其他综合收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP30",
+        "section": "其他综合收益及综合收益总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "NON_RECLASSIFIABLE_OCI",
+            "partition": "权益法下不能转损益的其他综合收益"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 31,
+      "itemKey": "EQUITY_INSTRUMENT_FAIR_VALUE_CHANGE",
+      "itemCode": "EQUITY_INSTRUMENT_FAIR_VALUE_CHANGE",
+      "itemName": "3.其他权益工具投资公允价值变动",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP31",
+        "section": "其他综合收益及综合收益总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "NON_RECLASSIFIABLE_OCI",
+            "partition": "其他权益工具投资公允价值变动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 32,
+      "itemKey": "OWN_CREDIT_RISK_CHANGE",
+      "itemCode": "OWN_CREDIT_RISK_CHANGE",
+      "itemName": "4.企业自身信用风险公允价值变动",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP32",
+        "section": "其他综合收益及综合收益总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "NON_RECLASSIFIABLE_OCI",
+            "partition": "企业自身信用风险公允价值变动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 33,
+      "itemKey": "OTHER_NON_RECLASSIFIABLE_OCI",
+      "itemCode": "OTHER_NON_RECLASSIFIABLE_OCI",
+      "itemName": "……",
+      "itemType": "文本行",
+      "displayType": "文本",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP-T01",
+        "section": "其他综合收益及综合收益总额",
+        "role": "文本行",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 34,
+      "itemKey": "RECLASSIFIABLE_OCI",
+      "itemCode": "RECLASSIFIABLE_OCI",
+      "itemName": "（二）将重分类进损益的其他综合收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "400302"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP33",
+        "section": "其他综合收益及综合收益总额",
+        "role": "分类取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "AFTER_TAX_OTHER_COMPREHENSIVE_INCOME",
+            "sign": "ADD",
+            "subjectCode": "400302",
+            "partition": "将重分类进损益"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 35,
+      "itemKey": "EQUITY_METHOD_RECLASSIFIABLE_OCI",
+      "itemCode": "EQUITY_METHOD_RECLASSIFIABLE_OCI",
+      "itemName": "1.权益法下可转损益的其他综合收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP34",
+        "section": "其他综合收益及综合收益总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "RECLASSIFIABLE_OCI",
+            "partition": "权益法下可转损益的其他综合收益"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 36,
+      "itemKey": "OTHER_DEBT_FAIR_VALUE_CHANGE",
+      "itemCode": "OTHER_DEBT_FAIR_VALUE_CHANGE",
+      "itemName": "2.其他债权投资公允价值变动",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP35",
+        "section": "其他综合收益及综合收益总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "RECLASSIFIABLE_OCI",
+            "partition": "其他债权投资公允价值变动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 37,
+      "itemKey": "FINANCIAL_ASSET_RECLASSIFICATION",
+      "itemCode": "FINANCIAL_ASSET_RECLASSIFICATION",
+      "itemName": "3.金融资产重分类计入其他综合收益的金额",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP36",
+        "section": "其他综合收益及综合收益总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "RECLASSIFIABLE_OCI",
+            "partition": "金融资产重分类计入其他综合收益的金额"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 38,
+      "itemKey": "OTHER_DEBT_IMPAIRMENT",
+      "itemCode": "OTHER_DEBT_IMPAIRMENT",
+      "itemName": "4.其他债权投资信用减值准备",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP37",
+        "section": "其他综合收益及综合收益总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "RECLASSIFIABLE_OCI",
+            "partition": "其他债权投资信用减值准备"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 39,
+      "itemKey": "CASH_FLOW_HEDGE_RESERVE",
+      "itemCode": "CASH_FLOW_HEDGE_RESERVE",
+      "itemName": "5.现金流量套期储备",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP38",
+        "section": "其他综合收益及综合收益总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "RECLASSIFIABLE_OCI",
+            "partition": "现金流量套期储备"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 40,
+      "itemKey": "FOREIGN_CURRENCY_TRANSLATION",
+      "itemCode": "FOREIGN_CURRENCY_TRANSLATION",
+      "itemName": "6.外币财务报表折算差额",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP39",
+        "section": "其他综合收益及综合收益总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "RECLASSIFIABLE_OCI",
+            "partition": "外币财务报表折算差额"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 41,
+      "itemKey": "OTHER_RECLASSIFIABLE_OCI",
+      "itemCode": "OTHER_RECLASSIFIABLE_OCI",
+      "itemName": "……",
+      "itemType": "文本行",
+      "displayType": "文本",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP-T02",
+        "section": "其他综合收益及综合收益总额",
+        "role": "文本行",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 42,
+      "itemKey": "TOTAL_COMPREHENSIVE_INCOME",
+      "itemCode": "TOTAL_COMPREHENSIVE_INCOME",
+      "itemName": "六、综合收益总额",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "NET_PROFIT+OTHER_COMPREHENSIVE_AFTER_TAX",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP40",
+        "section": "其他综合收益及综合收益总额",
+        "role": "合计",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 43,
+      "itemKey": "EARNINGS_PER_SHARE",
+      "itemCode": "EARNINGS_PER_SHARE",
+      "itemName": "七、每股收益",
+      "itemType": "标题行",
+      "displayType": "标题",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP41",
+        "section": "每股收益",
+        "role": "分组",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 44,
+      "itemKey": "BASIC_EARNINGS_PER_SHARE",
+      "itemCode": "BASIC_EARNINGS_PER_SHARE",
+      "itemName": "（一）基本每股收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP42",
+        "section": "每股收益",
+        "role": "每股收益",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "BASIC_EPS",
+            "sign": "SIGNED",
+            "partition": "适用列"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 45,
+      "itemKey": "DILUTED_EARNINGS_PER_SHARE",
+      "itemCode": "DILUTED_EARNINGS_PER_SHARE",
+      "itemName": "（二）稀释每股收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GP43",
+        "section": "每股收益",
+        "role": "每股收益",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "DILUTED_EPS",
+            "sign": "SIGNED",
+            "partition": "适用列"
+          }
+        ]
+      }
+    }
+  ]
+}

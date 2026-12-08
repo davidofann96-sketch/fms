@@ -1,0 +1,504 @@
+/* THEME_SET_1 lives on the document root so teleported controls inherit it. */
+@media screen {
+  :root {
+    --fms-theme-base-version: THEME_SET_1;
+    --fms-text: #1f2937;
+    --fms-text-muted: #4b5563;
+    --fms-page-bg: #f5f7fb;
+    --fms-surface: #ffffff;
+    --fms-divider: #e5e7eb;
+
+    --el-color-primary: #1d4ed8;
+    --el-color-primary-rgb: 29, 78, 216;
+    --el-color-primary-light-3: #1e40af;
+    --el-color-primary-dark-2: #1e3a8a;
+    --el-color-primary-light-9: #eff6ff;
+    --el-color-primary-light-5: var(--el-color-primary);
+    --el-color-primary-light-7: var(--el-color-primary-light-9);
+    --el-color-primary-light-8: var(--el-color-primary-light-9);
+
+    --el-color-success: #166534;
+    --el-color-success-rgb: 22, 101, 52;
+    --el-color-success-light-3: var(--el-color-success);
+    --el-color-success-light-5: var(--el-color-success);
+    --el-color-success-light-7: var(--el-color-success-light-9);
+    --el-color-success-light-8: var(--el-color-success-light-9);
+    --el-color-success-light-9: #f0fdf4;
+    --el-color-success-dark-2: var(--el-color-success);
+
+    --el-color-warning: #92400e;
+    --el-color-warning-rgb: 146, 64, 14;
+    --el-color-warning-light-3: var(--el-color-warning);
+    --el-color-warning-light-5: var(--el-color-warning);
+    --el-color-warning-light-7: var(--el-color-warning-light-9);
+    --el-color-warning-light-8: var(--el-color-warning-light-9);
+    --el-color-warning-light-9: #fffbeb;
+    --el-color-warning-dark-2: var(--el-color-warning);
+
+    --el-color-danger: #b91c1c;
+    --el-color-danger-rgb: 185, 28, 28;
+    --el-color-danger-light-3: var(--el-color-danger);
+    --el-color-danger-light-5: var(--el-color-danger);
+    --el-color-danger-light-7: var(--el-color-danger-light-9);
+    --el-color-danger-light-8: var(--el-color-danger-light-9);
+    --el-color-danger-light-9: #fef2f2;
+    --el-color-danger-dark-2: var(--el-color-danger);
+    --el-color-error: var(--el-color-danger);
+    --el-color-error-rgb: var(--el-color-danger-rgb);
+    --el-color-error-light-3: var(--el-color-danger-light-3);
+    --el-color-error-light-5: var(--el-color-danger-light-5);
+    --el-color-error-light-7: var(--el-color-danger-light-7);
+    --el-color-error-light-8: var(--el-color-danger-light-8);
+    --el-color-error-light-9: var(--el-color-danger-light-9);
+    --el-color-error-dark-2: var(--el-color-danger-dark-2);
+
+    --el-color-info: #1e40af;
+    --el-color-info-rgb: 30, 64, 175;
+    --el-color-info-light-3: var(--el-color-info);
+    --el-color-info-light-5: var(--el-color-info);
+    --el-color-info-light-7: var(--el-color-info-light-9);
+    --el-color-info-light-8: var(--el-color-info-light-9);
+    --el-color-info-light-9: #eff6ff;
+    --el-color-info-dark-2: var(--el-color-info);
+
+    --el-text-color-primary: var(--fms-text);
+    --el-text-color-regular: var(--el-text-color-primary);
+    --el-text-color-secondary: var(--fms-text-muted);
+    --el-text-color-placeholder: var(--el-text-color-secondary);
+    --el-text-color-disabled: var(--el-text-color-secondary);
+    --el-bg-color: var(--fms-surface);
+    --el-bg-color-page: var(--fms-page-bg);
+    --el-bg-color-overlay: var(--el-bg-color);
+    --el-fill-color-blank: var(--el-bg-color);
+    --el-fill-color-light: #f3f4f6;
+    --el-disabled-bg-color: var(--el-fill-color-light);
+    --el-disabled-text-color: var(--el-text-color-secondary);
+    --el-border-color: #6b7280;
+    --el-disabled-border-color: var(--el-border-color);
+    --el-border-color-light: var(--fms-divider);
+    --el-border-color-lighter: var(--el-border-color-light);
+    --el-menu-border-color: var(--el-border-color-light);
+    --el-menu-active-color: var(--el-color-primary);
+    --el-menu-hover-text-color: var(--el-color-primary);
+    --el-menu-hover-bg-color: var(--el-color-primary-light-9);
+    --el-menu-item-hover-fill: var(--el-color-primary-light-9);
+  }
+
+  html[data-tenant-theme="TEAL"] {
+    --el-color-primary: #0f766e;
+    --el-color-primary-rgb: 15, 118, 110;
+    --el-color-primary-light-3: #115e59;
+    --el-color-primary-dark-2: #134e4a;
+    --el-color-primary-light-9: #f0fdfa;
+  }
+
+  html[data-tenant-theme="VIOLET"] {
+    --el-color-primary: #6d28d9;
+    --el-color-primary-rgb: 109, 40, 217;
+    --el-color-primary-light-3: #5b21b6;
+    --el-color-primary-dark-2: #4c1d95;
+    --el-color-primary-light-9: #f5f3ff;
+  }
+
+  .tenant-theme-style-notice {
+    position: fixed;
+    inset-inline-end: 1rem;
+    inset-block-end: 1rem;
+    max-inline-size: calc(100% - 2rem);
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    color: var(--el-color-warning, #92400e);
+    background: var(--el-color-warning-light-9, #fffbeb);
+    pointer-events: none;
+  }
+
+  .el-button:not(:where(.el-button--primary, .el-button--success, .el-button--warning,
+    .el-button--danger, .el-button--info, .el-button--text)),
+  .el-button--primary.is-plain {
+    --el-button-text-color: var(--el-color-primary);
+    --el-button-active-color: var(--el-color-primary-dark-2);
+    --el-button-active-text-color: var(--el-color-primary-dark-2);
+    --el-button-hover-text-color: var(--el-color-primary-light-3);
+    --el-button-hover-link-text-color: var(--el-color-primary-light-3);
+    --el-button-hover-bg-color: var(--el-color-primary-light-9);
+    --el-button-active-bg-color: var(--el-color-primary-light-9);
+    --el-button-hover-border-color: var(--el-color-primary);
+  }
+
+  .el-button.is-disabled {
+    --el-button-disabled-text-color: var(--el-disabled-text-color);
+    --el-button-disabled-bg-color: var(--el-disabled-bg-color);
+    --el-button-disabled-border-color: var(--el-disabled-border-color);
+  }
+
+  .el-link.is-disabled {
+    --el-link-disabled-text-color: var(--el-disabled-text-color);
+  }
+
+  .el-menu-item.is-disabled,
+  .el-switch.is-disabled {
+    opacity: 1;
+  }
+
+  .el-menu-item.is-disabled,
+  .el-switch.is-disabled .el-switch__label,
+  .el-switch.is-disabled .el-switch__inner-wrapper {
+    color: var(--el-disabled-text-color);
+  }
+
+  .el-pagination {
+    --el-pagination-button-disabled-bg-color: var(--el-disabled-bg-color);
+  }
+
+  .el-switch.is-disabled .el-switch__core {
+    background-color: var(--el-disabled-bg-color);
+    border-color: var(--el-disabled-border-color);
+  }
+
+  .el-switch.is-disabled .el-switch__action {
+    background-color: var(--el-disabled-border-color);
+  }
+
+  .el-menu-item.is-active:not(.is-disabled),
+  .el-select-dropdown__item.is-selected:not(.is-disabled),
+  .el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+    background-color: var(--el-color-primary-light-9);
+  }
+
+  a[href]:not(.el-link) {
+    color: var(--el-color-primary);
+    text-decoration: underline;
+  }
+
+  a[href]:not(.el-link):hover {
+    color: var(--el-color-primary-light-3);
+  }
+
+  /* Element Plus resets several focused outlines and hides the native choice inputs. */
+  :root :is(a[href], button, input, select, textarea, [tabindex], .el-tree-node):focus-visible:not(:where(
+    .el-input__inner, .el-select__input, .el-range-input, .el-textarea__inner)),
+  .el-button.is-text:not(.is-disabled):focus-visible,
+  .el-message .el-message__closeBtn:focus-visible,
+  .el-checkbox .el-checkbox__original:focus-visible + .el-checkbox__inner,
+  .el-checkbox-button__original:focus-visible + .el-checkbox-button__inner,
+  .el-radio__original:focus-visible + .el-radio__inner,
+  .el-radio-button__original-radio:focus-visible + .el-radio-button__inner,
+  .el-switch__input:focus-visible ~ .el-switch__core,
+  :root .el-date-table td:not(.disabled):focus-visible .el-date-table-cell__text {
+    outline: 2px solid var(--el-color-primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--el-color-white);
+  }
+
+  .el-form-item.is-error {
+    --fms-field-focus-border: var(--el-color-danger);
+  }
+
+  .el-textarea__inner:focus-visible,
+  .el-input__wrapper:has(.el-input__inner:focus-visible),
+  .el-select__wrapper:has(.el-select__input:focus-visible),
+  .el-date-editor.el-range-editor:has(.el-range-input:focus-visible) {
+    outline: 2px solid var(--el-color-primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 1px var(--fms-field-focus-border, var(--el-color-primary)) inset,
+      0 0 0 2px var(--el-color-white);
+  }
+}
+
+@media print {
+  .tenant-theme-style-notice {
+    display: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--fms-text, #1f2937);
+  background: var(--fms-page-bg, #f5f7fb);
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) 420px;
+}
+
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px;
+  background: #17324d;
+  color: #ffffff;
+}
+
+.login-brand h1 {
+  margin: 0 0 16px;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.login-brand p {
+  margin: 0;
+  color: #dbeafe;
+}
+
+.login-panel {
+  align-self: center;
+  margin: 32px;
+  padding: 32px;
+  background: var(--fms-surface, #ffffff);
+  border: 1px solid var(--fms-divider, #e5e7eb);
+  border-radius: 8px;
+}
+
+.login-panel h2 {
+  margin: 0 0 24px;
+  font-size: 22px;
+}
+
+.login-button,
+.wecom-button {
+  width: 100%;
+  margin: 8px 0 0;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.side-nav {
+  background: var(--fms-surface, #ffffff);
+  border-right: 1px solid var(--fms-divider, #e5e7eb);
+}
+
+.nav-title {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--fms-divider, #e5e7eb);
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--fms-surface, #ffffff);
+  border-bottom: 1px solid var(--fms-divider, #e5e7eb);
+}
+
+.center-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.page-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-header h1,
+.page-header h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--fms-text-muted, #6b7280);
+  line-height: 1.5;
+}
+
+.page-alert {
+  max-width: 760px;
+}
+
+.metric {
+  display: block;
+  font-size: 24px;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.metric-small {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.sub-text {
+  display: block;
+  margin-top: 6px;
+  color: var(--fms-text-muted, #6b7280);
+  font-size: 12px;
+}
+
+.button-row,
+.sync-grid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--fms-divider, #e5e7eb);
+  border-radius: 6px;
+  background: var(--fms-surface, #ffffff);
+}
+
+.filter-bar .el-form-item {
+  margin: 0;
+}
+
+.filter-bar .el-button + .el-button {
+  margin-left: 0;
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.display-settings {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ledger-format-note {
+  margin: -4px 0 0;
+  color: var(--fms-text-muted, #6b7280);
+  font-size: 13px;
+}
+
+.filter-select {
+  width: 150px;
+}
+
+.form-control {
+  width: 220px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.summary-grid.four-columns {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.summary-item {
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 18px;
+  border: 1px solid var(--fms-divider, #e5e7eb);
+  border-radius: 6px;
+  background: var(--fms-surface, #ffffff);
+}
+
+.summary-item span {
+  color: var(--fms-text-muted, #6b7280);
+  font-size: 14px;
+}
+
+.summary-item strong {
+  margin-top: 10px;
+  color: var(--fms-text, #111827);
+  font-size: 24px;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.row-actions .el-button + .el-button {
+  margin-left: 0;
+}
+
+.el-dialog {
+  max-width: calc(100vw - 32px);
+}
+
+.el-dialog__body {
+  overflow-x: auto;
+}
+
+.el-card__body {
+  overflow-wrap: anywhere;
+}
+
+.tag-gap {
+  margin: 2px 4px 2px 0;
+}
+
+.settings-form {
+  max-width: 720px;
+}
+
+@media (max-width: 800px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-brand {
+    padding: 32px;
+  }
+
+  .login-panel {
+    margin: 20px;
+  }
+
+  .summary-grid.four-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .summary-grid.four-columns {
+    grid-template-columns: 1fr;
+  }
+}

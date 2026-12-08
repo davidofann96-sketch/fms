@@ -1,0 +1,1092 @@
+{
+  "definitionVersion": 1,
+  "templateCode": "SMALL-CF",
+  "templateName": "小企03表",
+  "accountingStandard": "small",
+  "reportType": "现金流量表",
+  "subjectFiscalYear": 2026,
+  "visibleColumns": [
+    "项目",
+    "行次",
+    "本期金额",
+    "上年同期金额"
+  ],
+  "lines": [
+    {
+      "lineNo": 1,
+      "itemKey": "CF_OPERATING",
+      "itemCode": "CF_OPERATING",
+      "itemName": "一、经营活动产生的现金流量：",
+      "itemType": "标题行",
+      "displayType": "标题行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF01",
+        "section": "经营活动",
+        "role": "分组",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 2,
+      "itemKey": "cash_received_from_sales",
+      "itemCode": "cash_received_from_sales",
+      "itemName": "销售商品、提供劳务收到的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF02",
+        "section": "经营活动",
+        "role": "经营流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "cash_received_from_sales",
+            "partition": "经营活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 3,
+      "itemKey": "tax_refunds_received",
+      "itemCode": "tax_refunds_received",
+      "itemName": "收到的税费返还",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF03",
+        "section": "经营活动",
+        "role": "经营流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "tax_refunds_received",
+            "partition": "经营活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 4,
+      "itemKey": "other_cash_received_operating",
+      "itemCode": "other_cash_received_operating",
+      "itemName": "收到其他与经营活动有关的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF04",
+        "section": "经营活动",
+        "role": "经营流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "other_cash_received_operating",
+            "partition": "经营活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 5,
+      "itemKey": "operating_cash_in_total",
+      "itemCode": "operating_cash_in_total",
+      "itemName": "经营活动现金流入小计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "cash_received_from_sales+tax_refunds_received+other_cash_received_operating",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF05",
+        "section": "经营活动",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 6,
+      "itemKey": "cash_paid_for_goods",
+      "itemCode": "cash_paid_for_goods",
+      "itemName": "购买商品、接受劳务支付的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF06",
+        "section": "经营活动",
+        "role": "经营流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "cash_paid_for_goods",
+            "partition": "经营活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 7,
+      "itemKey": "cash_paid_to_employees",
+      "itemCode": "cash_paid_to_employees",
+      "itemName": "支付给职工以及为职工支付的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF07",
+        "section": "经营活动",
+        "role": "经营流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "cash_paid_to_employees",
+            "partition": "经营活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 8,
+      "itemKey": "taxes_paid",
+      "itemCode": "taxes_paid",
+      "itemName": "支付的各项税费",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF08",
+        "section": "经营活动",
+        "role": "经营流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "taxes_paid",
+            "partition": "经营活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 9,
+      "itemKey": "other_cash_paid_operating",
+      "itemCode": "other_cash_paid_operating",
+      "itemName": "支付其他与经营活动有关的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF09",
+        "section": "经营活动",
+        "role": "经营流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "other_cash_paid_operating",
+            "partition": "经营活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 10,
+      "itemKey": "operating_cash_out_total",
+      "itemCode": "operating_cash_out_total",
+      "itemName": "经营活动现金流出小计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "cash_paid_for_goods+cash_paid_to_employees+taxes_paid+other_cash_paid_operating",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF10",
+        "section": "经营活动",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 11,
+      "itemKey": "net_cash_from_operating",
+      "itemCode": "net_cash_from_operating",
+      "itemName": "经营活动产生的现金流量净额",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "operating_cash_in_total-operating_cash_out_total",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF11",
+        "section": "经营活动",
+        "role": "净额",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 12,
+      "itemKey": "CF_INVESTING",
+      "itemCode": "CF_INVESTING",
+      "itemName": "二、投资活动产生的现金流量：",
+      "itemType": "标题行",
+      "displayType": "标题行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF12",
+        "section": "投资活动",
+        "role": "分组",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 13,
+      "itemKey": "cash_received_from_investment",
+      "itemCode": "cash_received_from_investment",
+      "itemName": "收回投资收到的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF13",
+        "section": "投资活动",
+        "role": "投资流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "cash_received_from_investment",
+            "partition": "投资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 14,
+      "itemKey": "cash_received_from_investment_income",
+      "itemCode": "cash_received_from_investment_income",
+      "itemName": "取得投资收益收到的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF14",
+        "section": "投资活动",
+        "role": "投资流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "cash_received_from_investment_income",
+            "partition": "投资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 15,
+      "itemKey": "cash_received_from_asset_disposal",
+      "itemCode": "cash_received_from_asset_disposal",
+      "itemName": "处置固定资产、无形资产和其他长期资产收回的现金净额",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF15",
+        "section": "投资活动",
+        "role": "投资净流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_NET_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "cash_received_from_asset_disposal",
+            "partition": "投资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 16,
+      "itemKey": "cash_received_from_subsidiaries",
+      "itemCode": "cash_received_from_subsidiaries",
+      "itemName": "处置子公司及其他营业单位收到的现金净额",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF16",
+        "section": "投资活动",
+        "role": "投资净流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_NET_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "cash_received_from_subsidiaries",
+            "partition": "投资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 17,
+      "itemKey": "other_cash_received_investing",
+      "itemCode": "other_cash_received_investing",
+      "itemName": "收到其他与投资活动有关的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF17",
+        "section": "投资活动",
+        "role": "投资流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "other_cash_received_investing",
+            "partition": "投资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 18,
+      "itemKey": "investing_cash_in_total",
+      "itemCode": "investing_cash_in_total",
+      "itemName": "投资活动现金流入小计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "cash_received_from_investment+cash_received_from_investment_income+cash_received_from_asset_disposal+cash_received_from_subsidiaries+other_cash_received_investing",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF18",
+        "section": "投资活动",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 19,
+      "itemKey": "cash_paid_for_assets",
+      "itemCode": "cash_paid_for_assets",
+      "itemName": "购建固定资产、无形资产和其他长期资产支付的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF19",
+        "section": "投资活动",
+        "role": "投资流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "cash_paid_for_assets",
+            "partition": "投资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 20,
+      "itemKey": "cash_paid_for_investments",
+      "itemCode": "cash_paid_for_investments",
+      "itemName": "投资支付的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF20",
+        "section": "投资活动",
+        "role": "投资流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "cash_paid_for_investments",
+            "partition": "投资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 21,
+      "itemKey": "cash_paid_for_subsidiaries",
+      "itemCode": "cash_paid_for_subsidiaries",
+      "itemName": "取得子公司及其他营业单位支付的现金净额",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF21",
+        "section": "投资活动",
+        "role": "投资净流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_NET_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "cash_paid_for_subsidiaries",
+            "partition": "投资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 22,
+      "itemKey": "other_cash_paid_investing",
+      "itemCode": "other_cash_paid_investing",
+      "itemName": "支付其他与投资活动有关的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF22",
+        "section": "投资活动",
+        "role": "投资流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "other_cash_paid_investing",
+            "partition": "投资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 23,
+      "itemKey": "investing_cash_out_total",
+      "itemCode": "investing_cash_out_total",
+      "itemName": "投资活动现金流出小计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "cash_paid_for_assets+cash_paid_for_investments+cash_paid_for_subsidiaries+other_cash_paid_investing",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF23",
+        "section": "投资活动",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 24,
+      "itemKey": "net_cash_from_investing",
+      "itemCode": "net_cash_from_investing",
+      "itemName": "投资活动产生的现金流量净额",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "investing_cash_in_total-investing_cash_out_total",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF24",
+        "section": "投资活动",
+        "role": "净额",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 25,
+      "itemKey": "CF_FINANCING",
+      "itemCode": "CF_FINANCING",
+      "itemName": "三、筹资活动产生的现金流量：",
+      "itemType": "标题行",
+      "displayType": "标题行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF25",
+        "section": "筹资活动",
+        "role": "分组",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 26,
+      "itemKey": "cash_received_from_capital",
+      "itemCode": "cash_received_from_capital",
+      "itemName": "吸收投资收到的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF26",
+        "section": "筹资活动",
+        "role": "筹资流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "cash_received_from_capital",
+            "partition": "筹资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 27,
+      "itemKey": "cash_received_from_borrowings",
+      "itemCode": "cash_received_from_borrowings",
+      "itemName": "取得借款收到的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF27",
+        "section": "筹资活动",
+        "role": "筹资流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "cash_received_from_borrowings",
+            "partition": "筹资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 28,
+      "itemKey": "other_cash_received_financing",
+      "itemCode": "other_cash_received_financing",
+      "itemName": "收到其他与筹资活动有关的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF28",
+        "section": "筹资活动",
+        "role": "筹资流入",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "INFLOW",
+            "itemKey": "other_cash_received_financing",
+            "partition": "筹资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 29,
+      "itemKey": "financing_cash_in_total",
+      "itemCode": "financing_cash_in_total",
+      "itemName": "筹资活动现金流入小计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "cash_received_from_capital+cash_received_from_borrowings+other_cash_received_financing",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF29",
+        "section": "筹资活动",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 30,
+      "itemKey": "cash_paid_for_debt",
+      "itemCode": "cash_paid_for_debt",
+      "itemName": "偿还债务支付的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF30",
+        "section": "筹资活动",
+        "role": "筹资流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "cash_paid_for_debt",
+            "partition": "筹资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 31,
+      "itemKey": "cash_paid_for_distribution",
+      "itemCode": "cash_paid_for_distribution",
+      "itemName": "分配股利、利润或偿付利息支付的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF31",
+        "section": "筹资活动",
+        "role": "筹资流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "cash_paid_for_distribution",
+            "partition": "筹资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 32,
+      "itemKey": "other_cash_paid_financing",
+      "itemCode": "other_cash_paid_financing",
+      "itemName": "支付其他与筹资活动有关的现金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF32",
+        "section": "筹资活动",
+        "role": "筹资流出",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_FLOW_ITEM",
+            "sign": "OUTFLOW",
+            "itemKey": "other_cash_paid_financing",
+            "partition": "筹资活动"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 33,
+      "itemKey": "financing_cash_out_total",
+      "itemCode": "financing_cash_out_total",
+      "itemName": "筹资活动现金流出小计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "cash_paid_for_debt+cash_paid_for_distribution+other_cash_paid_financing",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF33",
+        "section": "筹资活动",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 34,
+      "itemKey": "net_cash_from_financing",
+      "itemCode": "net_cash_from_financing",
+      "itemName": "筹资活动产生的现金流量净额",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "financing_cash_in_total-financing_cash_out_total",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF34",
+        "section": "筹资活动",
+        "role": "净额",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 35,
+      "itemKey": "exchange_rate_effect",
+      "itemCode": "exchange_rate_effect",
+      "itemName": "四、汇率变动对现金及现金等价物的影响",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF35",
+        "section": "现金及现金等价物",
+        "role": "汇率影响",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_EQUIVALENTS_EXCHANGE_EFFECT",
+            "sign": "SIGNED"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 36,
+      "itemKey": "net_cash_flow",
+      "itemCode": "net_cash_flow",
+      "itemName": "五、现金及现金等价物净增加额",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "net_cash_from_operating+net_cash_from_investing+net_cash_from_financing+exchange_rate_effect",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF36",
+        "section": "现金及现金等价物",
+        "role": "合计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 37,
+      "itemKey": "cash_beginning",
+      "itemCode": "cash_beginning",
+      "itemName": "加：期初现金及现金等价物余额",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF37",
+        "section": "现金及现金等价物",
+        "role": "余额",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CASH_EQUIVALENTS_OPENING",
+            "sign": "SIGNED"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 38,
+      "itemKey": "cash_ending",
+      "itemCode": "cash_ending",
+      "itemName": "六、期末现金及现金等价物余额",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "cash_beginning+net_cash_flow",
+      "definition": {
+        "version": 1,
+        "contractKey": "CF38",
+        "section": "现金及现金等价物",
+        "role": "合计",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    }
+  ]
+}

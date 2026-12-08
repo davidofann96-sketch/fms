@@ -1,0 +1,1187 @@
+{
+  "eventTypeId": "1101001",
+  "typeVersionId": "1101002",
+  "eventVersionNo": 1,
+  "currencyCode": "CNY",
+  "sourceAuthorityKind": "DOMAIN_FACT",
+  "registrations": [
+    {
+      "code": "GENERAL-ASSET-ACQUISITION",
+      "standard": "enterprise",
+      "subjectYear": 2026,
+      "subjectVersionCode": "SYS-GENERAL-2026-v2",
+      "businessDate": "2026-03-12",
+      "accountingDate": "2026-03-12",
+      "assetSubjectCode": "1601",
+      "counterpartSubjectCode": "2202",
+      "voucherType": "记",
+      "capitalizationCost": {
+        "originalValue": "1200.000000",
+        "capitalizableTaxAmount": "0.000000",
+        "deductibleTaxAmount": "156.000000",
+        "freightAmount": "14.560000",
+        "installationAmount": "20.000000",
+        "otherCapitalizableAmount": "0.000000",
+        "taxAmount": "156.000000"
+      },
+      "capitalizationValue": "1234.560000",
+      "auxiliaryValues": {
+        "DEPARTMENT": "TRIAL-GENERAL-DEPARTMENT-01",
+        "SUPPLIER": "TRIAL-GENERAL-SUPPLIER-01"
+      },
+      "categoryCode": "BUILDING",
+      "isolatedSubjectBindings": {
+        "1601": {
+          "stableSubjectId": "91010001",
+          "subjectVersionCode": "SYS-GENERAL-2026-v2"
+        },
+        "2202": {
+          "stableSubjectId": "91010002",
+          "subjectVersionCode": "SYS-GENERAL-2026-v2"
+        }
+      }
+    },
+    {
+      "code": "SMALL-ASSET-ACQUISITION",
+      "standard": "small",
+      "subjectYear": 2026,
+      "subjectVersionCode": "SYS-SMALL-2026-v1",
+      "businessDate": "2026-03-12",
+      "accountingDate": "2026-03-12",
+      "assetSubjectCode": "1601",
+      "counterpartSubjectCode": "2202",
+      "voucherType": "记",
+      "capitalizationCost": {
+        "originalValue": "4200.000000",
+        "capitalizableTaxAmount": "84.000000",
+        "deductibleTaxAmount": "0.000000",
+        "freightAmount": "12.250000",
+        "installationAmount": "20.000000",
+        "otherCapitalizableAmount": "5.000000",
+        "taxAmount": "84.000000"
+      },
+      "capitalizationValue": "4321.250000",
+      "auxiliaryValues": {
+        "DEPARTMENT": "TRIAL-SMALL-DEPARTMENT-01",
+        "SUPPLIER": "TRIAL-SMALL-SUPPLIER-01"
+      },
+      "categoryCode": "BUILDING",
+      "isolatedSubjectBindings": {
+        "1601": {
+          "stableSubjectId": "91020001",
+          "subjectVersionCode": "SYS-SMALL-2026-v1"
+        },
+        "2202": {
+          "stableSubjectId": "91020002",
+          "subjectVersionCode": "SYS-SMALL-2026-v1"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "registrationCode": "GENERAL-ASSET-ACQUISITION",
+      "code": "GENERAL-ASSET-ACQUISITION-FULL_AUXILIARY",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001101",
+      "sourceVersion": "1",
+      "sourceLineKey": "GENERAL-ASSET-ACQUISITION-FULL_AUXILIARY-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-ACQUISITION-FULL_AUXILIARY",
+      "amount": "1234.560000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-GENERAL-DEPARTMENT-01"
+        },
+        "2202": {
+          "SUPPLIER": "TRIAL-GENERAL-SUPPLIER-01"
+        }
+      },
+      "result": "BALANCED",
+      "expected": {
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "GENERAL-ASSET-ACQUISITION-FULL_AUXILIARY-ASSET-01",
+            "subjectCode": "1601",
+            "direction": "DEBIT",
+            "originalAmount": "1234.560000",
+            "functionalAmount": "1234.560000",
+            "auxiliaryValues": {
+              "DEPARTMENT": "TRIAL-GENERAL-DEPARTMENT-01"
+            }
+          },
+          {
+            "sourceLineKey": "GENERAL-ASSET-ACQUISITION-FULL_AUXILIARY-ASSET-01",
+            "subjectCode": "2202",
+            "direction": "CREDIT",
+            "originalAmount": "1234.560000",
+            "functionalAmount": "1234.560000",
+            "auxiliaryValues": {
+              "SUPPLIER": "TRIAL-GENERAL-SUPPLIER-01"
+            }
+          }
+        ],
+        "missingRequiredAuxiliary": []
+      },
+      "header": {
+        "confirmationId": "11001101",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "GENERAL-ASSET-ACQUISITION-FULL_AUXILIARY-ASSET-01",
+        "assetId": "11101101",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "1234.560000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-ACQUISITION",
+      "code": "GENERAL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001102",
+      "sourceVersion": "1",
+      "sourceLineKey": "GENERAL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY",
+      "amount": "1234.560000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [],
+          "2202": []
+        },
+        "allowedBySubject": {
+          "1601": [],
+          "2202": []
+        }
+      },
+      "sourceCombinations": {
+        "1601": {},
+        "2202": {}
+      },
+      "result": "BALANCED",
+      "expected": {
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "GENERAL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY-ASSET-01",
+            "subjectCode": "1601",
+            "direction": "DEBIT",
+            "originalAmount": "1234.560000",
+            "functionalAmount": "1234.560000",
+            "auxiliaryValues": {}
+          },
+          {
+            "sourceLineKey": "GENERAL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY-ASSET-01",
+            "subjectCode": "2202",
+            "direction": "CREDIT",
+            "originalAmount": "1234.560000",
+            "functionalAmount": "1234.560000",
+            "auxiliaryValues": {}
+          }
+        ],
+        "missingRequiredAuxiliary": []
+      },
+      "header": {
+        "confirmationId": "11001102",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "GENERAL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY-ASSET-01",
+        "assetId": "11101102",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "1234.560000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-ACQUISITION",
+      "code": "GENERAL-ASSET-ACQUISITION-MISSING_ASSET_AUXILIARY",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001103",
+      "sourceVersion": "1",
+      "sourceLineKey": "GENERAL-ASSET-ACQUISITION-MISSING_ASSET_AUXILIARY-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-ACQUISITION-MISSING_ASSET_AUXILIARY",
+      "amount": "1234.560000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {},
+        "2202": {
+          "SUPPLIER": "TRIAL-GENERAL-SUPPLIER-01"
+        }
+      },
+      "result": "REJECTED",
+      "expected": {
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "missingRequiredAuxiliary": [
+          {
+            "subjectCode": "1601",
+            "dimensionCode": "DEPARTMENT"
+          }
+        ],
+        "reason": "MISSING_REQUIRED_AUXILIARY"
+      },
+      "header": {
+        "confirmationId": "11001103",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "GENERAL-ASSET-ACQUISITION-MISSING_ASSET_AUXILIARY-ASSET-01",
+        "assetId": "11101103",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "1234.560000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-ACQUISITION",
+      "code": "GENERAL-ASSET-ACQUISITION-MISSING_COUNTERPART_AUXILIARY",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001104",
+      "sourceVersion": "1",
+      "sourceLineKey": "GENERAL-ASSET-ACQUISITION-MISSING_COUNTERPART_AUXILIARY-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-ACQUISITION-MISSING_COUNTERPART_AUXILIARY",
+      "amount": "1234.560000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-GENERAL-DEPARTMENT-01"
+        },
+        "2202": {}
+      },
+      "result": "REJECTED",
+      "expected": {
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "missingRequiredAuxiliary": [
+          {
+            "subjectCode": "2202",
+            "dimensionCode": "SUPPLIER"
+          }
+        ],
+        "reason": "MISSING_REQUIRED_AUXILIARY"
+      },
+      "header": {
+        "confirmationId": "11001104",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "GENERAL-ASSET-ACQUISITION-MISSING_COUNTERPART_AUXILIARY-ASSET-01",
+        "assetId": "11101104",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "1234.560000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-ACQUISITION",
+      "code": "SMALL-ASSET-ACQUISITION-FULL_AUXILIARY",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001201",
+      "sourceVersion": "1",
+      "sourceLineKey": "SMALL-ASSET-ACQUISITION-FULL_AUXILIARY-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-SMALL-ASSET-ACQUISITION-FULL_AUXILIARY",
+      "amount": "4321.250000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-SMALL-DEPARTMENT-01"
+        },
+        "2202": {
+          "SUPPLIER": "TRIAL-SMALL-SUPPLIER-01"
+        }
+      },
+      "result": "BALANCED",
+      "expected": {
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "SMALL-ASSET-ACQUISITION-FULL_AUXILIARY-ASSET-01",
+            "subjectCode": "1601",
+            "direction": "DEBIT",
+            "originalAmount": "4321.250000",
+            "functionalAmount": "4321.250000",
+            "auxiliaryValues": {
+              "DEPARTMENT": "TRIAL-SMALL-DEPARTMENT-01"
+            }
+          },
+          {
+            "sourceLineKey": "SMALL-ASSET-ACQUISITION-FULL_AUXILIARY-ASSET-01",
+            "subjectCode": "2202",
+            "direction": "CREDIT",
+            "originalAmount": "4321.250000",
+            "functionalAmount": "4321.250000",
+            "auxiliaryValues": {
+              "SUPPLIER": "TRIAL-SMALL-SUPPLIER-01"
+            }
+          }
+        ],
+        "missingRequiredAuxiliary": []
+      },
+      "header": {
+        "confirmationId": "11001201",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "SMALL-ASSET-ACQUISITION-FULL_AUXILIARY-ASSET-01",
+        "assetId": "11101201",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "4321.250000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-ACQUISITION",
+      "code": "SMALL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001202",
+      "sourceVersion": "1",
+      "sourceLineKey": "SMALL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-SMALL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY",
+      "amount": "4321.250000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [],
+          "2202": []
+        },
+        "allowedBySubject": {
+          "1601": [],
+          "2202": []
+        }
+      },
+      "sourceCombinations": {
+        "1601": {},
+        "2202": {}
+      },
+      "result": "BALANCED",
+      "expected": {
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "SMALL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY-ASSET-01",
+            "subjectCode": "1601",
+            "direction": "DEBIT",
+            "originalAmount": "4321.250000",
+            "functionalAmount": "4321.250000",
+            "auxiliaryValues": {}
+          },
+          {
+            "sourceLineKey": "SMALL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY-ASSET-01",
+            "subjectCode": "2202",
+            "direction": "CREDIT",
+            "originalAmount": "4321.250000",
+            "functionalAmount": "4321.250000",
+            "auxiliaryValues": {}
+          }
+        ],
+        "missingRequiredAuxiliary": []
+      },
+      "header": {
+        "confirmationId": "11001202",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "SMALL-ASSET-ACQUISITION-PROVEN_NO_AUXILIARY-ASSET-01",
+        "assetId": "11101202",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "4321.250000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-ACQUISITION",
+      "code": "SMALL-ASSET-ACQUISITION-MISSING_ASSET_AUXILIARY",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001203",
+      "sourceVersion": "1",
+      "sourceLineKey": "SMALL-ASSET-ACQUISITION-MISSING_ASSET_AUXILIARY-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-SMALL-ASSET-ACQUISITION-MISSING_ASSET_AUXILIARY",
+      "amount": "4321.250000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {},
+        "2202": {
+          "SUPPLIER": "TRIAL-SMALL-SUPPLIER-01"
+        }
+      },
+      "result": "REJECTED",
+      "expected": {
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "missingRequiredAuxiliary": [
+          {
+            "subjectCode": "1601",
+            "dimensionCode": "DEPARTMENT"
+          }
+        ],
+        "reason": "MISSING_REQUIRED_AUXILIARY"
+      },
+      "header": {
+        "confirmationId": "11001203",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "SMALL-ASSET-ACQUISITION-MISSING_ASSET_AUXILIARY-ASSET-01",
+        "assetId": "11101203",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "4321.250000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-ACQUISITION",
+      "code": "SMALL-ASSET-ACQUISITION-MISSING_COUNTERPART_AUXILIARY",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001204",
+      "sourceVersion": "1",
+      "sourceLineKey": "SMALL-ASSET-ACQUISITION-MISSING_COUNTERPART_AUXILIARY-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-SMALL-ASSET-ACQUISITION-MISSING_COUNTERPART_AUXILIARY",
+      "amount": "4321.250000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-SMALL-DEPARTMENT-01"
+        },
+        "2202": {}
+      },
+      "result": "REJECTED",
+      "expected": {
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "missingRequiredAuxiliary": [
+          {
+            "subjectCode": "2202",
+            "dimensionCode": "SUPPLIER"
+          }
+        ],
+        "reason": "MISSING_REQUIRED_AUXILIARY"
+      },
+      "header": {
+        "confirmationId": "11001204",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "SMALL-ASSET-ACQUISITION-MISSING_COUNTERPART_AUXILIARY-ASSET-01",
+        "assetId": "11101204",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "4321.250000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-ACQUISITION",
+      "code": "GENERAL-ASSET-ACQUISITION-MISSING_CONFIRMATION",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001105",
+      "sourceVersion": null,
+      "sourceLineKey": "GENERAL-ASSET-ACQUISITION-MISSING_CONFIRMATION-ASSET-01",
+      "sourceEvidenceRef": null,
+      "amount": "1234.560000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-GENERAL-DEPARTMENT-01"
+        },
+        "2202": {
+          "SUPPLIER": "TRIAL-GENERAL-SUPPLIER-01"
+        }
+      },
+      "result": "REJECTED",
+      "expected": {
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "missingRequiredAuxiliary": [],
+        "reason": "MISSING_CONFIRMATION"
+      },
+      "header": {
+        "confirmationId": null,
+        "sourceVersion": null,
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "GENERAL-ASSET-ACQUISITION-MISSING_CONFIRMATION-ASSET-01",
+        "assetId": "11101105",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "1234.560000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-ACQUISITION",
+      "code": "GENERAL-ASSET-ACQUISITION-WRONG_ASSET_SUBJECT",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001106",
+      "sourceVersion": "1",
+      "sourceLineKey": "GENERAL-ASSET-ACQUISITION-WRONG_ASSET_SUBJECT-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-ACQUISITION-WRONG_ASSET_SUBJECT",
+      "amount": "1234.560000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-GENERAL-DEPARTMENT-01"
+        },
+        "2202": {
+          "SUPPLIER": "TRIAL-GENERAL-SUPPLIER-01"
+        }
+      },
+      "result": "REJECTED",
+      "expected": {
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "missingRequiredAuxiliary": [],
+        "reason": "ASSET_SUBJECT_SOURCE_MISMATCH"
+      },
+      "header": {
+        "confirmationId": "11001106",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "GENERAL-ASSET-ACQUISITION-WRONG_ASSET_SUBJECT-ASSET-01",
+        "assetId": "11101106",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "1234.560000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1602",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-ACQUISITION",
+      "code": "GENERAL-ASSET-ACQUISITION-WRONG_COUNTERPART_SUBJECT",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001107",
+      "sourceVersion": "1",
+      "sourceLineKey": "GENERAL-ASSET-ACQUISITION-WRONG_COUNTERPART_SUBJECT-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-ACQUISITION-WRONG_COUNTERPART_SUBJECT",
+      "amount": "1234.560000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-GENERAL-DEPARTMENT-01"
+        },
+        "2202": {
+          "SUPPLIER": "TRIAL-GENERAL-SUPPLIER-01"
+        }
+      },
+      "result": "REJECTED",
+      "expected": {
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "missingRequiredAuxiliary": [],
+        "reason": "COUNTERPART_SUBJECT_SOURCE_MISMATCH"
+      },
+      "header": {
+        "confirmationId": "11001107",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "GENERAL-ASSET-ACQUISITION-WRONG_COUNTERPART_SUBJECT-ASSET-01",
+        "assetId": "11101107",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "1234.560000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "1602"
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-ACQUISITION",
+      "code": "SMALL-ASSET-ACQUISITION-MISSING_CONFIRMATION",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001205",
+      "sourceVersion": null,
+      "sourceLineKey": "SMALL-ASSET-ACQUISITION-MISSING_CONFIRMATION-ASSET-01",
+      "sourceEvidenceRef": null,
+      "amount": "4321.250000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-SMALL-DEPARTMENT-01"
+        },
+        "2202": {
+          "SUPPLIER": "TRIAL-SMALL-SUPPLIER-01"
+        }
+      },
+      "result": "REJECTED",
+      "expected": {
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "missingRequiredAuxiliary": [],
+        "reason": "MISSING_CONFIRMATION"
+      },
+      "header": {
+        "confirmationId": null,
+        "sourceVersion": null,
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "SMALL-ASSET-ACQUISITION-MISSING_CONFIRMATION-ASSET-01",
+        "assetId": "11101205",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "4321.250000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-ACQUISITION",
+      "code": "SMALL-ASSET-ACQUISITION-WRONG_ASSET_SUBJECT",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001206",
+      "sourceVersion": "1",
+      "sourceLineKey": "SMALL-ASSET-ACQUISITION-WRONG_ASSET_SUBJECT-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-SMALL-ASSET-ACQUISITION-WRONG_ASSET_SUBJECT",
+      "amount": "4321.250000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-SMALL-DEPARTMENT-01"
+        },
+        "2202": {
+          "SUPPLIER": "TRIAL-SMALL-SUPPLIER-01"
+        }
+      },
+      "result": "REJECTED",
+      "expected": {
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "missingRequiredAuxiliary": [],
+        "reason": "ASSET_SUBJECT_SOURCE_MISMATCH"
+      },
+      "header": {
+        "confirmationId": "11001206",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "SMALL-ASSET-ACQUISITION-WRONG_ASSET_SUBJECT-ASSET-01",
+        "assetId": "11101206",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "4321.250000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1602",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-ACQUISITION",
+      "code": "SMALL-ASSET-ACQUISITION-WRONG_COUNTERPART_SUBJECT",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001207",
+      "sourceVersion": "1",
+      "sourceLineKey": "SMALL-ASSET-ACQUISITION-WRONG_COUNTERPART_SUBJECT-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-SMALL-ASSET-ACQUISITION-WRONG_COUNTERPART_SUBJECT",
+      "amount": "4321.250000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-SMALL-DEPARTMENT-01"
+        },
+        "2202": {
+          "SUPPLIER": "TRIAL-SMALL-SUPPLIER-01"
+        }
+      },
+      "result": "REJECTED",
+      "expected": {
+        "voucherGroupCount": 0,
+        "voucherLines": [],
+        "missingRequiredAuxiliary": [],
+        "reason": "COUNTERPART_SUBJECT_SOURCE_MISMATCH"
+      },
+      "header": {
+        "confirmationId": "11001207",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "SMALL-ASSET-ACQUISITION-WRONG_COUNTERPART_SUBJECT-ASSET-01",
+        "assetId": "11101207",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "4321.250000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "1602"
+      }
+    },
+    {
+      "registrationCode": "GENERAL-ASSET-ACQUISITION",
+      "code": "GENERAL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001108",
+      "sourceVersion": "1",
+      "sourceLineKey": "GENERAL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-GENERAL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED",
+      "amount": "1234.560000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [],
+          "2202": []
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-GENERAL-DEPARTMENT-01"
+        },
+        "2202": {
+          "SUPPLIER": "TRIAL-GENERAL-SUPPLIER-01"
+        }
+      },
+      "result": "BALANCED",
+      "expected": {
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "GENERAL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED-ASSET-01",
+            "subjectCode": "1601",
+            "direction": "DEBIT",
+            "originalAmount": "1234.560000",
+            "functionalAmount": "1234.560000",
+            "auxiliaryValues": {
+              "DEPARTMENT": "TRIAL-GENERAL-DEPARTMENT-01"
+            }
+          },
+          {
+            "sourceLineKey": "GENERAL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED-ASSET-01",
+            "subjectCode": "2202",
+            "direction": "CREDIT",
+            "originalAmount": "1234.560000",
+            "functionalAmount": "1234.560000",
+            "auxiliaryValues": {
+              "SUPPLIER": "TRIAL-GENERAL-SUPPLIER-01"
+            }
+          }
+        ],
+        "missingRequiredAuxiliary": []
+      },
+      "header": {
+        "confirmationId": "11001108",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "GENERAL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED-ASSET-01",
+        "assetId": "11101108",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "1234.560000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    },
+    {
+      "registrationCode": "SMALL-ASSET-ACQUISITION",
+      "code": "SMALL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED",
+      "versionNo": 1,
+      "month": 3,
+      "sourceObjectId": "11001208",
+      "sourceVersion": "1",
+      "sourceLineKey": "SMALL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED-ASSET-01",
+      "sourceEvidenceRef": "TRIAL-SMALL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED",
+      "amount": "4321.250000",
+      "subjectAuxiliaryRequirements": {
+        "completeness": "COMPLETE",
+        "requiredBySubject": {
+          "1601": [],
+          "2202": []
+        },
+        "allowedBySubject": {
+          "1601": [
+            "DEPARTMENT"
+          ],
+          "2202": [
+            "SUPPLIER"
+          ]
+        }
+      },
+      "sourceCombinations": {
+        "1601": {
+          "DEPARTMENT": "TRIAL-SMALL-DEPARTMENT-01"
+        },
+        "2202": {
+          "SUPPLIER": "TRIAL-SMALL-SUPPLIER-01"
+        }
+      },
+      "result": "BALANCED",
+      "expected": {
+        "voucherGroupCount": 1,
+        "voucherLines": [
+          {
+            "sourceLineKey": "SMALL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED-ASSET-01",
+            "subjectCode": "1601",
+            "direction": "DEBIT",
+            "originalAmount": "4321.250000",
+            "functionalAmount": "4321.250000",
+            "auxiliaryValues": {
+              "DEPARTMENT": "TRIAL-SMALL-DEPARTMENT-01"
+            }
+          },
+          {
+            "sourceLineKey": "SMALL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED-ASSET-01",
+            "subjectCode": "2202",
+            "direction": "CREDIT",
+            "originalAmount": "4321.250000",
+            "functionalAmount": "4321.250000",
+            "auxiliaryValues": {
+              "SUPPLIER": "TRIAL-SMALL-SUPPLIER-01"
+            }
+          }
+        ],
+        "missingRequiredAuxiliary": []
+      },
+      "header": {
+        "confirmationId": "11001208",
+        "sourceVersion": "1",
+        "confirmedDate": "2026-03-12",
+        "accountingDate": "2026-03-12"
+      },
+      "line": {
+        "sourceLineKey": "SMALL-ASSET-ACQUISITION-OPTIONAL_AUXILIARY_SELECTED-ASSET-01",
+        "assetId": "11101208",
+        "categoryCode": "BUILDING",
+        "capitalizationValue": "4321.250000",
+        "categoryAssetSubjectCode": "1601",
+        "confirmedCounterpartSubjectCode": "2202"
+      },
+      "trialTargets": {
+        "assetSubjectCode": "1601",
+        "counterpartSubjectCode": "2202"
+      }
+    }
+  ],
+  "sourceAction": "ASSET_POSTING",
+  "businessOwner": "11",
+  "evidenceKind": "ISOLATED_TRIAL_SAMPLE",
+  "sampleCardinalityNote": "每个有效单卡样例预期一张。事件基数由07依同版实际分组与11全组记账合同登记。"
+}

@@ -1,0 +1,30 @@
+{
+  "BARCODE": {
+    "name": "条码标签",
+    "layout": {
+      "widthMm": 60,
+      "heightMm": 40,
+      "fields": [
+        {"field":"ASSET_NAME","xMm":1.8,"yMm":1,"widthMm":56.4,"heightMm":7.8,"fontPt":9.921,"wrap":true},
+        {"field":"BARCODE","xMm":1.8,"yMm":9.6,"widthMm":56.4,"heightMm":10.4},
+        {"field":"ASSET_CODE","xMm":1.8,"yMm":20.8,"widthMm":56.4,"heightMm":4.9,"fontPt":8.220,"wrap":true},
+        {"field":"DEPARTMENT","xMm":1.8,"yMm":26.1,"widthMm":56.4,"heightMm":7.3,"fontPt":7.370,"wrap":true},
+        {"field":"PURCHASE_DATE","xMm":1.8,"yMm":34,"widthMm":56.4,"heightMm":4.8,"fontPt":7.087,"wrap":true}
+      ]
+    }
+  },
+  "QR": {
+    "name": "二维码标签",
+    "layout": {
+      "widthMm": 60,
+      "heightMm": 40,
+      "fields": [
+        {"field":"QR","xMm":1.4,"yMm":8.6,"widthMm":22.4,"heightMm":22.4},
+        {"field":"ASSET_NAME","xMm":25,"yMm":1.2,"widthMm":33.5,"heightMm":11.6,"fontPt":9.354,"wrap":true},
+        {"field":"ASSET_CODE","xMm":25,"yMm":13.3,"widthMm":33.5,"heightMm":7.1,"fontPt":7.937,"wrap":true},
+        {"field":"DEPARTMENT","xMm":25,"yMm":21.1,"widthMm":33.5,"heightMm":10.8,"fontPt":7.087,"wrap":true},
+        {"field":"PURCHASE_DATE","xMm":25,"yMm":32.5,"widthMm":33.5,"heightMm":6.2,"fontPt":6.236,"wrap":true}
+      ]
+    }
+  }
+}

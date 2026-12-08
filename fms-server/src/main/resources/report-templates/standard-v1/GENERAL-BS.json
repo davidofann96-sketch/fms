@@ -1,0 +1,2637 @@
+{
+  "definitionVersion": 1,
+  "templateCode": "GENERAL-BS",
+  "templateName": "会企01表",
+  "accountingStandard": "enterprise",
+  "reportType": "资产负债表",
+  "subjectFiscalYear": 2026,
+  "visibleColumns": [
+    "项目",
+    "行次",
+    "期末余额",
+    "期初余额"
+  ],
+  "lines": [
+    {
+      "lineNo": 1,
+      "itemKey": "BS_CURRENT_ASSETS",
+      "itemCode": "BS_CURRENT_ASSETS",
+      "itemName": "流动资产：",
+      "itemType": "标题行",
+      "displayType": "标题",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA_CURRENT",
+        "section": "流动资产",
+        "role": "分组",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 2,
+      "itemKey": "MONETARY_FUNDS",
+      "itemCode": "MONETARY_FUNDS",
+      "itemName": "货币资金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1001",
+        "1002",
+        "1012"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA01",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1001"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1002"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1012"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 3,
+      "itemKey": "TRADING_FINANCIAL_ASSETS",
+      "itemCode": "TRADING_FINANCIAL_ASSETS",
+      "itemName": "交易性金融资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1101"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA02",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1101"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 4,
+      "itemKey": "NOTES_RECEIVABLE",
+      "itemCode": "NOTES_RECEIVABLE",
+      "itemName": "应收票据",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1121",
+        "1231"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA03",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1121"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1231",
+            "partition": "应收票据"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 5,
+      "itemKey": "ACCOUNTS_RECEIVABLE",
+      "itemCode": "ACCOUNTS_RECEIVABLE",
+      "itemName": "应收账款",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1122",
+        "2203",
+        "1231"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA04",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DETAIL_DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1122"
+          },
+          {
+            "kind": "DETAIL_DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2203"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1231",
+            "partition": "应收账款"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 6,
+      "itemKey": "RECEIVABLE_FINANCING",
+      "itemCode": "RECEIVABLE_FINANCING",
+      "itemName": "应收款项融资",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1124"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA05",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1124"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 7,
+      "itemKey": "PREPAYMENTS",
+      "itemCode": "PREPAYMENTS",
+      "itemName": "预付款项",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1123",
+        "2202"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA06",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DETAIL_DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1123"
+          },
+          {
+            "kind": "DETAIL_DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2202"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 8,
+      "itemKey": "OTHER_RECEIVABLES",
+      "itemCode": "OTHER_RECEIVABLES",
+      "itemName": "其他应收款",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1131",
+        "1132",
+        "1221",
+        "1231"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA07",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1131"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1132"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1221"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1231",
+            "partition": "其他应收款"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 9,
+      "itemKey": "INVENTORIES",
+      "itemCode": "INVENTORIES",
+      "itemName": "存货",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1401",
+        "1402",
+        "1403",
+        "1405",
+        "1406",
+        "1408",
+        "1411",
+        "1421",
+        "5001",
+        "1404",
+        "1471",
+        "1407"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA08",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1401"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1402"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1403"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1405"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1406"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1408"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1411"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1421"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "5001"
+          },
+          {
+            "kind": "SIGNED_DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1404"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1471"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1407",
+            "partition": "商品进销差价抵减"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 10,
+      "itemKey": "CONTRACT_ASSETS",
+      "itemCode": "CONTRACT_ASSETS",
+      "itemName": "合同资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1321",
+        "1322"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA09",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1321"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1322"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 11,
+      "itemKey": "HELD_FOR_SALE_ASSETS",
+      "itemCode": "HELD_FOR_SALE_ASSETS",
+      "itemName": "持有待售资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1481",
+        "1482"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA10",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1481"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1482"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 12,
+      "itemKey": "CURRENT_ASSETS_DUE_WITHIN_ONE_YEAR",
+      "itemCode": "CURRENT_ASSETS_DUE_WITHIN_ONE_YEAR",
+      "itemName": "一年内到期的非流动资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1501",
+        "1502",
+        "1503",
+        "1531",
+        "1532"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA11",
+        "section": "流动资产",
+        "role": "流动重分类",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "MATURITY_DEBIT_PORTION",
+            "sign": "ADD",
+            "subjectCode": "1501",
+            "partition": "一年内到期",
+            "relatedSubjectCodes": [
+              "1502"
+            ]
+          },
+          {
+            "kind": "MATURITY_DEBIT_PORTION",
+            "sign": "ADD",
+            "subjectCode": "1503",
+            "partition": "一年内到期"
+          },
+          {
+            "kind": "MATURITY_DEBIT_PORTION",
+            "sign": "ADD",
+            "subjectCode": "1531",
+            "partition": "一年内到期",
+            "relatedSubjectCodes": [
+              "1532"
+            ]
+          },
+          {
+            "kind": "CONFIGURED_MATURITY_DEBIT_PORTION",
+            "sign": "ADD",
+            "partition": "其他有据一年内到期的非流动资产"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 13,
+      "itemKey": "OTHER_CURRENT_ASSETS",
+      "itemCode": "OTHER_CURRENT_ASSETS",
+      "itemName": "其他流动资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2221"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA12",
+        "section": "流动资产",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2221",
+            "partition": "已证明多交或留抵增值税"
+          },
+          {
+            "kind": "CONFIGURED_DEBIT_BALANCE",
+            "sign": "ADD",
+            "partition": "其他流动资产中未按税项归类部分"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 14,
+      "itemKey": "CURRENT_ASSETS_TOTAL",
+      "itemCode": "CURRENT_ASSETS_TOTAL",
+      "itemName": "流动资产合计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "MONETARY_FUNDS+TRADING_FINANCIAL_ASSETS+NOTES_RECEIVABLE+ACCOUNTS_RECEIVABLE+RECEIVABLE_FINANCING+PREPAYMENTS+OTHER_RECEIVABLES+INVENTORIES+CONTRACT_ASSETS+HELD_FOR_SALE_ASSETS+CURRENT_ASSETS_DUE_WITHIN_ONE_YEAR+OTHER_CURRENT_ASSETS",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA13",
+        "section": "流动资产",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 15,
+      "itemKey": "BS_NON_CURRENT_ASSETS",
+      "itemCode": "BS_NON_CURRENT_ASSETS",
+      "itemName": "非流动资产：",
+      "itemType": "标题行",
+      "displayType": "标题",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA_NONCURRENT",
+        "section": "非流动资产",
+        "role": "分组",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 16,
+      "itemKey": "DEBT_INVESTMENTS",
+      "itemCode": "DEBT_INVESTMENTS",
+      "itemName": "债权投资",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1501",
+        "1502"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA14",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1501"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1502"
+          },
+          {
+            "kind": "MATURITY_DEBIT_PORTION",
+            "sign": "SUBTRACT",
+            "subjectCode": "1501",
+            "partition": "一年内到期",
+            "relatedSubjectCodes": [
+              "1502"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 17,
+      "itemKey": "OTHER_DEBT_INVESTMENTS",
+      "itemCode": "OTHER_DEBT_INVESTMENTS",
+      "itemName": "其他债权投资",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1503"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA15",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1503",
+            "partition": "公允价值口径"
+          },
+          {
+            "kind": "MATURITY_DEBIT_PORTION",
+            "sign": "SUBTRACT",
+            "subjectCode": "1503",
+            "partition": "一年内到期"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 18,
+      "itemKey": "LONG_TERM_RECEIVABLES",
+      "itemCode": "LONG_TERM_RECEIVABLES",
+      "itemName": "长期应收款",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1531",
+        "1532"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA16",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1531"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1532"
+          },
+          {
+            "kind": "MATURITY_DEBIT_PORTION",
+            "sign": "SUBTRACT",
+            "subjectCode": "1531",
+            "partition": "一年内到期",
+            "relatedSubjectCodes": [
+              "1532"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 19,
+      "itemKey": "LONG_TERM_EQUITY_INVESTMENTS",
+      "itemCode": "LONG_TERM_EQUITY_INVESTMENTS",
+      "itemName": "长期股权投资",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1511",
+        "1512"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA17",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1511"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1512"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 20,
+      "itemKey": "OTHER_EQUITY_INVESTMENTS",
+      "itemCode": "OTHER_EQUITY_INVESTMENTS",
+      "itemName": "其他权益工具投资",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1504"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA18",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1504",
+            "partition": "公允价值口径"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 21,
+      "itemKey": "OTHER_NON_CURRENT_FINANCIAL_ASSETS",
+      "itemCode": "OTHER_NON_CURRENT_FINANCIAL_ASSETS",
+      "itemName": "其他非流动金融资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1102"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA19",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1102"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 22,
+      "itemKey": "INVESTMENT_PROPERTIES",
+      "itemCode": "INVESTMENT_PROPERTIES",
+      "itemName": "投资性房地产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1521",
+        "1522",
+        "1523",
+        "1524"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA20",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1521",
+            "condition": "INVESTMENT_PROPERTY_COST"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1522",
+            "condition": "INVESTMENT_PROPERTY_COST"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1523",
+            "condition": "INVESTMENT_PROPERTY_COST"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1521",
+            "condition": "INVESTMENT_PROPERTY_FAIR_VALUE"
+          },
+          {
+            "kind": "SIGNED_DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1524",
+            "condition": "INVESTMENT_PROPERTY_FAIR_VALUE"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 23,
+      "itemKey": "FIXED_ASSETS",
+      "itemCode": "FIXED_ASSETS",
+      "itemName": "固定资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1601",
+        "1602",
+        "1603",
+        "1606"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA21",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1601"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1602"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1603"
+          },
+          {
+            "kind": "SIGNED_DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1606"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 24,
+      "itemKey": "CONSTRUCTION_IN_PROGRESS",
+      "itemCode": "CONSTRUCTION_IN_PROGRESS",
+      "itemName": "在建工程",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1604",
+        "1605"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA22",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1604"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1605"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 25,
+      "itemKey": "PRODUCTIVE_BIOLOGICAL_ASSETS",
+      "itemCode": "PRODUCTIVE_BIOLOGICAL_ASSETS",
+      "itemName": "生产性生物资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1621",
+        "1622"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA23",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1621"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1622"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 26,
+      "itemKey": "OIL_AND_GAS_ASSETS",
+      "itemCode": "OIL_AND_GAS_ASSETS",
+      "itemName": "油气资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1631",
+        "1632",
+        "1633"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA24",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1631"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1632"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1633"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 27,
+      "itemKey": "RIGHT_OF_USE_ASSETS",
+      "itemCode": "RIGHT_OF_USE_ASSETS",
+      "itemName": "使用权资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1641",
+        "1642",
+        "1643"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA25",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1641"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1642"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1643"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 28,
+      "itemKey": "INTANGIBLE_ASSETS",
+      "itemCode": "INTANGIBLE_ASSETS",
+      "itemName": "无形资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1701",
+        "1702",
+        "1703"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA26",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1701"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1702"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1703"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 29,
+      "itemKey": "DEVELOPMENT_EXPENDITURE",
+      "itemCode": "DEVELOPMENT_EXPENDITURE",
+      "itemName": "开发支出",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5301"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA27",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "5301",
+            "partition": "资本化支出"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 30,
+      "itemKey": "GOODWILL",
+      "itemCode": "GOODWILL",
+      "itemName": "商誉",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1711",
+        "1712"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA28",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1711"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "1712"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 31,
+      "itemKey": "LONG_TERM_PREPAID_EXPENSES",
+      "itemCode": "LONG_TERM_PREPAID_EXPENSES",
+      "itemName": "长期待摊费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1801"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA29",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1801",
+            "partition": "已入账净账面价值"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 32,
+      "itemKey": "DEFERRED_TAX_ASSETS",
+      "itemCode": "DEFERRED_TAX_ASSETS",
+      "itemName": "递延所得税资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1811"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA30",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1811"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 33,
+      "itemKey": "OTHER_NON_CURRENT_ASSETS",
+      "itemCode": "OTHER_NON_CURRENT_ASSETS",
+      "itemName": "其他非流动资产",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "1802"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA31",
+        "section": "非流动资产",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1802"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 34,
+      "itemKey": "NON_CURRENT_ASSETS_TOTAL",
+      "itemCode": "NON_CURRENT_ASSETS_TOTAL",
+      "itemName": "非流动资产合计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "DEBT_INVESTMENTS+OTHER_DEBT_INVESTMENTS+LONG_TERM_RECEIVABLES+LONG_TERM_EQUITY_INVESTMENTS+OTHER_EQUITY_INVESTMENTS+OTHER_NON_CURRENT_FINANCIAL_ASSETS+INVESTMENT_PROPERTIES+FIXED_ASSETS+CONSTRUCTION_IN_PROGRESS+PRODUCTIVE_BIOLOGICAL_ASSETS+OIL_AND_GAS_ASSETS+RIGHT_OF_USE_ASSETS+INTANGIBLE_ASSETS+DEVELOPMENT_EXPENDITURE+GOODWILL+LONG_TERM_PREPAID_EXPENSES+DEFERRED_TAX_ASSETS+OTHER_NON_CURRENT_ASSETS",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA32",
+        "section": "非流动资产",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 35,
+      "itemKey": "ASSET_TOTAL",
+      "itemCode": "ASSET_TOTAL",
+      "itemName": "资产总计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "CURRENT_ASSETS_TOTAL+NON_CURRENT_ASSETS_TOTAL",
+      "definition": {
+        "version": 1,
+        "contractKey": "GA33",
+        "section": "非流动资产",
+        "role": "总计",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 36,
+      "itemKey": "BS_CURRENT_LIABILITIES",
+      "itemCode": "BS_CURRENT_LIABILITIES",
+      "itemName": "流动负债：",
+      "itemType": "标题行",
+      "displayType": "标题",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL_CURRENT",
+        "section": "流动负债",
+        "role": "分组",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 37,
+      "itemKey": "SHORT_TERM_BORROWINGS",
+      "itemCode": "SHORT_TERM_BORROWINGS",
+      "itemName": "短期借款",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2001"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL01",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2001"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 38,
+      "itemKey": "TRADING_FINANCIAL_LIABILITIES",
+      "itemCode": "TRADING_FINANCIAL_LIABILITIES",
+      "itemName": "交易性金融负债",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2101"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL02",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2101"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 39,
+      "itemKey": "NOTES_PAYABLE",
+      "itemCode": "NOTES_PAYABLE",
+      "itemName": "应付票据",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2201"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL03",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2201"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 40,
+      "itemKey": "ACCOUNTS_PAYABLE",
+      "itemCode": "ACCOUNTS_PAYABLE",
+      "itemName": "应付账款",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2202",
+        "1123"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL04",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DETAIL_CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2202"
+          },
+          {
+            "kind": "DETAIL_CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1123"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 41,
+      "itemKey": "ADVANCE_RECEIPTS",
+      "itemCode": "ADVANCE_RECEIPTS",
+      "itemName": "预收款项",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2203",
+        "1122"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL05",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DETAIL_CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2203"
+          },
+          {
+            "kind": "DETAIL_CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "1122"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 42,
+      "itemKey": "CONTRACT_LIABILITIES",
+      "itemCode": "CONTRACT_LIABILITIES",
+      "itemName": "合同负债",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2411"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL06",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2411"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 43,
+      "itemKey": "EMPLOYEE_BENEFITS_PAYABLE",
+      "itemCode": "EMPLOYEE_BENEFITS_PAYABLE",
+      "itemName": "应付职工薪酬",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2211"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL07",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2211"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 44,
+      "itemKey": "TAXES_PAYABLE",
+      "itemCode": "TAXES_PAYABLE",
+      "itemName": "应交税费",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2221"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL08",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2221",
+            "partition": "应交税费贷方"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 45,
+      "itemKey": "OTHER_PAYABLES",
+      "itemCode": "OTHER_PAYABLES",
+      "itemName": "其他应付款",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2231",
+        "2232",
+        "2241"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL09",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2231"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2232"
+          },
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2241"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 46,
+      "itemKey": "HELD_FOR_SALE_LIABILITIES",
+      "itemCode": "HELD_FOR_SALE_LIABILITIES",
+      "itemName": "持有待售负债",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2245"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL10",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2245"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 47,
+      "itemKey": "CURRENT_LIABILITIES_DUE_WITHIN_ONE_YEAR",
+      "itemCode": "CURRENT_LIABILITIES_DUE_WITHIN_ONE_YEAR",
+      "itemName": "一年内到期的非流动负债",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2501",
+        "2502",
+        "2701",
+        "2702",
+        "264101",
+        "264102"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL11",
+        "section": "流动负债",
+        "role": "流动重分类",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "MATURITY_CREDIT_PORTION",
+            "sign": "ADD",
+            "subjectCode": "2501",
+            "partition": "已到期或一年内应偿"
+          },
+          {
+            "kind": "MATURITY_CREDIT_PORTION",
+            "sign": "ADD",
+            "subjectCode": "2502",
+            "partition": "已到期或一年内应偿"
+          },
+          {
+            "kind": "MATURITY_CREDIT_PORTION",
+            "sign": "ADD",
+            "subjectCode": "2701",
+            "partition": "已到期或一年内应偿",
+            "relatedSubjectCodes": [
+              "2702"
+            ]
+          },
+          {
+            "kind": "MATURITY_CREDIT_PORTION",
+            "sign": "ADD",
+            "subjectCode": "264101",
+            "partition": "已到期或一年内应偿",
+            "relatedSubjectCodes": [
+              "264102"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 48,
+      "itemKey": "OTHER_CURRENT_LIABILITIES",
+      "itemCode": "OTHER_CURRENT_LIABILITIES",
+      "itemName": "其他流动负债",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2441"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL12",
+        "section": "流动负债",
+        "role": "流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2441"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 49,
+      "itemKey": "CURRENT_LIABILITIES_TOTAL",
+      "itemCode": "CURRENT_LIABILITIES_TOTAL",
+      "itemName": "流动负债合计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "SHORT_TERM_BORROWINGS+TRADING_FINANCIAL_LIABILITIES+NOTES_PAYABLE+ACCOUNTS_PAYABLE+ADVANCE_RECEIPTS+CONTRACT_LIABILITIES+EMPLOYEE_BENEFITS_PAYABLE+TAXES_PAYABLE+OTHER_PAYABLES+HELD_FOR_SALE_LIABILITIES+CURRENT_LIABILITIES_DUE_WITHIN_ONE_YEAR+OTHER_CURRENT_LIABILITIES",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL13",
+        "section": "流动负债",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 50,
+      "itemKey": "BS_NON_CURRENT_LIABILITIES",
+      "itemCode": "BS_NON_CURRENT_LIABILITIES",
+      "itemName": "非流动负债：",
+      "itemType": "标题行",
+      "displayType": "标题",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL_NONCURRENT",
+        "section": "非流动负债",
+        "role": "分组",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 51,
+      "itemKey": "LONG_TERM_BORROWINGS",
+      "itemCode": "LONG_TERM_BORROWINGS",
+      "itemName": "长期借款",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2501"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL14",
+        "section": "非流动负债",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2501"
+          },
+          {
+            "kind": "MATURITY_CREDIT_PORTION",
+            "sign": "SUBTRACT",
+            "subjectCode": "2501",
+            "partition": "已到期或一年内应偿"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 52,
+      "itemKey": "BONDS_PAYABLE",
+      "itemCode": "BONDS_PAYABLE",
+      "itemName": "应付债券",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2502"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL15",
+        "section": "非流动负债",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "SIGNED_CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2502",
+            "partition": "面值、利息调整及应计利息"
+          },
+          {
+            "kind": "MATURITY_CREDIT_PORTION",
+            "sign": "SUBTRACT",
+            "subjectCode": "2502",
+            "partition": "已到期或一年内应偿"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 53,
+      "itemKey": "LONG_TERM_PAYABLES",
+      "itemCode": "LONG_TERM_PAYABLES",
+      "itemName": "长期应付款",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2701",
+        "2702"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL16",
+        "section": "非流动负债",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2701"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "2702"
+          },
+          {
+            "kind": "MATURITY_CREDIT_PORTION",
+            "sign": "SUBTRACT",
+            "subjectCode": "2701",
+            "partition": "已到期或一年内应偿",
+            "relatedSubjectCodes": [
+              "2702"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 54,
+      "itemKey": "LEASE_LIABILITIES",
+      "itemCode": "LEASE_LIABILITIES",
+      "itemName": "租赁负债",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "264101",
+        "264102"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL17",
+        "section": "非流动负债",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "264101"
+          },
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "SUBTRACT",
+            "subjectCode": "264102"
+          },
+          {
+            "kind": "MATURITY_CREDIT_PORTION",
+            "sign": "SUBTRACT",
+            "subjectCode": "264101",
+            "partition": "已到期或一年内应偿",
+            "relatedSubjectCodes": [
+              "264102"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 55,
+      "itemKey": "SPECIAL_PAYABLES",
+      "itemCode": "SPECIAL_PAYABLES",
+      "itemName": "专项应付款",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2711"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL18",
+        "section": "非流动负债",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2711"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 56,
+      "itemKey": "ESTIMATED_LIABILITIES",
+      "itemCode": "ESTIMATED_LIABILITIES",
+      "itemName": "预计负债",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2801"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL19",
+        "section": "非流动负债",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2801"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 57,
+      "itemKey": "DEFERRED_INCOME",
+      "itemCode": "DEFERRED_INCOME",
+      "itemName": "递延收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2401"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL20",
+        "section": "非流动负债",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2401"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 58,
+      "itemKey": "DEFERRED_TAX_LIABILITIES",
+      "itemCode": "DEFERRED_TAX_LIABILITIES",
+      "itemName": "递延所得税负债",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2901"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL21",
+        "section": "非流动负债",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2901"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 59,
+      "itemKey": "OTHER_NON_CURRENT_LIABILITIES",
+      "itemCode": "OTHER_NON_CURRENT_LIABILITIES",
+      "itemName": "其他非流动负债",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "2503"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL22",
+        "section": "非流动负债",
+        "role": "非流动取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "2503"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 60,
+      "itemKey": "NON_CURRENT_LIABILITIES_TOTAL",
+      "itemCode": "NON_CURRENT_LIABILITIES_TOTAL",
+      "itemName": "非流动负债合计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "LONG_TERM_BORROWINGS+BONDS_PAYABLE+LONG_TERM_PAYABLES+LEASE_LIABILITIES+SPECIAL_PAYABLES+ESTIMATED_LIABILITIES+DEFERRED_INCOME+DEFERRED_TAX_LIABILITIES+OTHER_NON_CURRENT_LIABILITIES",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL23",
+        "section": "非流动负债",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 61,
+      "itemKey": "LIABILITY_TOTAL",
+      "itemCode": "LIABILITY_TOTAL",
+      "itemName": "负债合计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "CURRENT_LIABILITIES_TOTAL+NON_CURRENT_LIABILITIES_TOTAL",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL24",
+        "section": "非流动负债",
+        "role": "合计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 62,
+      "itemKey": "BS_EQUITY",
+      "itemCode": "BS_EQUITY",
+      "itemName": "所有者权益（或股东权益）：",
+      "itemType": "标题行",
+      "displayType": "标题",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL_EQUITY",
+        "section": "所有者权益（或股东权益）",
+        "role": "分组",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 63,
+      "itemKey": "PAID_IN_CAPITAL",
+      "itemCode": "PAID_IN_CAPITAL",
+      "itemName": "实收资本（或股本）",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "4001"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL25",
+        "section": "所有者权益（或股东权益）",
+        "role": "权益取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "4001"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 64,
+      "itemKey": "OTHER_EQUITY_INSTRUMENTS",
+      "itemCode": "OTHER_EQUITY_INSTRUMENTS",
+      "itemName": "其他权益工具",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "4401"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL26",
+        "section": "所有者权益（或股东权益）",
+        "role": "权益取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "4401"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 65,
+      "itemKey": "CAPITAL_RESERVE",
+      "itemCode": "CAPITAL_RESERVE",
+      "itemName": "资本公积",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "4002"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL27",
+        "section": "所有者权益（或股东权益）",
+        "role": "权益取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "4002"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 66,
+      "itemKey": "TREASURY_SHARES",
+      "itemCode": "TREASURY_SHARES",
+      "itemName": "减：库存股",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "4201"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL28",
+        "section": "所有者权益（或股东权益）",
+        "role": "权益抵减",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "DEBIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "4201"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 67,
+      "itemKey": "OTHER_COMPREHENSIVE_INCOME",
+      "itemCode": "OTHER_COMPREHENSIVE_INCOME",
+      "itemName": "其他综合收益",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "4003"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL29",
+        "section": "所有者权益（或股东权益）",
+        "role": "权益取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "SIGNED_CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "4003",
+            "partition": "其他综合收益父子去重"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 68,
+      "itemKey": "SPECIAL_RESERVE",
+      "itemCode": "SPECIAL_RESERVE",
+      "itemName": "专项储备",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "4301"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL30",
+        "section": "所有者权益（或股东权益）",
+        "role": "权益取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "4301",
+            "partition": "专项储备"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 69,
+      "itemKey": "SURPLUS_RESERVE",
+      "itemCode": "SURPLUS_RESERVE",
+      "itemName": "盈余公积",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "4101"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL31",
+        "section": "所有者权益（或股东权益）",
+        "role": "权益取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "CREDIT_BALANCE",
+            "sign": "ADD",
+            "subjectCode": "4101"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 70,
+      "itemKey": "RETAINED_EARNINGS",
+      "itemCode": "RETAINED_EARNINGS",
+      "itemName": "未分配利润",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "4104",
+        "4103"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL32",
+        "section": "所有者权益（或股东权益）",
+        "role": "权益取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "STATUTORY_UNDISTRIBUTED_PROFIT",
+            "sign": "ADD",
+            "subjectCode": "4104",
+            "partition": "一般企业本年实际区间",
+            "relatedSubjectCodes": [
+              "4103"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 71,
+      "itemKey": "EQUITY_TOTAL",
+      "itemCode": "EQUITY_TOTAL",
+      "itemName": "所有者权益合计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "PAID_IN_CAPITAL+OTHER_EQUITY_INSTRUMENTS+CAPITAL_RESERVE-TREASURY_SHARES+OTHER_COMPREHENSIVE_INCOME+SPECIAL_RESERVE+SURPLUS_RESERVE+RETAINED_EARNINGS",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL33",
+        "section": "所有者权益（或股东权益）",
+        "role": "小计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 72,
+      "itemKey": "LIABILITY_AND_EQUITY_TOTAL",
+      "itemCode": "LIABILITY_AND_EQUITY_TOTAL",
+      "itemName": "负债和所有者权益总计",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "LIABILITY_TOTAL+EQUITY_TOTAL",
+      "definition": {
+        "version": 1,
+        "contractKey": "GL34",
+        "section": "所有者权益（或股东权益）",
+        "role": "总计",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    }
+  ]
+}

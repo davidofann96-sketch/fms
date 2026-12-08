@@ -1,0 +1,1108 @@
+{
+  "definitionVersion": 1,
+  "templateCode": "SMALL-PS",
+  "templateName": "小企02表",
+  "accountingStandard": "small",
+  "reportType": "利润表",
+  "subjectFiscalYear": 2026,
+  "visibleColumns": [
+    "项目",
+    "行次",
+    "期间模式：仅当前期间",
+    "本年累计金额"
+  ],
+  "lines": [
+    {
+      "lineNo": 1,
+      "itemKey": "OPERATING_REVENUE",
+      "itemCode": "OPERATING_REVENUE",
+      "itemName": "一、营业收入",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5001",
+        "5051"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP01",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5001"
+          },
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5051"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 2,
+      "itemKey": "OPERATING_COST",
+      "itemCode": "OPERATING_COST",
+      "itemName": "减：营业成本",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5401",
+        "5402"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP02",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5401"
+          },
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5402"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 3,
+      "itemKey": "TAXES_AND_SURCHARGES",
+      "itemCode": "TAXES_AND_SURCHARGES",
+      "itemName": "税金及附加",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5403"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP03",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5403"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 4,
+      "itemKey": "CONSUMPTION_TAX",
+      "itemCode": "CONSUMPTION_TAX",
+      "itemName": "其中：消费税",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP04",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "TAXES_AND_SURCHARGES",
+            "partition": "消费税"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 5,
+      "itemKey": "URBAN_MAINTENANCE_TAX",
+      "itemCode": "URBAN_MAINTENANCE_TAX",
+      "itemName": "城市维护建设税",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP05",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "TAXES_AND_SURCHARGES",
+            "partition": "城市维护建设税"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 6,
+      "itemKey": "EDUCATION_SURCHARGE",
+      "itemCode": "EDUCATION_SURCHARGE",
+      "itemName": "教育费附加",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP06",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "TAXES_AND_SURCHARGES",
+            "partition": "教育费附加"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 7,
+      "itemKey": "RESOURCE_TAX",
+      "itemCode": "RESOURCE_TAX",
+      "itemName": "资源税",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP07",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "TAXES_AND_SURCHARGES",
+            "partition": "资源税"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 8,
+      "itemKey": "LAND_VALUE_ADDED_TAX",
+      "itemCode": "LAND_VALUE_ADDED_TAX",
+      "itemName": "土地增值税",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP08",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "TAXES_AND_SURCHARGES",
+            "partition": "土地增值税"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 9,
+      "itemKey": "URBAN_LAND_USE_TAX",
+      "itemCode": "URBAN_LAND_USE_TAX",
+      "itemName": "城镇土地使用税",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP09",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "TAXES_AND_SURCHARGES",
+            "partition": "城镇土地使用税"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 10,
+      "itemKey": "PROPERTY_TAX",
+      "itemCode": "PROPERTY_TAX",
+      "itemName": "房产税",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP10",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "TAXES_AND_SURCHARGES",
+            "partition": "房产税"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 11,
+      "itemKey": "VEHICLE_AND_VESSEL_TAX",
+      "itemCode": "VEHICLE_AND_VESSEL_TAX",
+      "itemName": "车船税",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP11",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "TAXES_AND_SURCHARGES",
+            "partition": "车船税"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 12,
+      "itemKey": "STAMP_TAX",
+      "itemCode": "STAMP_TAX",
+      "itemName": "印花税",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP12",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "TAXES_AND_SURCHARGES",
+            "partition": "印花税"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 13,
+      "itemKey": "ENVIRONMENTAL_PROTECTION_TAX",
+      "itemCode": "ENVIRONMENTAL_PROTECTION_TAX",
+      "itemName": "环境保护税",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP13",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "TAXES_AND_SURCHARGES",
+            "partition": "环境保护税"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 14,
+      "itemKey": "SELLING_EXPENSES",
+      "itemCode": "SELLING_EXPENSES",
+      "itemName": "销售费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5601"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP14",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5601"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 15,
+      "itemKey": "COMMODITY_REPAIR_EXPENSE",
+      "itemCode": "COMMODITY_REPAIR_EXPENSE",
+      "itemName": "其中：商品维修费",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP15",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "SELLING_EXPENSES",
+            "partition": "商品维修费"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 16,
+      "itemKey": "ADVERTISING_EXPENSE",
+      "itemCode": "ADVERTISING_EXPENSE",
+      "itemName": "广告费和业务宣传费",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP16",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "SELLING_EXPENSES",
+            "partition": "广告费和业务宣传费"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 17,
+      "itemKey": "ADMIN_EXPENSES",
+      "itemCode": "ADMIN_EXPENSES",
+      "itemName": "管理费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5602"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP17",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5602"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 18,
+      "itemKey": "STARTUP_EXPENSE",
+      "itemCode": "STARTUP_EXPENSE",
+      "itemName": "其中：开办费",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP18",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "ADMIN_EXPENSES",
+            "partition": "开办费"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 19,
+      "itemKey": "BUSINESS_ENTERTAINMENT_EXPENSE",
+      "itemCode": "BUSINESS_ENTERTAINMENT_EXPENSE",
+      "itemName": "业务招待费",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP19",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "ADMIN_EXPENSES",
+            "partition": "业务招待费"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 20,
+      "itemKey": "RESEARCH_EXPENSE",
+      "itemCode": "RESEARCH_EXPENSE",
+      "itemName": "研究费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP20",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "ADMIN_EXPENSES",
+            "partition": "研究费用"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 21,
+      "itemKey": "FINANCE_EXPENSES",
+      "itemCode": "FINANCE_EXPENSES",
+      "itemName": "财务费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5603"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP21",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5603"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 22,
+      "itemKey": "INTEREST_EXPENSE",
+      "itemCode": "INTEREST_EXPENSE",
+      "itemName": "其中：利息费用（收入以“-”号填列）",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP22",
+        "section": "营业利润",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_DEBIT",
+            "sign": "ADD",
+            "itemKey": "FINANCE_EXPENSES",
+            "partition": "利息支出"
+          },
+          {
+            "kind": "REPORT_ITEM_SUBSET_NORMAL_CREDIT",
+            "sign": "SUBTRACT",
+            "itemKey": "FINANCE_EXPENSES",
+            "partition": "利息收入"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 23,
+      "itemKey": "INVESTMENT_INCOME",
+      "itemCode": "INVESTMENT_INCOME",
+      "itemName": "加：投资收益（损失以“-”号填列）",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5111"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP23",
+        "section": "营业利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5111"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 24,
+      "itemKey": "OPERATING_PROFIT",
+      "itemCode": "OPERATING_PROFIT",
+      "itemName": "二、营业利润（亏损以“-”号填列）",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "OPERATING_REVENUE-OPERATING_COST-TAXES_AND_SURCHARGES-SELLING_EXPENSES-ADMIN_EXPENSES-FINANCE_EXPENSES+INVESTMENT_INCOME",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP24",
+        "section": "营业利润",
+        "role": "合计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 25,
+      "itemKey": "NON_OPERATING_INCOME",
+      "itemCode": "NON_OPERATING_INCOME",
+      "itemName": "加：营业外收入",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5301"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP25",
+        "section": "利润总额",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_CREDIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5301"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 26,
+      "itemKey": "GOVERNMENT_GRANTS",
+      "itemCode": "GOVERNMENT_GRANTS",
+      "itemName": "其中：政府补助",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP26",
+        "section": "利润总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "SIGNED",
+            "itemKey": "NON_OPERATING_INCOME",
+            "partition": "政府补助"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 27,
+      "itemKey": "NON_OPERATING_EXPENSES",
+      "itemCode": "NON_OPERATING_EXPENSES",
+      "itemName": "减：营业外支出",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5711"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP27",
+        "section": "利润总额",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5711"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 28,
+      "itemKey": "BAD_DEBT_LOSS",
+      "itemCode": "BAD_DEBT_LOSS",
+      "itemName": "其中：坏账损失",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP28",
+        "section": "利润总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "NON_OPERATING_EXPENSES",
+            "partition": "坏账损失"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 29,
+      "itemKey": "UNRECOVERABLE_BOND_INVESTMENT_LOSS",
+      "itemCode": "UNRECOVERABLE_BOND_INVESTMENT_LOSS",
+      "itemName": "无法收回的长期债券投资损失",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP29",
+        "section": "利润总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "NON_OPERATING_EXPENSES",
+            "partition": "无法收回的长期债券投资损失"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 30,
+      "itemKey": "UNRECOVERABLE_EQUITY_INVESTMENT_LOSS",
+      "itemCode": "UNRECOVERABLE_EQUITY_INVESTMENT_LOSS",
+      "itemName": "无法收回的长期股权投资损失",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP30",
+        "section": "利润总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "NON_OPERATING_EXPENSES",
+            "partition": "无法收回的长期股权投资损失"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 31,
+      "itemKey": "FORCE_MAJEURE_LOSS",
+      "itemCode": "FORCE_MAJEURE_LOSS",
+      "itemName": "自然灾害等不可抗力因素造成的损失",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP31",
+        "section": "利润总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "NON_OPERATING_EXPENSES",
+            "partition": "自然灾害等不可抗力因素造成的损失"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 32,
+      "itemKey": "TAX_LATE_FEE",
+      "itemCode": "TAX_LATE_FEE",
+      "itemName": "税收滞纳金",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP32",
+        "section": "利润总额",
+        "role": "展示子项",
+        "participatesInTotal": false,
+        "sources": [
+          {
+            "kind": "REPORT_ITEM_SUBSET",
+            "sign": "ADD",
+            "itemKey": "NON_OPERATING_EXPENSES",
+            "partition": "税收滞纳金"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 33,
+      "itemKey": "PROFIT_TOTAL",
+      "itemCode": "PROFIT_TOTAL",
+      "itemName": "三、利润总额（亏损总额以“-”号填列）",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "OPERATING_PROFIT+NON_OPERATING_INCOME-NON_OPERATING_EXPENSES",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP33",
+        "section": "利润总额",
+        "role": "合计",
+        "participatesInTotal": true,
+        "sources": []
+      }
+    },
+    {
+      "lineNo": 34,
+      "itemKey": "INCOME_TAX_EXPENSE",
+      "itemCode": "INCOME_TAX_EXPENSE",
+      "itemName": "减：所得税费用",
+      "itemType": "数据行",
+      "displayType": "数据行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 1,
+      "bold": false,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [
+        "5801"
+      ],
+      "sourceSubjectMappings": [],
+      "formula": "",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP34",
+        "section": "净利润",
+        "role": "取数",
+        "participatesInTotal": true,
+        "sources": [
+          {
+            "kind": "NORMAL_DEBIT_MOVEMENT",
+            "sign": "ADD",
+            "subjectCode": "5801"
+          }
+        ]
+      }
+    },
+    {
+      "lineNo": 35,
+      "itemKey": "NET_PROFIT",
+      "itemCode": "NET_PROFIT",
+      "itemName": "四、净利润（净亏损以“-”号填列）",
+      "itemType": "合计行",
+      "displayType": "合计行",
+      "displayFormat": "#,##0.00",
+      "indentLevel": 0,
+      "bold": true,
+      "visible": true,
+      "remark": "",
+      "sourceSubjects": [],
+      "sourceSubjectMappings": [],
+      "formula": "PROFIT_TOTAL-INCOME_TAX_EXPENSE",
+      "definition": {
+        "version": 1,
+        "contractKey": "SP35",
+        "section": "净利润",
+        "role": "合计",
+        "participatesInTotal": false,
+        "sources": []
+      }
+    }
+  ]
+}

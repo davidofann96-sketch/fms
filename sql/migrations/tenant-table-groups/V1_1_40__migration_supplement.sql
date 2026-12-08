@@ -1,0 +1,30 @@
+-- 余额迁移按五类用途保留原来源及每次实际变更；旧年度状态及期初数据没有该依据，不能反推补录。
+-- 新装与升级共用本定义。中断须按原计划、见证和原生结构续跑；已有用途事实及原请求结果须保全。
+CREATE TABLE `${tenant_code}_migration_supplement` (
+    header_id BIGINT NOT NULL COMMENT '首次迁移稳定主档ID',
+    supplement_id BIGINT NOT NULL COMMENT '主档内的用途记录稳定ID',
+    revision BIGINT NOT NULL COMMENT '实际变更提交时的迁移主档修订',
+    purpose VARCHAR(32) NOT NULL COMMENT '独立核验的累计用途',
+    metric_code VARCHAR(64) NOT NULL COMMENT '该用途的指标编码',
+    business_year INT NOT NULL COMMENT '依据所属业务年度',
+    range_start DATE NOT NULL COMMENT '原来源覆盖起日',
+    range_end DATE NOT NULL COMMENT '原来源覆盖止日',
+    direction VARCHAR(16) NOT NULL COMMENT '该用途及指标的实际方向',
+    functional_currency VARCHAR(16) NOT NULL COMMENT '本位币编码',
+    original_currency VARCHAR(16) NULL COMMENT '有据且适用的原币编码',
+    functional_amount DECIMAL(18,6) NOT NULL COMMENT '本位币金额，明确的零也须有来源',
+    original_amount DECIMAL(18,6) NULL COMMENT '有据且适用的原币金额',
+    basis_json JSON NOT NULL COMMENT '对象、组合、原来源、修订及核对依据',
+    fact_key_sha256 BINARY(32) NOT NULL COMMENT '完整事实键的候选定位摘要，仍须核对原键',
+    actor_user_id BIGINT NOT NULL COMMENT '原提交用户及成员联合主键中的用户ID',
+    actor_member_tenant_id BIGINT NOT NULL COMMENT '原成员联合主键中的企业ID',
+    operation_id VARBINARY(256) NOT NULL COMMENT '原提交操作键的完整UTF8字节',
+    request_sha256 BINARY(32) NOT NULL COMMENT '规范请求摘要，完整请求仍用于同键核对',
+    request_json JSON NOT NULL COMMENT '含原前序及依据引用的完整规范请求',
+    operated_at DATETIME(6) NOT NULL COMMENT '本次业务变更的实际时刻',
+    PRIMARY KEY (header_id, supplement_id, revision),
+    UNIQUE KEY uk_supplement_operation (header_id, actor_user_id, actor_member_tenant_id, operation_id),
+    KEY idx_supplement_purpose (header_id, purpose, supplement_id, revision),
+    KEY idx_supplement_fact (header_id, fact_key_sha256, revision),
+    KEY idx_supplement_range (header_id, purpose, business_year, range_start, range_end)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs COMMENT='企业首次余额迁移的用途累计及原提交修订';

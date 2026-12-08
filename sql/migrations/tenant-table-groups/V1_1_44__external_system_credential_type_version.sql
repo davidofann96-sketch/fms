@@ -1,0 +1,65 @@
+-- 三表均为空时建立结构版本；来源按完整原码占名，轮换凭据和模型发布各有自己的历史身份。
+CREATE TABLE `${tenant_code}_external_system` (
+    id BIGINT NOT NULL AUTO_INCREMENT COMMENT '本企外部系统来源稳定身份',
+    source_code VARBINARY(512) NOT NULL COMMENT '来源编码完整UTF-8原字节',
+    name VARBINARY(800) NOT NULL COMMENT '系统名称原字节',
+    status VARBINARY(128) NOT NULL COMMENT '登记的来源状态，首次创建显式停用',
+    scopes JSON NOT NULL COMMENT '经授权的来源范围',
+    notification_enabled TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否启用通知',
+    notification_categories JSON NOT NULL COMMENT '通知类别，来源创建时缺省写入空数组',
+    notification_target_id BIGINT NULL COMMENT '已配置的通知目标身份',
+    notification_config_version BIGINT NOT NULL DEFAULT 0 COMMENT '通知配置修订',
+    change_revision BIGINT NOT NULL DEFAULT 0 COMMENT '串行变更流水的来源修订',
+    row_version BIGINT NOT NULL DEFAULT 0 COMMENT '来源配置的并发修订',
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '主档物理创建时刻',
+    update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '主档物理维护时刻',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_source (source_code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs COMMENT='企业外部系统来源主档';
+
+CREATE TABLE `${tenant_code}_external_credential` (
+    id BIGINT NOT NULL AUTO_INCREMENT COMMENT '本企外部凭据稳定身份',
+    system_id BIGINT NOT NULL COMMENT '所属企业来源主档身份',
+    public_id VARBINARY(512) NOT NULL COMMENT '公开凭据标识完整UTF-8原字节',
+    status VARBINARY(128) NOT NULL COMMENT '本凭据的登记状态',
+    scopes JSON NOT NULL COMMENT '本凭据获准的使用范围',
+    material_cipher LONGBLOB NOT NULL COMMENT '受保护的凭据材料密文',
+    material_nonce VARBINARY(12) NOT NULL COMMENT '密文绑定的独立随机数',
+    material_tag VARBINARY(16) NOT NULL COMMENT '材料密文认证标签',
+    master_key_ref VARBINARY(512) NOT NULL COMMENT '安全存储中对应主密钥的引用原字节',
+    material_fingerprint BINARY(32) NOT NULL COMMENT '凭据材料的不可逆指纹',
+    valid_from DATETIME(3) NOT NULL COMMENT '凭据开始生效的北京时间',
+    expires_at DATETIME(3) NULL COMMENT '凭据到期北京时间',
+    revoked_at DATETIME(3) NULL COMMENT '凭据实际撤销北京时间',
+    rotation_from_id BIGINT NULL COMMENT '轮换所承接的本企原凭据身份',
+    row_version BIGINT NOT NULL DEFAULT 0 COMMENT '凭据生命周期并发修订',
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '凭据记录物理创建时刻',
+    update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '凭据记录物理维护时刻',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_public (public_id),
+    KEY idx_system_status (system_id, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs COMMENT='企业外部系统独立凭据及轮换事实';
+
+CREATE TABLE `${tenant_code}_external_type_version` (
+    id BIGINT NOT NULL AUTO_INCREMENT COMMENT '本企来源模型版本稳定身份',
+    system_id BIGINT NOT NULL COMMENT '实际所属来源主档身份',
+    type_code VARBINARY(256) NOT NULL COMMENT '外部类型编码完整UTF-8原字节',
+    type_name VARBINARY(800) NOT NULL COMMENT '外部类型名称原字节',
+    schema_version INT NOT NULL COMMENT '该来源和类型下的确切模型版号',
+    route VARBINARY(128) NOT NULL COMMENT '该模型登记的受理路线',
+    target_module VARBINARY(128) NULL COMMENT '实际目标模块编码原字节',
+    event_type_version_id BIGINT NULL COMMENT '已绑定的统一事件类型版本身份',
+    compatibility_scope JSON NULL COMMENT '该发布版本明确的兼容范围',
+    field_dictionary JSON NOT NULL COMMENT '本版本冻结的完整字段字典',
+    recognition_rules JSON NOT NULL COMMENT '本版本冻结的识别规则',
+    status VARBINARY(128) NOT NULL COMMENT '模型版本登记状态',
+    creator_id BIGINT NOT NULL COMMENT '实际创建人稳定身份',
+    publisher_id BIGINT NULL COMMENT '实际发布人稳定身份',
+    published_at DATETIME(3) NULL COMMENT '本版本实际发布的北京时间',
+    row_version BIGINT NOT NULL DEFAULT 0 COMMENT '模型草稿和发布状态的并发修订',
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '模型行物理创建时刻',
+    update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '模型行物理维护时刻',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_type (system_id, type_code, schema_version),
+    KEY idx_status (system_id, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs COMMENT='企业外部单据类型和模型发布版本';

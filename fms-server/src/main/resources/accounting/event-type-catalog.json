@@ -1,0 +1,1138 @@
+{
+  "types": [
+    {
+      "eventTypeCode": "PERIOD_CARRY_FORWARD",
+      "eventTypeId": "801001",
+      "displayName": "期间结转前向",
+      "businessOwner": "08",
+      "versions": [
+        {
+          "typeVersionId": "801002",
+          "versionNo": "1",
+          "allowedEmitters": ["08"],
+          "inputSchema": "PERIOD_CARRY_FORWARD",
+          "inputSchemaVersion": "1",
+          "voucherCardinality": "ONE_OR_MORE",
+          "acceptsNewEvents": true,
+          "historicalInterpretation": "按受信08原生操作、当时绑定的07规则版本和实际封存来源解释。07从原金额与组合生成全部适用分组；保留该版本的源行顺序与输入字典。",
+          "fields": [
+            {"fieldCode": "periodId", "scope": "HEADER", "dataType": "STRING", "displayName": "期间标识", "businessMeaning": "实际本企会计期间的稳定标识", "accountingVisible": true},
+            {"fieldCode": "periodCode", "scope": "HEADER", "dataType": "STRING", "displayName": "期间编码", "businessMeaning": "与实际期间身份一致的显示编码", "accountingVisible": true},
+            {"fieldCode": "accountingDate", "scope": "HEADER", "dataType": "DATE", "displayName": "会计日期", "businessMeaning": "适用所选会计期间的结转日期", "accountingVisible": true},
+            {"fieldCode": "carryMethod", "scope": "HEADER", "dataType": "STRING", "displayName": "结转方式", "businessMeaning": "08本次已核定的账结或表结方式", "accountingVisible": true},
+            {"fieldCode": "nativeOperationId", "scope": "HEADER", "dataType": "ID", "displayName": "原生操作标识", "businessMeaning": "08正式前向意图的稳定身份", "accountingVisible": false},
+            {"fieldCode": "executionId", "scope": "HEADER", "dataType": "ID", "displayName": "结转执行标识", "businessMeaning": "本次期间规则的实际执行身份", "accountingVisible": false},
+            {"fieldCode": "nativeRuleId", "scope": "HEADER", "dataType": "ID", "displayName": "期间规则标识", "businessMeaning": "本期实际采用的原生规则身份", "accountingVisible": false},
+            {"fieldCode": "nativeRuleVersionId", "scope": "HEADER", "dataType": "ID", "displayName": "结转规则版本", "businessMeaning": "本次适用的不可变规则版本", "accountingVisible": false},
+            {"fieldCode": "stageKey", "scope": "HEADER", "dataType": "STRING", "displayName": "结转阶段", "businessMeaning": "本次执行的确切阶段", "accountingVisible": true},
+            {"fieldCode": "inputProjectionMode", "scope": "HEADER", "dataType": "STRING", "displayName": "输入投影口径", "businessMeaning": "确切规则版本绑定的来源投影类型", "accountingVisible": true},
+            {"fieldCode": "sourceCoverageProofRef", "scope": "HEADER", "dataType": "STRING", "displayName": "来源覆盖依据", "businessMeaning": "冻结的原期间来源覆盖证明引用", "accountingVisible": false},
+            {"fieldCode": "ruleInputProofRef", "scope": "HEADER", "dataType": "STRING", "displayName": "规则输入依据", "businessMeaning": "该版规则所需的对象身份和精确原值证明引用", "accountingVisible": false},
+            {"fieldCode": "sourceLineKey", "scope": "LINE", "dataType": "STRING", "displayName": "原行身份", "businessMeaning": "已核来源证明内的稳定原行键", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "sourceKind", "scope": "LINE", "dataType": "STRING", "displayName": "事实来源种类", "businessMeaning": "合法封存期初、已记账分录或有据前阶段影响等确切来源类别", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "sourceObjectId", "scope": "LINE", "dataType": "ID", "displayName": "事实对象标识", "businessMeaning": "原事实权威中的对象身份", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "sourceVersion", "scope": "LINE", "dataType": "ID", "displayName": "原事实版本", "businessMeaning": "该行冻结采用的确切来源版本", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "subjectVersionId", "scope": "LINE", "dataType": "ID", "displayName": "科目版本", "businessMeaning": "原事实实际采用的年度科目版本", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "subjectId", "scope": "LINE", "dataType": "ID", "displayName": "科目标识", "businessMeaning": "该科目版本内的稳定科目身份", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "currencyCode", "scope": "LINE", "dataType": "STRING", "displayName": "币种", "businessMeaning": "原事实所用的确切币种编码", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "functionalAmount", "scope": "LINE", "dataType": "DECIMAL", "displayName": "本位币原金额", "businessMeaning": "按合法来源保存的精确本位币原金额", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "originalAmount", "scope": "LINE", "dataType": "DECIMAL", "displayName": "原币金额", "businessMeaning": "有证且适用的原币精确金额", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "direction", "scope": "LINE", "dataType": "STRING", "displayName": "原借贷方向", "businessMeaning": "来源实际借贷侧，不按金额符号转换", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "combinations", "scope": "LINE", "dataType": "ARRAY", "displayName": "完整辅助组合", "businessMeaning": "同一来源行内具有稳定身份与原借贷金额的完整组合", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"}
+          ]
+        }
+      ]
+    },
+    {
+      "eventTypeCode": "ASSET_POSTING",
+      "eventTypeId": "1101001",
+      "displayName": "资产新增入账",
+      "businessOwner": "11",
+      "versions": [
+        {
+          "typeVersionId": "1101002",
+          "versionNo": "1",
+          "allowedEmitters": ["11"],
+          "inputSchema": "ASSET_POSTING",
+          "inputSchemaVersion": "1",
+          "voucherCardinality": "ONE_OR_MORE",
+          "acceptsNewEvents": false,
+          "historicalInterpretation": "B 按两准则登记隔离样例核原值和借贷两方，两方科目及组合按不会随卡片变更的原确认解释。正式发出须由11在E冻结实际确认版本及出站依据后接入。单卡试算组数不限制其他合法分组。",
+          "fields": [
+            {"fieldCode": "confirmationId", "scope": "HEADER", "dataType": "ID", "displayName": "入账确认标识", "businessMeaning": "11持久化的同次入账确认身份，人工和自动共用原事实键", "accountingVisible": false},
+            {"fieldCode": "sourceVersion", "scope": "HEADER", "dataType": "ID", "displayName": "确认事实版本", "businessMeaning": "同次入账确认的不可变版本，与07事件模型版独立", "accountingVisible": false},
+            {"fieldCode": "confirmedDate", "scope": "HEADER", "dataType": "DATE", "displayName": "确认日期", "businessMeaning": "原入账确认事实记载的业务日期", "accountingVisible": true},
+            {"fieldCode": "accountingDate", "scope": "HEADER", "dataType": "DATE", "displayName": "会计日期", "businessMeaning": "该次入账采用的实际会计日期", "accountingVisible": true},
+            {"fieldCode": "currencyCode", "scope": "HEADER", "dataType": "STRING", "displayName": "币种", "businessMeaning": "原资本化金额的币种", "accountingVisible": true},
+            {"fieldCode": "subjectYear", "scope": "HEADER", "dataType": "INTEGER", "displayName": "科目年度", "businessMeaning": "原两方科目适用的会计年度", "accountingVisible": false},
+            {"fieldCode": "subjectVersionCode", "scope": "HEADER", "dataType": "STRING", "displayName": "科目版本", "businessMeaning": "两方稳定科目身份所从属的确切04年度版本", "accountingVisible": false},
+            {"fieldCode": "sourceLineKey", "scope": "LINE", "dataType": "STRING", "displayName": "原行身份", "businessMeaning": "该确认下实际资产及有据成本来源的稳定行键", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "assetId", "scope": "LINE", "dataType": "ID", "displayName": "资产标识", "businessMeaning": "本次确认涉及的本企固定资产稳定身份", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "categoryCode", "scope": "LINE", "dataType": "STRING", "displayName": "资产类别", "businessMeaning": "该次确认时冻结的资产类别编码", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "capitalizationValue", "scope": "LINE", "dataType": "DECIMAL", "displayName": "资本化金额", "businessMeaning": "实际确认的六位原值，不含有据可抵扣税额", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "capitalizationCost", "scope": "LINE", "dataType": "OBJECT", "displayName": "资本化成本依据", "businessMeaning": "同次确认的成本构成及税额依据", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "categoryAssetSubjectCode", "scope": "LINE", "dataType": "STRING", "displayName": "分类资产科目", "businessMeaning": "分类确定的原资产科目编码，与原年度版和稳定科目身份成对", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "categoryAssetSubjectId", "scope": "LINE", "dataType": "ID", "displayName": "分类资产科目标识", "businessMeaning": "原分类资产科目在确切年度版下的稳定身份", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "confirmedCounterpartSubjectCode", "scope": "LINE", "dataType": "STRING", "displayName": "确认为对方的科目", "businessMeaning": "原确认实际选择的对方科目编码，不由展示模板替换", "accountingVisible": true, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "confirmedCounterpartSubjectId", "scope": "LINE", "dataType": "ID", "displayName": "对方科目标识", "businessMeaning": "实际确认的对方科目在确切年度版下的稳定身份", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "assetCombinations", "scope": "LINE", "dataType": "ARRAY", "displayName": "资产方原组合", "businessMeaning": "原资产方经05核实的完整组合及需填结论", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "counterpartCombinations", "scope": "LINE", "dataType": "ARRAY", "displayName": "对方原组合", "businessMeaning": "原确认对方经05核实的完整组合及需填结论", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"},
+            {"fieldCode": "sourceEvidenceRef", "scope": "LINE", "dataType": "STRING", "displayName": "确认来源依据", "businessMeaning": "与本次不可变确认及原行实际绑定的依据引用", "accountingVisible": false, "stableLineIdentity": "sourceLineKey"}
+          ]
+        }
+      ]
+    },
+    {
+      "eventTypeCode": "ASSET_DEPRECIATION",
+      "eventTypeId": "1101101",
+      "displayName": "固定资产正常折旧",
+      "businessOwner": "11",
+      "versions": [
+        {
+          "typeVersionId": "1101102",
+          "versionNo": "1",
+          "allowedEmitters": [
+            "11"
+          ],
+          "inputSchema": "ASSET_DEPRECIATION",
+          "inputSchemaVersion": "1",
+          "voucherCardinality": "ONE_OR_MORE",
+          "acceptsNewEvents": false,
+          "historicalInterpretation": "以同企同一已确认批次和源版本解释，非零逐卡原行供制证；合法全零只保原执行与无影响证明。企业接收沿E节点。",
+          "fields": [
+            {
+              "fieldCode": "batchId",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "原折旧批次",
+              "businessMeaning": "11同企同月的稳定折旧批次身份",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceVersion",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "原执行版本",
+              "businessMeaning": "11已确认不可变的计算执行版本",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "accountingDate",
+              "scope": "HEADER",
+              "dataType": "DATE",
+              "displayName": "折旧会计日期",
+              "businessMeaning": "本次折旧所用会计日期",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "currencyCode",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "币种",
+              "businessMeaning": "本次实算原币和本位币金额所用币种",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "subjectYear",
+              "scope": "HEADER",
+              "dataType": "INTEGER",
+              "displayName": "科目年度",
+              "businessMeaning": "两方科目所用04目录的业务年度",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "subjectVersionCode",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "科目版本",
+              "businessMeaning": "两方科目对应的确切04年度版本",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceEvidenceRef",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "原执行依据",
+              "businessMeaning": "绑定批次与逐卡覆盖的原确认依据",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "eligibleAssetCount",
+              "scope": "HEADER",
+              "dataType": "INTEGER",
+              "displayName": "应计提资产数",
+              "businessMeaning": "同次应计提范围的实际卡片数，含合法零行",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "eligibleAssetCoverageComplete",
+              "scope": "HEADER",
+              "dataType": "BOOLEAN",
+              "displayName": "覆盖已证",
+              "businessMeaning": "同次执行逐项覆盖已经确证",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "priorEffectiveImpactPending",
+              "scope": "HEADER",
+              "dataType": "BOOLEAN",
+              "displayName": "原有影响待退出",
+              "businessMeaning": "旧有效会计影响待退出时禁止计入本轮",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceLineKey",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "原折旧行键",
+              "businessMeaning": "同一已确认批次下的真实稳定行键",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "lineNo",
+              "scope": "LINE",
+              "dataType": "INTEGER",
+              "displayName": "原行次",
+              "businessMeaning": "本次实算的稳定行次",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "assetId",
+              "scope": "LINE",
+              "dataType": "ID",
+              "displayName": "资产标识",
+              "businessMeaning": "本企实际计提的稳定资产身份",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "assetFactVersion",
+              "scope": "LINE",
+              "dataType": "ID",
+              "displayName": "卡片事实版本",
+              "businessMeaning": "本次实算锁定的卡片确切事实版本",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "categoryCode",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "资产类别",
+              "businessMeaning": "本次实际计提所用分类编码",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "currentDepreciation",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "本期折旧额",
+              "businessMeaning": "逐卡实算的本期原金额，保留六位。仅非零行进入事件",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "categoryAccumulatedSubjectCode",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "分类累计折旧科目",
+              "businessMeaning": "实际分类绑定的同年度同版累计科目",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "calculationRuleVersionNo",
+              "scope": "LINE",
+              "dataType": "INTEGER",
+              "displayName": "计算规则版本",
+              "businessMeaning": "实际逐卡计算规则的确定版本",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "calculationProofRef",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "计算依据",
+              "businessMeaning": "确认金额的逐卡实算依据引用",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "calculation",
+              "scope": "LINE",
+              "dataType": "OBJECT",
+              "displayName": "折旧计算事实",
+              "businessMeaning": "余额、方法、工作量及尾期金额等冻结依据",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "expenseResolution",
+              "scope": "LINE",
+              "dataType": "OBJECT",
+              "displayName": "费用科目依据",
+              "businessMeaning": "原部门值、组织映射、费用规则及默认费用科目的确定依据",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "auxiliaryRequirements",
+              "scope": "LINE",
+              "dataType": "OBJECT",
+              "displayName": "两方辅助要求",
+              "businessMeaning": "按同一科目版本判断借贷两方适用维度要求",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "sourceCombinations",
+              "scope": "LINE",
+              "dataType": "OBJECT",
+              "displayName": "两方原组合",
+              "businessMeaning": "本次逐卡两方经05验证的实际会计组合",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eventTypeCode": "ASSET_DISPOSAL",
+      "eventTypeId": "1101201",
+      "displayName": "固定资产处置",
+      "businessOwner": "11",
+      "versions": [
+        {
+          "typeVersionId": "1101202",
+          "versionNo": "1",
+          "allowedEmitters": [
+            "11"
+          ],
+          "inputSchema": "ASSET_DISPOSAL",
+          "inputSchemaVersion": "1",
+          "voucherCardinality": "ONE_OR_MORE",
+          "acceptsNewEvents": false,
+          "historicalInterpretation": "以同次处置确认、来源版本、冻结方式与原成分解释。出售和报废分别绑定规则及展示模板；实际已记账的资金会计影响只关联，后续结算不倒改本次处置。B仅平台样例，企业事件接收沿E。",
+          "fields": [
+            {
+              "fieldCode": "disposalId",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "处置确认身份",
+              "businessMeaning": "实际提交的资产处置确认稳定身份",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "assetId",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "资产身份",
+              "businessMeaning": "处置确认绑定的实际资产卡片",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceVersion",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "处置确认版本",
+              "businessMeaning": "确认时冻结的资产和处置事实版本",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "disposalMethod",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "处置方式",
+              "businessMeaning": "冻结的出售或报废方式，决定同准则的配置和展示模板绑定",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "confirmationDate",
+              "scope": "HEADER",
+              "dataType": "DATE",
+              "displayName": "确认日期",
+              "businessMeaning": "同次实际处置确认的业务日期",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "accountingDate",
+              "scope": "HEADER",
+              "dataType": "DATE",
+              "displayName": "会计日期",
+              "businessMeaning": "本次确认应适用的会计日期，不使用期后结算日",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "currencyCode",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "币种",
+              "businessMeaning": "本次资产处置的确认币种",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "confirmedScope",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "确认范围",
+              "businessMeaning": "处置的确切资产及业务成分范围",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "currentDepreciationProof",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "当期折旧依据",
+              "businessMeaning": "本次处置前已完成的当期折旧或无影响依据",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "scopeEvidenceRef",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "原范围依据",
+              "businessMeaning": "本次确认覆盖实际资产和成分的可核引用",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceEvidenceRef",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "处置确认依据",
+              "businessMeaning": "绑定确切确认及版本的来源引用",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "subjectYear",
+              "scope": "HEADER",
+              "dataType": "INTEGER",
+              "displayName": "科目年度",
+              "businessMeaning": "本次处置涉及的同版04年度",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "subjectVersionCode",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "科目版本",
+              "businessMeaning": "本次处置涉及的04确切科目版本",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sameTimeFundEvidence",
+              "scope": "HEADER",
+              "dataType": "ARRAY",
+              "displayName": "同次资金依据",
+              "businessMeaning": "只接本次实际收付、已记账仅关联及资金唯一来源的原证据",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceLineKey",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "来源行键",
+              "businessMeaning": "已确认资产或收支成分的稳定身份，不使用分录角色或序号",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "kind",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "处置成分",
+              "businessMeaning": "区分资产清理、确认收入和确认费用的原业务成分",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "originalValue",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "原值",
+              "businessMeaning": "对应已确认资产行的原额",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "accumulatedDepreciation",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "累计折旧",
+              "businessMeaning": "处置前本资产实际已生效累计折旧原额",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "netValue",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "净值",
+              "businessMeaning": "本次原值与已生效累计折旧的差额",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "confirmedAmount",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "确认收支金额",
+              "businessMeaning": "当次收入或费用原成分的确切金额",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "confirmationEvidenceRef",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "成分确认依据",
+              "businessMeaning": "绑定原成分和本次处置确认及版本的证据",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "counterpartyId",
+              "scope": "LINE",
+              "dataType": "ID",
+              "displayName": "往来对方身份",
+              "businessMeaning": "本次收入或费用确认的实际稳定对方",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "openItemSubjectCode",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "未结往来科目",
+              "businessMeaning": "本次未结收入或费用应采用的确切原科目",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "openItemAuxiliaryCombination",
+              "scope": "LINE",
+              "dataType": "OBJECT",
+              "displayName": "未结往来原组合",
+              "businessMeaning": "本方往来适用的05确切原组合，不从其他行回填",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "auxiliaryRequirementsEvidenceRef",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "往来辅助依据",
+              "businessMeaning": "当前成分适用05必填规则及组合的原证据",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "settlementSplit",
+              "scope": "LINE",
+              "dataType": "OBJECT",
+              "displayName": "同次收付与未结拆分",
+              "businessMeaning": "同一原成分的已证同次收付额和未结额，未知不作零或默认现金",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eventTypeCode": "FUND_RECEIPT",
+      "eventTypeId": "1201001",
+      "displayName": "普通收款",
+      "businessOwner": "12",
+      "versions": [
+        {
+          "typeVersionId": "1201002",
+          "versionNo": "1",
+          "allowedEmitters": [
+            "12"
+          ],
+          "inputSchema": "FUND_RECEIPT",
+          "inputSchemaVersion": "1",
+          "voucherCardinality": "EXACTLY_ONE",
+          "acceptsNewEvents": false,
+          "historicalInterpretation": "借方取同次确认的入账账户，贷方取已经确认的对方科目。已有同一账务影响只关联，唯一来源未知阻断。B 仅平台样例；企业实际确认和接收沿 E。",
+          "fields": [
+            {
+              "fieldCode": "fundEventRef",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "资金事件身份",
+              "businessMeaning": "12 已确认的原资金事件",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "fundVersion",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "资金事实版本",
+              "businessMeaning": "同一事件已确认且不可变的资金版本",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "confirmationRef",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "资金确认身份",
+              "businessMeaning": "本次实际确认的来源和范围",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "fundScene",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "资金业务场景",
+              "businessMeaning": "本事件类型冻结的收款、付款或内部转账场景",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "fundDate",
+              "scope": "HEADER",
+              "dataType": "DATE",
+              "displayName": "资金发生日",
+              "businessMeaning": "用本次确认冻结的实际资金日期试算",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "accountingDate",
+              "scope": "HEADER",
+              "dataType": "DATE",
+              "displayName": "会计日期",
+              "businessMeaning": "按同次确认的发生日确定，12 实际执行仍须核归属期间",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "currencyCode",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "交易币种",
+              "businessMeaning": "本次实际资金账户使用的原币",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "baseCurrencyCode",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "本位币",
+              "businessMeaning": "本次确认冻结的本位币",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "exchangeRate",
+              "scope": "HEADER",
+              "dataType": "DECIMAL",
+              "displayName": "确认换算依据",
+              "businessMeaning": "原币与本位币的确认汇率，不以当前汇率替换",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "accountingSourceKind",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "唯一会计来源",
+              "businessMeaning": "12 按同一影响选定的会计来源；只有唯一资金来源进入制证",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceEvidenceRef",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "来源判定依据",
+              "businessMeaning": "同次确认、版本和已核原账务影响的证据",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceLineKey",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "稳定原行",
+              "businessMeaning": "本次确认的实际账户腿或已确认对方行的稳定身份",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "accountRef",
+              "scope": "LINE",
+              "dataType": "ID",
+              "displayName": "实际账户",
+              "businessMeaning": "同次确认中被冻结、已核有效的真实资金账户",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "accountRevision",
+              "scope": "LINE",
+              "dataType": "ID",
+              "displayName": "账户版本",
+              "businessMeaning": "确认时实际账户的版本或修订",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "direction",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "资金腿方向",
+              "businessMeaning": "实际资金账户腿的流入或流出方向",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "originalAmount",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "原币金额",
+              "businessMeaning": "实际账户腿或该腿已确认对方的正额",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "baseAmount",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "本位币金额",
+              "businessMeaning": "同一原行的已确认本位币金额",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "subjectCode",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "已确认科目来源",
+              "businessMeaning": "实际账户或已确认对方取同年度同版 04 启用末级",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "subjectVersionCode",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "科目版本",
+              "businessMeaning": "确认时核实的 04 年度科目版本",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "auxiliaryEvidenceRef",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "原组合依据",
+              "businessMeaning": "确认时冻结的适用 05 规则、维度及原组合依据",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "counterpartSourceRef",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "已确认对方",
+              "businessMeaning": "12 已确认的交易对象或对方科目的原来源",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eventTypeCode": "FUND_PAYMENT",
+      "eventTypeId": "1201101",
+      "displayName": "普通付款",
+      "businessOwner": "12",
+      "versions": [
+        {
+          "typeVersionId": "1201102",
+          "versionNo": "1",
+          "allowedEmitters": [
+            "12"
+          ],
+          "inputSchema": "FUND_PAYMENT",
+          "inputSchemaVersion": "1",
+          "voucherCardinality": "EXACTLY_ONE",
+          "acceptsNewEvents": false,
+          "historicalInterpretation": "借方取已经确认的对方科目，贷方取同次确认的出账账户。已有同一账务影响只关联，唯一来源未知阻断。B 仅平台样例；企业实际确认和接收沿 E。",
+          "fields": [
+            {
+              "fieldCode": "fundEventRef",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "资金事件身份",
+              "businessMeaning": "12 已确认的原资金事件",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "fundVersion",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "资金事实版本",
+              "businessMeaning": "同一事件已确认且不可变的资金版本",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "confirmationRef",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "资金确认身份",
+              "businessMeaning": "本次实际确认的来源和范围",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "fundScene",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "资金业务场景",
+              "businessMeaning": "本事件类型冻结的收款、付款或内部转账场景",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "fundDate",
+              "scope": "HEADER",
+              "dataType": "DATE",
+              "displayName": "资金发生日",
+              "businessMeaning": "用本次确认冻结的实际资金日期试算",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "accountingDate",
+              "scope": "HEADER",
+              "dataType": "DATE",
+              "displayName": "会计日期",
+              "businessMeaning": "按同次确认的发生日确定，12 实际执行仍须核归属期间",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "currencyCode",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "交易币种",
+              "businessMeaning": "本次实际资金账户使用的原币",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "baseCurrencyCode",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "本位币",
+              "businessMeaning": "本次确认冻结的本位币",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "exchangeRate",
+              "scope": "HEADER",
+              "dataType": "DECIMAL",
+              "displayName": "确认换算依据",
+              "businessMeaning": "原币与本位币的确认汇率，不以当前汇率替换",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "accountingSourceKind",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "唯一会计来源",
+              "businessMeaning": "12 按同一影响选定的会计来源；只有唯一资金来源进入制证",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceEvidenceRef",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "来源判定依据",
+              "businessMeaning": "同次确认、版本和已核原账务影响的证据",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceLineKey",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "稳定原行",
+              "businessMeaning": "本次确认的实际账户腿或已确认对方行的稳定身份",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "accountRef",
+              "scope": "LINE",
+              "dataType": "ID",
+              "displayName": "实际账户",
+              "businessMeaning": "同次确认中被冻结、已核有效的真实资金账户",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "accountRevision",
+              "scope": "LINE",
+              "dataType": "ID",
+              "displayName": "账户版本",
+              "businessMeaning": "确认时实际账户的版本或修订",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "direction",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "资金腿方向",
+              "businessMeaning": "实际资金账户腿的流入或流出方向",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "originalAmount",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "原币金额",
+              "businessMeaning": "实际账户腿或该腿已确认对方的正额",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "baseAmount",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "本位币金额",
+              "businessMeaning": "同一原行的已确认本位币金额",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "subjectCode",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "已确认科目来源",
+              "businessMeaning": "实际账户或已确认对方取同年度同版 04 启用末级",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "subjectVersionCode",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "科目版本",
+              "businessMeaning": "确认时核实的 04 年度科目版本",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "auxiliaryEvidenceRef",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "原组合依据",
+              "businessMeaning": "确认时冻结的适用 05 规则、维度及原组合依据",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "counterpartSourceRef",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "已确认对方",
+              "businessMeaning": "12 已确认的交易对象或对方科目的原来源",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eventTypeCode": "FUND_TRANSFER",
+      "eventTypeId": "1201201",
+      "displayName": "内部转账",
+      "businessOwner": "12",
+      "versions": [
+        {
+          "typeVersionId": "1201202",
+          "versionNo": "1",
+          "allowedEmitters": [
+            "12"
+          ],
+          "inputSchema": "FUND_TRANSFER",
+          "inputSchemaVersion": "1",
+          "voucherCardinality": "EXACTLY_ONE",
+          "acceptsNewEvents": false,
+          "historicalInterpretation": "借、贷方分别取同次确认的转入、转出账户；两腿须不同账户、方向相反、同币正额相同。已有同一账务影响只关联，唯一来源未知阻断。B 仅平台样例；企业实际确认和接收沿 E。",
+          "fields": [
+            {
+              "fieldCode": "fundEventRef",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "资金事件身份",
+              "businessMeaning": "12 已确认的原资金事件",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "fundVersion",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "资金事实版本",
+              "businessMeaning": "同一事件已确认且不可变的资金版本",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "confirmationRef",
+              "scope": "HEADER",
+              "dataType": "ID",
+              "displayName": "资金确认身份",
+              "businessMeaning": "本次实际确认的来源和范围",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "fundScene",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "资金业务场景",
+              "businessMeaning": "本事件类型冻结的收款、付款或内部转账场景",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "fundDate",
+              "scope": "HEADER",
+              "dataType": "DATE",
+              "displayName": "资金发生日",
+              "businessMeaning": "用本次确认冻结的实际资金日期试算",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "accountingDate",
+              "scope": "HEADER",
+              "dataType": "DATE",
+              "displayName": "会计日期",
+              "businessMeaning": "按同次确认的发生日确定，12 实际执行仍须核归属期间",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "currencyCode",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "交易币种",
+              "businessMeaning": "本次实际资金账户使用的原币",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "baseCurrencyCode",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "本位币",
+              "businessMeaning": "本次确认冻结的本位币",
+              "accountingVisible": true
+            },
+            {
+              "fieldCode": "exchangeRate",
+              "scope": "HEADER",
+              "dataType": "DECIMAL",
+              "displayName": "确认换算依据",
+              "businessMeaning": "原币与本位币的确认汇率，不以当前汇率替换",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "accountingSourceKind",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "唯一会计来源",
+              "businessMeaning": "12 按同一影响选定的会计来源；只有唯一资金来源进入制证",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceEvidenceRef",
+              "scope": "HEADER",
+              "dataType": "STRING",
+              "displayName": "来源判定依据",
+              "businessMeaning": "同次确认、版本和已核原账务影响的证据",
+              "accountingVisible": false
+            },
+            {
+              "fieldCode": "sourceLineKey",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "稳定原行",
+              "businessMeaning": "本次确认的实际账户腿或已确认对方行的稳定身份",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "accountRef",
+              "scope": "LINE",
+              "dataType": "ID",
+              "displayName": "实际账户",
+              "businessMeaning": "同次确认中被冻结、已核有效的真实资金账户",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "accountRevision",
+              "scope": "LINE",
+              "dataType": "ID",
+              "displayName": "账户版本",
+              "businessMeaning": "确认时实际账户的版本或修订",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "direction",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "资金腿方向",
+              "businessMeaning": "实际资金账户腿的流入或流出方向",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "originalAmount",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "原币金额",
+              "businessMeaning": "实际账户腿或该腿已确认对方的正额",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "baseAmount",
+              "scope": "LINE",
+              "dataType": "DECIMAL",
+              "displayName": "本位币金额",
+              "businessMeaning": "同一原行的已确认本位币金额",
+              "accountingVisible": true,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "subjectCode",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "已确认科目来源",
+              "businessMeaning": "实际账户或已确认对方取同年度同版 04 启用末级",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "subjectVersionCode",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "科目版本",
+              "businessMeaning": "确认时核实的 04 年度科目版本",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            },
+            {
+              "fieldCode": "auxiliaryEvidenceRef",
+              "scope": "LINE",
+              "dataType": "STRING",
+              "displayName": "原组合依据",
+              "businessMeaning": "确认时冻结的适用 05 规则、维度及原组合依据",
+              "accountingVisible": false,
+              "stableLineIdentity": "sourceLineKey"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

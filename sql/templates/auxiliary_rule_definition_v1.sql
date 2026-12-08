@@ -1,0 +1,26 @@
+-- 新建企业的辅助规则最终结构；原 auxiliary_v1.sql 继续绑定其他辅助表及存量前序。
+CREATE TABLE IF NOT EXISTS `${tenant_code}_auxiliary_rule` (
+    rule_id BIGINT NOT NULL AUTO_INCREMENT COMMENT '本企业辅助规则 ID；迁移保留旧 ID',
+    version_code VARCHAR(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs NOT NULL COMMENT '规则所属企业逻辑科目版本编码',
+    rule_name LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '规则完整显示名称原文',
+    subject_scope VARCHAR(512) NULL COMMENT '规则适用的科目范围原值',
+    dim_types_json JSON NULL COMMENT '规则要求的维度类型编码数组',
+    required_code VARCHAR(32) NULL COMMENT '必填或选填等稳定要求代码',
+    allow_multi TINYINT(1) NULL COMMENT '同一科目是否允许多值',
+    applicable_businesses_json JSON NOT NULL COMMENT '规则适用业务代码数组',
+    status VARCHAR(16) NOT NULL COMMENT '企业规则启用或停用状态代码',
+    source_type VARCHAR(64) NOT NULL COMMENT '系统模板生成或企业自建等来源代码',
+    source_template_code VARCHAR(64) NULL COMMENT '来源系统模板编码；无来源时为空',
+    source_template_version VARCHAR(64) NULL COMMENT '生成时系统模板版本；旧数据缺失时未知',
+    generated_at_utc DATETIME(6) NULL COMMENT '模板生成的 UTC 时刻；旧数据缺失时未知',
+    generated_by_user_id BIGINT NULL COMMENT '生成人的公共用户 ID；旧数据缺失时未知',
+    original_updated_at_iso VARCHAR(40) NOT NULL COMMENT '原业务更新时间的完整 UTC ISO 文本，保留纳秒精度',
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '物理记录创建或迁入时刻；按会话时区记录',
+    update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '物理记录最近更新时刻；按会话时区记录',
+    rule_definition_json JSON NULL COMMENT '已核规则范围和逐维度要求，旧定义未知时为空',
+    rule_name_n1_key LONGBLOB NOT NULL COMMENT '规则名称 N1 比较键的完整 UTF-8 字节',
+    rule_name_n1_version VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT '名称比较算法版本',
+    PRIMARY KEY (rule_id),
+    KEY idx_version_status (version_code, status),
+    KEY idx_rule_name_n1 (rule_name_n1_key(128))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='企业逻辑科目版本辅助核算规则';

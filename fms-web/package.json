@@ -1,0 +1,36 @@
+{
+  "name": "fms-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.mjs --configLoader native --host 127.0.0.1 --port 5173",
+    "build": "vue-tsc --noEmit && vite build --config vite.config.mjs --configLoader native",
+    "test": "vitest run --root . --config vite.config.mjs --configLoader native",
+    "lint": "eslint . --max-warnings 0",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,js,mjs,vue,css,json}\" \"*.{js,mjs,ts,json,html}\"",
+    "check:quality": "npm run lint && npm run format:check"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "axios": "^1.7.9",
+    "element-plus": "^2.9.3",
+    "pinia": "^2.3.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.11.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-vue": "10.11.1",
+    "globals": "17.12.0",
+    "prettier": "3.9.9",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "8.70.1",
+    "vite": "^6.0.7",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^2.2.0"
+  }
+}

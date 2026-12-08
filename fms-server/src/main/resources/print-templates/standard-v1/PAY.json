@@ -1,0 +1,267 @@
+{
+  "businessType": "PAY",
+  "templateCode": "SYS-FK-STD",
+  "templateName": "付款凭证（标准）",
+  "layout": {
+    "schemaVersion": 1,
+    "paper": {
+      "paperKind": "A4",
+      "orientation": "PORTRAIT",
+      "widthMm": 210,
+      "heightMm": 297,
+      "marginTopMm": 10,
+      "marginRightMm": 10,
+      "marginBottomMm": 10,
+      "marginLeftMm": 10
+    },
+    "outputStyle": {
+      "scalePercent": 100,
+      "fontResourceId": "STANDARD_CHINESE",
+      "fontSizePt": 12,
+      "fontWeight": 400,
+      "textColor": "#000000",
+      "backgroundColor": "#FFFFFF",
+      "borderColor": "#000000",
+      "borderWidthMm": 0.2
+    },
+    "nodes": [
+      {
+        "componentId": "title",
+        "type": "text",
+        "xMm": 10,
+        "yMm": 10,
+        "widthMm": 190,
+        "heightMm": 10,
+        "repeatScope": "EVERY",
+        "text": "付款凭证",
+        "style": {
+          "fontSizePt": 18,
+          "fontWeight": 700,
+          "bold": true,
+          "alignment": "CENTER"
+        }
+      },
+      {
+        "componentId": "company",
+        "type": "field",
+        "xMm": 10,
+        "yMm": 20,
+        "widthMm": 190,
+        "heightMm": 8,
+        "repeatScope": "EVERY",
+        "fieldKey": "companyName",
+        "label": "",
+        "style": {
+          "alignment": "CENTER"
+        }
+      },
+      {
+        "componentId": "date",
+        "type": "field",
+        "xMm": 10,
+        "yMm": 30,
+        "widthMm": 46,
+        "heightMm": 12,
+        "repeatScope": "EVERY",
+        "fieldKey": "voucherDate",
+        "label": "日期",
+        "style": {
+          "alignment": "LEFT"
+        }
+      },
+      {
+        "componentId": "word",
+        "type": "field",
+        "xMm": 56,
+        "yMm": 30,
+        "widthMm": 20,
+        "heightMm": 12,
+        "repeatScope": "EVERY",
+        "fieldKey": "voucherWord",
+        "label": "凭证字",
+        "style": {
+          "alignment": "LEFT"
+        }
+      },
+      {
+        "componentId": "number",
+        "type": "field",
+        "xMm": 76,
+        "yMm": 30,
+        "widthMm": 94,
+        "heightMm": 12,
+        "repeatScope": "EVERY",
+        "fieldKey": "voucherDisplayNo",
+        "label": "编号",
+        "style": {
+          "alignment": "LEFT"
+        }
+      },
+      {
+        "componentId": "attachments",
+        "type": "field",
+        "xMm": 170,
+        "yMm": 30,
+        "widthMm": 30,
+        "heightMm": 12,
+        "repeatScope": "EVERY",
+        "fieldKey": "attachmentCount",
+        "label": "附件张数",
+        "style": {
+          "alignment": "LEFT"
+        }
+      },
+      {
+        "componentId": "directionSubject",
+        "type": "field",
+        "xMm": 10,
+        "yMm": 42,
+        "widthMm": 190,
+        "heightMm": 6,
+        "repeatScope": "EVERY",
+        "fieldKey": "creditSubject",
+        "label": "贷方科目",
+        "style": {
+          "alignment": "LEFT"
+        }
+      },
+      {
+        "componentId": "entries",
+        "type": "entryTable",
+        "xMm": 10,
+        "yMm": 48,
+        "widthMm": 190,
+        "heightMm": 200,
+        "repeatScope": "EVERY",
+        "fieldKey": "entries",
+        "headerHeightMm": 9,
+        "repeatHeader": true,
+        "minRowHeightMm": 7,
+        "columns": [
+          {
+            "fieldKey": "entrySummary",
+            "label": "摘要",
+            "widthMm": 50,
+            "alignment": "LEFT",
+            "wrap": true
+          },
+          {
+            "fieldKey": "entrySubject",
+            "label": "科目编码及名称",
+            "widthMm": 64,
+            "alignment": "LEFT",
+            "wrap": true
+          },
+          {
+            "fieldKey": "debitAmount",
+            "label": "借方金额",
+            "widthMm": 38,
+            "alignment": "RIGHT",
+            "wrap": true
+          },
+          {
+            "fieldKey": "creditAmount",
+            "label": "贷方金额",
+            "widthMm": 38,
+            "alignment": "RIGHT",
+            "wrap": true
+          }
+        ]
+      },
+      {
+        "componentId": "totalLabel",
+        "type": "text",
+        "xMm": 10,
+        "yMm": 251,
+        "widthMm": 114,
+        "heightMm": 10,
+        "repeatScope": "LAST",
+        "text": "合计"
+      },
+      {
+        "componentId": "debitTotal",
+        "type": "field",
+        "xMm": 124,
+        "yMm": 251,
+        "widthMm": 38,
+        "heightMm": 10,
+        "repeatScope": "LAST",
+        "fieldKey": "debitTotal",
+        "label": "",
+        "style": {
+          "alignment": "RIGHT"
+        }
+      },
+      {
+        "componentId": "creditTotal",
+        "type": "field",
+        "xMm": 162,
+        "yMm": 251,
+        "widthMm": 38,
+        "heightMm": 10,
+        "repeatScope": "LAST",
+        "fieldKey": "creditTotal",
+        "label": "",
+        "style": {
+          "alignment": "RIGHT"
+        }
+      },
+      {
+        "componentId": "creator",
+        "type": "field",
+        "xMm": 10,
+        "yMm": 265,
+        "widthMm": 60,
+        "heightMm": 10,
+        "repeatScope": "LAST",
+        "fieldKey": "creatorName",
+        "label": "制单人",
+        "style": {
+          "alignment": "LEFT"
+        }
+      },
+      {
+        "componentId": "reviewer",
+        "type": "field",
+        "xMm": 70,
+        "yMm": 265,
+        "widthMm": 60,
+        "heightMm": 10,
+        "repeatScope": "LAST",
+        "fieldKey": "reviewerName",
+        "label": "复核人",
+        "style": {
+          "alignment": "LEFT"
+        }
+      },
+      {
+        "componentId": "poster",
+        "type": "field",
+        "xMm": 130,
+        "yMm": 265,
+        "widthMm": 70,
+        "heightMm": 10,
+        "repeatScope": "LAST",
+        "fieldKey": "posterName",
+        "label": "记账人",
+        "style": {
+          "alignment": "LEFT"
+        }
+      },
+      {
+        "componentId": "printDate",
+        "type": "field",
+        "xMm": 10,
+        "yMm": 278,
+        "widthMm": 190,
+        "heightMm": 7,
+        "repeatScope": "LAST",
+        "fieldKey": "printDate",
+        "label": "打印日期",
+        "style": {
+          "alignment": "RIGHT"
+        }
+      }
+    ]
+  }
+}
